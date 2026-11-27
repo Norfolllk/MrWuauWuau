@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="/public/csp/csp-shim.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Produccion · Mr. Wuau Wuau</title>
@@ -12,8 +12,28 @@
 <body>
 <div class="portal" id="portal"><div class="loading">Cargando portal…</div></div>
 
-<script src="/public/csp/public-portales-portal-produccion.html-script-1.js"></script>
-<script src="/public/csp/public-portales-portal-produccion.html-script-2.js"></script>
+<script>
+window.ROL_CONFIG = {
+  id: 'produccion',
+  label: 'Produccion',
+  accent: '#FF9F3D',
+  desc: 'Portal de produccion conectado a la API de Mr. WuauWuau.',
+  modulos: [
+      { id: 'resumen', label: 'Resumen' },
+      { id: 'produccion', label: 'Producción' },
+      { id: 'inventario', label: 'Inventario' },
+      { id: 'pedidos', label: 'Pedidos a producir' },
+      { id: 'calidad', label: 'Control de calidad' },
+      { id: 'cuenta', label: 'Mi cuenta' },
+      { id: 'soporte', label: 'Soporte' }
+  ]
+};
+
+</script>
+<script>
+ROL_CONFIG.res={"st": [["🏭", "Lotes", "produccion|count"], ["📦", "Empacados", "produccion|count|etapa=Empacado"], ["⚠️", "Inventario bajo", "inventario|count|estado=Bajo"], ["⏳", "Pedidos pendientes", "pedidos|count|estado=Pendiente"]], "ch": "produccion", "ch2": "inventario", "cal": "produccion", "ls": "produccion", "nt": ["inventario|estado!=OK|⚠️|{n} ítem(s) con stock bajo o agotado", "calidad|resultado=Rechazado|⛔|{n} lote(s) rechazado(s) por calidad", "produccion|etapa=Programado|🏭|{n} lote(s) por iniciar", "pedidos|estado=En producción|⏳|{n} pedido(s) en producción", "soporte|estado=Abierto|💬|{n} ticket(s) de soporte abierto(s)"]};ROL_CONFIG.ov={"pedidos": {"ro": 1, "sub": "Pedidos que alimentan tu plan de producción"}, "calidad": {"ro": 1, "sub": "Resultados de calidad de tus lotes"}};
+
+</script>
 <script src="wuau-portal.js"></script>
 </body>
 </html>

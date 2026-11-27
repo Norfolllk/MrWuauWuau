@@ -140,6 +140,6 @@
   })().catch((err) => {
     console.error("[mp] fallo de partials:", err);
     document.body.innerHTML =
-      '<main class="container" data-style="padding:3rem"><h1>Error de arranque</h1><pre>' + MP.esc(String(err)) + "</pre></main>";
+      '<main class="container" style="padding:3rem"><h1>Error de arranque</h1><pre>' + MP.esc(String(err)) + "</pre></main>";
   });
 })();

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="/public/csp/csp-shim.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Preguntas frecuentes · Mr. WuauWuau</title>
@@ -10,15 +10,38 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@500;600;700;800&family=Caveat:wght@600;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="desing-system.css">
-<link rel="stylesheet" href="/public/csp/public-site-preguntas-frecuentes.html-style-1.css">
-<link rel="stylesheet" href="/public/csp/public-site-preguntas-frecuentes.html-style-2.css">
+<style>
+html,body{background-color:#04100D!important;background-image:linear-gradient(rgba(4,16,13,.74),rgba(4,16,13,.74)),url('/public/site/assets/img/fondo.webp')!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important;}.sec-head h2,.mini-head p,.carousel-head h2,.carousel-head p{color:var(--cream)!important;text-shadow:0 2px 12px rgba(0,0,0,.45);}.sec-head p{color:rgba(251,243,224,.82)!important;}
+
+
+</style>
+<style>
+.help-hero{padding:90px 0 36px;}
+.help-hero h1{color:var(--cream);}
+.help-hero p{color:rgba(251,243,224,.82);margin-top:10px;}
+.faq-list{background:var(--white);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:4px 4px 0 var(--ink);padding:4px 24px;}
+.faq-item{border-bottom:1px solid rgba(11,38,34,.12);}
+.faq-item:last-child{border-bottom:none;}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;background:none;border:none;text-align:left;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1rem;color:var(--ink);cursor:pointer;}
+.faq-q .icon{font-size:20px;color:var(--orange);transition:transform .25s;flex-shrink:0;}
+.faq-item.open .faq-q .icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-a p{padding:0 0 18px;font-size:.93rem;line-height:1.65;color:var(--ink-soft);}
+.help-cta{text-align:center;padding:50px 0 90px;}
+.help-cta h2{color:var(--cream);}
+.help-cta p{color:rgba(251,243,224,.82);margin:12px auto 22px;}
+
+</style>
 </head>
 <body>
-<script src="/public/csp/public-site-preguntas-frecuentes.html-script-1.js"></script><script src="navbar.js"></script>
+<script>
+window.navbarRoot = '';window.navbarExtraActions = '' +  '<button class="icon-btn" id="loginBtn" aria-label="Ingreso">👤<span class="icon-label">Ingreso</span></button>' +  '<button class="icon-btn cart-btn" id="cartBtn" aria-label="Carrito de compras">🛒<span class="cart-badge" id="cartBadge">0</span></button>';
+
+</script><script src="navbar.js"></script>
 <div class="marquee">  <div class="marquee-track">    <span>FRUTI CHELADA</span><span>·</span><span>GOMI CHELADA</span><span>·</span><span>SPECIAL CHELADA</span><span>·</span>    <span>CHAMOY CASERO</span><span>·</span><span>TAJÍN LIMÓN & MARACUYÁ</span><span>·</span><span>YAJI ENCHILADO</span><span>·</span>    <span>FRUTI CHELADA</span><span>·</span><span>GOMI CHELADA</span><span>·</span><span>SPECIAL CHELADA</span><span>·</span>    <span>CHAMOY CASERO</span><span>·</span><span>TAJÍN LIMÓN & MARACUYÁ</span><span>·</span><span>YAJI ENCHILADO</span><span>·</span>  </div></div>
 <main>
-<section class="help-hero"><div class="wrap" data-style="max-width:820px;"><span class="eyebrow">Ayuda</span><h1>Preguntas Frecuentes</h1><p>Todo lo que necesitas saber antes de pedir tu próxima chelada de frutas.</p></div></section>
-<section data-style="padding:0 0 20px;"><div class="wrap" data-style="max-width:780px;"><div class="faq-list" id="faqs-root"><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>¿Cuál es el nivel de picor más suave?</span><span class="icon" aria-hidden="true">+</span></button><div class="faq-a"><p>Sin picor es apto para niños y no lleva chile. Suave ya tiene un toque de chamoy.</p></div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>¿Hacen entregas a domicilio?</span><span class="icon" aria-hidden="true">+</span></button><div class="faq-a"><p>Sí, en Quito Norte, Quito Sur y Valle de los Chillos / Cumbayá. También puedes retirar en tienda.</p></div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>¿Cuánto demora un pedido?</span><span class="icon" aria-hidden="true">+</span></button><div class="faq-a"><p>Entre 25 y 45 minutos según la zona. Te enviamos el código WW para seguirlo en línea.</p></div></div></div></div></section>
+<section class="help-hero"><div class="wrap" style="max-width:820px;"><span class="eyebrow">Ayuda</span><h1>Preguntas Frecuentes</h1><p>Todo lo que necesitas saber antes de pedir tu próxima chelada de frutas.</p></div></section>
+<section style="padding:0 0 20px;"><div class="wrap" style="max-width:780px;"><div class="faq-list" id="faqs-root"><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>¿Cuál es el nivel de picor más suave?</span><span class="icon" aria-hidden="true">+</span></button><div class="faq-a"><p>Sin picor es apto para niños y no lleva chile. Suave ya tiene un toque de chamoy.</p></div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>¿Hacen entregas a domicilio?</span><span class="icon" aria-hidden="true">+</span></button><div class="faq-a"><p>Sí, en Quito Norte, Quito Sur y Valle de los Chillos / Cumbayá. También puedes retirar en tienda.</p></div></div><div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>¿Cuánto demora un pedido?</span><span class="icon" aria-hidden="true">+</span></button><div class="faq-a"><p>Entre 25 y 45 minutos según la zona. Te enviamos el código WW para seguirlo en línea.</p></div></div></div></div></section>
 <section class="help-cta"><div class="wrap"><h2>¿No encontraste tu respuesta?</h2><p>Escríbenos directo y te respondemos al instante.</p><a href="https://wa.me/593985363375" target="_blank" rel="noopener" class="btn-primary">Preguntar por WhatsApp</a></div></section>
 </main>
 <footer>
@@ -64,10 +87,43 @@
   <div class="foot-bottom">
     <span>© 2026 Mr. WuauWuau · Golosinas Mexicanas. Todos los derechos reservados.</span>
     <span>@marycruz.hidalgo · 098 536 3375</span>
-    <span data-style="width:100%;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;"><a href="politica-privacidad.html" data-style="color:rgba(255,255,255,.78);">Privacidad</a><a href="politica-cookies.html" data-style="color:rgba(255,255,255,.78);">Cookies</a><a href="terminos-condiciones.html" data-style="color:rgba(255,255,255,.78);">Términos</a></span>
+    <span style="width:100%;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;"><a href="politica-privacidad.html" style="color:rgba(255,255,255,.78);">Privacidad</a><a href="politica-cookies.html" style="color:rgba(255,255,255,.78);">Cookies</a><a href="terminos-condiciones.html" style="color:rgba(255,255,255,.78);">Términos</a></span>
   </div>
 </footer>
 <script src="app.js"></script>
-<script src="/public/csp/public-site-preguntas-frecuentes.html-script-2.js"></script>
+<script>
+(function(){
+  function wire(item){
+    var q=item.querySelector('.faq-q'), a=item.querySelector('.faq-a');
+    if(!q||!a) return;
+    q.addEventListener('click', function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true':'false');
+      a.style.maxHeight=open ? a.scrollHeight+'px' : null;
+    });
+  }
+  function wireAll(root){ root.querySelectorAll('.faq-item').forEach(wire); }
+  var root=document.getElementById('faqs-root');
+  if(!root) return;
+  wireAll(root);
+  if (location.protocol === 'file:') return;
+  fetch('/api/public/faqs',{headers:{Accept:'application/json'}}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(data){
+    if(!data||!Array.isArray(data.faqs)||!data.faqs.length) return;
+    root.innerHTML='';
+    data.faqs.forEach(function(x){
+      var item=document.createElement('div'); item.className='faq-item';
+      var q=document.createElement('button'); q.type='button'; q.className='faq-q'; q.setAttribute('aria-expanded','false');
+      var s=document.createElement('span'); s.textContent=x.pregunta||'';
+      var i=document.createElement('span'); i.className='icon'; i.setAttribute('aria-hidden','true'); i.textContent='+';
+      q.append(s,i);
+      var a=document.createElement('div'); a.className='faq-a';
+      var p=document.createElement('p'); p.textContent=x.respuesta||''; a.append(p);
+      item.append(q,a); root.append(item);
+    });
+    wireAll(root);
+  }).catch(function(){});
+})();
+
+</script>
 </body>
 </html>

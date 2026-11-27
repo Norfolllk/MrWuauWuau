@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="/public/csp/csp-shim.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Proveedor · Mr. Wuau Wuau</title>
@@ -12,8 +12,30 @@
 <body>
 <div class="portal" id="portal"><div class="loading">Cargando portal…</div></div>
 
-<script src="/public/csp/public-portales-portal-proveedor.html-script-1.js"></script>
-<script src="/public/csp/public-portales-portal-proveedor.html-script-2.js"></script>
+<script>
+window.ROL_CONFIG = {
+  id: 'proveedor',
+  label: 'Proveedor',
+  accent: '#C47A3C',
+  desc: 'Portal de proveedor conectado a la API de Mr. WuauWuau.',
+  modulos: [
+      { id: 'resumen', label: 'Resumen' },
+      { id: 'catalogo', label: 'Mis insumos' },
+      { id: 'inventario', label: 'Mi stock' },
+      { id: 'ordenes', label: 'Órdenes de compra' },
+      { id: 'entregas', label: 'Mis entregas' },
+      { id: 'calidad', label: 'Calidad de mis lotes' },
+      { id: 'pagos', label: 'Pagos' },
+      { id: 'cuenta', label: 'Mi cuenta' },
+      { id: 'soporte', label: 'Soporte' }
+  ]
+};
+
+</script>
+<script>
+ROL_CONFIG.res={"st": [["🧾", "OC enviadas", "ordenes|count|estado=Enviada"], ["🚛", "En ruta", "entregas|count|estado=En ruta"], ["💳", "Por cobrar", "pagos|sum:monto|estado=Pendiente"], ["🔬", "Lotes aprobados", "calidad|count|resultado=Aprobado"]], "ch": "ordenes", "ch2": "pagos", "cal": "entregas", "ls": "ordenes", "nt": ["pagos|estado=Vencido|💳|{n} pago(s) vencido(s)", "entregas|estado=Retrasada|🚛|{n} entrega(s) retrasada(s)", "ordenes|estado=Enviada|🧾|{n} orden(es) de compra por confirmar", "soporte|estado=Abierto|💬|{n} ticket(s) de soporte abierto(s)"]};ROL_CONFIG.ov={"calidad": {"ro": 1, "sub": "Resultados de calidad sobre tus insumos"}, "catalogo": {"title": "Mis insumos", "sub": "Insumos que suministras a Mr. Wuau Wuau", "cols": "nombre:Insumo,pres:Presentación:s=Saco 25 kg|Bolsa 1 kg|Caja 10 kg,precio:Precio:$,stock:Stock:n,e:Emoji", "rows": [["Azúcar refinada", "Saco 25 kg", 22, 60, "🍚"], ["Chile en polvo", "Bolsa 1 kg", 4.5, 200, "🌶️"], ["Gelatina sin sabor", "Caja 10 kg", 58, 25, "🧪"], ["Pulpa de tamarindo", "Bolsa 1 kg", 3.2, 90, "🥭"]]}};
+
+</script>
 <script src="wuau-portal.js"></script>
 </body>
 </html>

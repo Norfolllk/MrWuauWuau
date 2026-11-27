@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="/public/csp/csp-shim.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marketing · Mr. Wuau Wuau</title>
@@ -12,8 +12,29 @@
 <body>
 <div class="portal" id="portal"><div class="loading">Cargando portal…</div></div>
 
-<script src="/public/csp/public-portales-portal-marketing.html-script-1.js"></script>
-<script src="/public/csp/public-portales-portal-marketing.html-script-2.js"></script>
+<script>
+window.ROL_CONFIG = {
+  id: 'marketing',
+  label: 'Marketing',
+  accent: '#F2870F',
+  desc: 'Portal de marketing conectado a la API de Mr. WuauWuau.',
+  modulos: [
+      { id: 'resumen', label: 'Resumen' },
+      { id: 'marketing', label: 'Campañas' },
+      { id: 'contenido', label: 'Contenido' },
+      { id: 'promos', label: 'Promociones' },
+      { id: 'clientes', label: 'Audiencia' },
+      { id: 'catalogo', label: 'Productos' },
+      { id: 'cuenta', label: 'Mi cuenta' },
+      { id: 'soporte', label: 'Soporte' }
+  ]
+};
+
+</script>
+<script>
+ROL_CONFIG.res={"st": [["📣", "Campañas activas", "marketing|count|estado=Activa"], ["💸", "Presupuesto", "marketing|sum:pres"], ["🎬", "Publicado", "contenido|count|estado=Publicado"], ["👥", "Audiencia", "clientes|count"]], "ch": "marketing", "ch2": "contenido", "cal": "contenido", "ls": "contenido", "nt": ["promos|estado=Por vencer|🎟️|{n} promoción(es) por vencer", "contenido|estado=Idea|💡|{n} idea(s) de contenido sin producir", "marketing|estado=Planificada|📣|{n} campaña(s) por lanzar", "soporte|estado=Abierto|💬|{n} ticket(s) de soporte abierto(s)"]};ROL_CONFIG.ov={"clientes": {"ro": 1, "sub": "Segmentos de clientes para tus campañas"}, "catalogo": {"ro": 1, "sub": "Productos a promocionar"}};
+
+</script>
 <script src="wuau-portal.js"></script>
 </body>
 </html>

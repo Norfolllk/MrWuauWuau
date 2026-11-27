@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="/public/csp/csp-shim.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mr. WuauWuau — Nuestras Historias</title>
@@ -9,10 +9,32 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@500;600;700;800&family=Caveat:wght@600;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="desing-system.css">
-<link rel="stylesheet" href="/public/csp/public-site-galeria.html-style-1.css">
-<link rel="stylesheet" href="/public/csp/public-site-galeria.html-style-2.css"></head>
+<style>
+.historia-page { padding: 100px 0; }
+.historia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 16px; margin-top: 40px; }
+.historia-flip { perspective:800px; cursor:pointer; }
+.historia-flip-inner { position:relative; width:100%; height:200px; transition:transform .5s; transform-style:preserve-3d; }
+.historia-flip.flipped .historia-flip-inner { transform:rotateY(180deg); }
+.historia-flip-front, .historia-flip-back { position:absolute; inset:0; backface-visibility:hidden; border-radius:var(--radius); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.historia-flip-front img { width:100%; height:100%; object-fit:cover; border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink); border-radius:var(--radius); }
+.historia-flip-back { transform:rotateY(180deg); background:var(--teal-deep); color:#fff; padding:16px; text-align:center; flex-direction:column; border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink); }
+.historia-flip-back p { font-size:.9rem; line-height:1.4; }
+@media (max-width:600px) { .historia-grid { grid-template-columns:repeat(2,1fr); } .historia-flip-inner { height:150px; } }
+
+</style>
+<style>
+html,body{background-color:#04100D!important;background-image:linear-gradient(rgba(4,16,13,.74),rgba(4,16,13,.74)),url('/public/site/assets/img/fondo.webp')!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important;}.sec-head h2,.mini-head p,.carousel-head h2,.carousel-head p{color:var(--cream)!important;text-shadow:0 2px 12px rgba(0,0,0,.45);}.sec-head p{color:rgba(251,243,224,.82)!important;}
+
+
+</style></head>
 <body>
-<script src="/public/csp/public-site-galeria.html-script-1.js"></script>
+<script>
+window.navbarRoot = '';
+window.navbarExtraActions = '' +
+  '<button class="icon-btn" id="loginBtn" aria-label="Ingreso">👤<span class="icon-label">Ingreso</span></button>' +
+  '<button class="icon-btn cart-btn" id="cartBtn" aria-label="Carrito de compras">🛒<span class="cart-badge" id="cartBadge">0</span></button>';
+
+</script>
 <script src="navbar.js"></script>
 <div class="marquee">
   <div class="marquee-track">
@@ -80,11 +102,30 @@
   <div class="foot-bottom">
     <span>© 2026 Mr. WuauWuau · Golosinas Mexicanas. Todos los derechos reservados.</span>
     <span>@marycruz.hidalgo · 098 536 3375</span>
-    <span data-style="width:100%;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;"><a href="politica-privacidad.html" data-style="color:rgba(255,255,255,.78);">Privacidad</a><a href="politica-cookies.html" data-style="color:rgba(255,255,255,.78);">Cookies</a><a href="terminos-condiciones.html" data-style="color:rgba(255,255,255,.78);">Términos</a></span>
+    <span style="width:100%;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;"><a href="politica-privacidad.html" style="color:rgba(255,255,255,.78);">Privacidad</a><a href="politica-cookies.html" style="color:rgba(255,255,255,.78);">Cookies</a><a href="terminos-condiciones.html" style="color:rgba(255,255,255,.78);">Términos</a></span>
   </div>
 </footer>
 
 <script src="app.js"></script>
-<script src="/public/csp/public-site-galeria.html-script-2.js"></script>
+<script>
+(function() {
+  var grid = document.getElementById('historiaGrid');
+  var total = 51;
+  var base = 'anexo_nosotros/anexo_historias/';
+  var html = '';
+  for (var i = 1; i <= total; i++) {
+    var ext = (i === 49) ? 'png' : 'jpg';
+    var num = (i < 10 ? '0' : '') + i;
+    html += '<div class="historia-flip" onclick="event.stopPropagation();this.classList.toggle('flipped')">' +
+      '<div class="historia-flip-inner">' +
+        '<div class="historia-flip-front"><img src="' + base + num + '.' + ext + '" alt="Historia ' + i + '" loading="lazy"></div>' +
+        '<div class="historia-flip-back"><p>Historia ' + i + ' &mdash; Mr. WuauWuau</p></div>' +
+      '</div>' +
+    '</div>';
+  }
+  grid.innerHTML = html;
+})();
+
+</script>
 </body>
 </html>

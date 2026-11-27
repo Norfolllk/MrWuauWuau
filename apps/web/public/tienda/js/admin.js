@@ -93,7 +93,7 @@
           <div class="admin-order__meta">
             ${WW.esc(o.cliente?.nombre || "")} · ${WW.esc(o.cliente?.telefono || "")}<br>
             ${WW.esc(WW.fecha(o.creadoEn))} · ${WW.esc(o.metodoPago || "")} · ${o.unidades} u.${o.canal === "pos" ? " · POS" : ""}<br>
-            <b data-style="color:var(--yellow);font-size:1.05rem">${WW.money(o.total)}</b>
+            <b style="color:var(--yellow);font-size:1.05rem">${WW.money(o.total)}</b>
           </div>
           <div class="admin-order__items">${items}</div>
           ${comprobante}
@@ -103,7 +103,7 @@
                 ? `<button class="btn btn--teal btn--sm" type="button" data-verify="${WW.esc(o.codigo)}">Verificar comprobante</button>`
                 : ""
             }
-            <select class="select" data-estado-select="${WW.esc(o.codigo)}" data-style="width:auto">${opciones}</select>
+            <select class="select" data-estado-select="${WW.esc(o.codigo)}" style="width:auto">${opciones}</select>
             <button class="btn btn--glass btn--sm" type="button" data-set-estado="${WW.esc(o.codigo)}">Actualizar</button>
           </div>
         </article>`;

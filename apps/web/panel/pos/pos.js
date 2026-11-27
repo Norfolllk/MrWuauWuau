@@ -10,16 +10,16 @@
 
   function login(aviso) {
     app.innerHTML = `
-      <div class="card" data-style="max-width:420px;margin:7vh auto">
-        <h1 data-style="margin-bottom:6px">POS · Mr. WuauWuau</h1>
+      <div class="card" style="max-width:420px;margin:7vh auto">
+        <h1 style="margin-bottom:6px">POS · Mr. WuauWuau</h1>
         <p class="muted">Entra con tu usuario de Administrador.</p>
-        ${aviso ? `<div class="alert error" role="alert" data-style="margin:12px 0">${esc(aviso)}</div>` : ''}
+        ${aviso ? `<div class="alert error" role="alert" style="margin:12px 0">${esc(aviso)}</div>` : ''}
         <form id="f-login" autocomplete="off">
           <label for="l-u">Usuario</label><input id="l-u" autocomplete="username" required>
           <label for="l-p">Contraseña</label><input id="l-p" type="password" autocomplete="current-password" required>
-          <button class="btn" type="submit" data-style="width:100%;margin-top:16px">Entrar</button>
+          <button class="btn" type="submit" style="width:100%;margin-top:16px">Entrar</button>
         </form>
-        <p class="muted" data-style="margin-top:12px"><a href="../">Volver al Admin</a></p>
+        <p class="muted" style="margin-top:12px"><a href="../">Volver al Admin</a></p>
       </div>`;
     $('#f-login').addEventListener('submit', async (ev) => {
       ev.preventDefault();
@@ -57,7 +57,7 @@
     return st.carrito.map((l, idx) => `
       <div class="line">
         <div>
-          <div class="row" data-style="justify-content:space-between"><b>${esc(l.nombre)}</b><span>${money(l.precio * l.qty)}</span></div>
+          <div class="row" style="justify-content:space-between"><b>${esc(l.nombre)}</b><span>${money(l.precio * l.qty)}</span></div>
           <div class="qty">
             <button type="button" data-qty="-1" data-i="${idx}">−</button>
             <span>${l.qty}</span>
@@ -81,20 +81,20 @@
       return `<div class="card">
         <h3>Caja cerrada</h3>
         <p class="muted">Abre caja para empezar a vender.</p>
-        <div class="row" data-style="margin-top:12px">
-          <input id="fondo" type="number" min="0" step="0.01" value="0" data-style="max-width:160px" aria-label="Fondo inicial">
+        <div class="row" style="margin-top:12px">
+          <input id="fondo" type="number" min="0" step="0.01" value="0" style="max-width:160px" aria-label="Fondo inicial">
           <button class="btn" id="abrir" type="button">Abrir caja</button>
         </div>
       </div>`;
     }
     const t = c.totales || {};
     const movs = (c.movimientos || []).slice(0, 8).map((m) => `
-      <div class="row" data-style="justify-content:space-between;border-bottom:1px dashed var(--border);padding:4px 0">
+      <div class="row" style="justify-content:space-between;border-bottom:1px dashed var(--border);padding:4px 0">
         <span class="muted">${esc(m.pedido_id || m.concepto)}</span>
-        <b data-style="color:${m.tipo === 'ingreso' ? 'var(--tealL)' : '#f47272'}">${m.tipo === 'ingreso' ? '+' : '-'}${money(m.monto)}</b>
+        <b style="color:${m.tipo === 'ingreso' ? 'var(--tealL)' : '#f47272'}">${m.tipo === 'ingreso' ? '+' : '-'}${money(m.monto)}</b>
       </div>`).join('');
     return `<div class="card">
-      <div class="row" data-style="justify-content:space-between">
+      <div class="row" style="justify-content:space-between">
         <h3>Caja abierta</h3>
         <span class="chip ok">${esc(c.sesion.fecha)}</span>
       </div>
@@ -104,14 +104,14 @@
         <div>Gastos<b>${money(t.gastos || 0)}</b></div>
         <div>Esperado<b>${money(t.efectivo_esperado || 0)}</b></div>
       </div>
-      <div class="row" data-style="margin:10px 0">
-        <input id="g-concepto" placeholder="Gasto: concepto" data-style="flex:1;min-width:140px">
-        <input id="g-monto" type="number" min="0.01" step="0.01" placeholder="Monto" data-style="max-width:110px">
+      <div class="row" style="margin:10px 0">
+        <input id="g-concepto" placeholder="Gasto: concepto" style="flex:1;min-width:140px">
+        <input id="g-monto" type="number" min="0.01" step="0.01" placeholder="Monto" style="max-width:110px">
         <button class="btn ghost sm" id="gasto" type="button">Registrar gasto</button>
       </div>
       ${movs || '<p class="muted">Sin movimientos todavía.</p>'}
-      <div class="row" data-style="margin-top:12px">
-        <input id="contado" type="number" min="0" step="0.01" placeholder="Efectivo contado" data-style="max-width:160px">
+      <div class="row" style="margin-top:12px">
+        <input id="contado" type="number" min="0" step="0.01" placeholder="Efectivo contado" style="max-width:160px">
         <button class="btn ghost sm" id="cerrar" type="button">Cerrar caja</button>
       </div>
     </div>`;
@@ -131,22 +131,22 @@
           <button class="btn ghost" id="salir" type="button">Salir</button>
         </div>
       </div>
-      ${st.error ? `<div class="alert error" role="alert" data-style="margin-bottom:12px">${esc(st.error)}</div>` : ''}
+      ${st.error ? `<div class="alert error" role="alert" style="margin-bottom:12px">${esc(st.error)}</div>` : ''}
       <div class="pos-grid">
         <div class="stack">
           ${cajaHtml()}
           <div class="card">
             <h3>Productos</h3>
-            ${abierta ? `<div class="prods" data-style="margin-top:10px">${st.productos.map((p) => `
+            ${abierta ? `<div class="prods" style="margin-top:10px">${st.productos.map((p) => `
               <button class="prod" type="button" data-add="${esc(p.id)}">
                 <b>${esc(p.nombre)}</b><span>${money(p.precio)}</span>
               </button>`).join('') || '<p class="muted">Sin productos activos.</p>'}</div>`
-              : '<p class="muted" data-style="margin-top:8px">Abre caja para vender.</p>'}
+              : '<p class="muted" style="margin-top:8px">Abre caja para vender.</p>'}
           </div>
         </div>
         <aside class="card">
           <h3>Venta actual</h3>
-          <div data-style="margin-top:10px">${lineasHtml()}</div>
+          <div style="margin-top:10px">${lineasHtml()}</div>
           <div class="total"><span>Total</span><b>${money(total())}</b></div>
           <label for="pago">Forma de pago</label>
           <select id="pago"><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option></select>
@@ -154,8 +154,8 @@
           <input id="cli" placeholder="Mostrador" maxlength="80">
           <label for="tel">Teléfono (opcional)</label>
           <input id="tel" placeholder="0000000000" maxlength="20">
-          <button class="btn" id="cobrar" type="button" data-style="width:100%;margin-top:14px" ${abierta ? '' : 'disabled'}>Cobrar</button>
-          <button class="btn ghost" id="limpiar" type="button" data-style="width:100%;margin-top:8px">Limpiar venta</button>
+          <button class="btn" id="cobrar" type="button" style="width:100%;margin-top:14px" ${abierta ? '' : 'disabled'}>Cobrar</button>
+          <button class="btn ghost" id="limpiar" type="button" style="width:100%;margin-top:8px">Limpiar venta</button>
         </aside>
       </div>`;
 
@@ -211,22 +211,22 @@
 
   function ticket(pedido) {
     const items = (pedido.items || []).map((i) => `
-      <div data-style="display:flex;justify-content:space-between"><span>${i.cantidad}x ${esc(i.nombre)}</span><span>${money(i.precio_unitario * i.cantidad)}</span></div>`).join('');
+      <div style="display:flex;justify-content:space-between"><span>${i.cantidad}x ${esc(i.nombre)}</span><span>${money(i.precio_unitario * i.cantidad)}</span></div>`).join('');
     P.openModal(`
       <h2>Venta ${esc(pedido.id)}</h2>
-      <div id="ticket" data-style="background:#fff;color:#000;padding:16px;border-radius:10px;font-family:'Courier New',monospace;font-size:12px">
-        <div data-style="text-align:center"><b data-style="font-size:16px">Mr. WuauWuau</b><br>Quito · Ecuador<br>098 536 3375</div>
-        <hr data-style="border:0;border-top:1px dashed #999;margin:8px 0">
-        <div data-style="display:flex;justify-content:space-between"><span>Pedido</span><b>${esc(pedido.id)}</b></div>
-        <div data-style="display:flex;justify-content:space-between"><span>Fecha</span><span>${new Date(pedido.creado_en).toLocaleString('es-EC')}</span></div>
-        <hr data-style="border:0;border-top:1px dashed #999;margin:8px 0">
+      <div id="ticket" style="background:#fff;color:#000;padding:16px;border-radius:10px;font-family:'Courier New',monospace;font-size:12px">
+        <div style="text-align:center"><b style="font-size:16px">Mr. WuauWuau</b><br>Quito · Ecuador<br>098 536 3375</div>
+        <hr style="border:0;border-top:1px dashed #999;margin:8px 0">
+        <div style="display:flex;justify-content:space-between"><span>Pedido</span><b>${esc(pedido.id)}</b></div>
+        <div style="display:flex;justify-content:space-between"><span>Fecha</span><span>${new Date(pedido.creado_en).toLocaleString('es-EC')}</span></div>
+        <hr style="border:0;border-top:1px dashed #999;margin:8px 0">
         ${items}
-        <hr data-style="border:0;border-top:1px dashed #999;margin:8px 0">
-        <div data-style="display:flex;justify-content:space-between;font-size:16px"><b>TOTAL</b><b>${money(pedido.total)}</b></div>
-        <div data-style="display:flex;justify-content:space-between"><span>Pago</span><span>${esc(pedido.metodo_pago || 'efectivo')}</span></div>
-        <div data-style="text-align:center;margin-top:10px">¡Gracias por tu compra!</div>
+        <hr style="border:0;border-top:1px dashed #999;margin:8px 0">
+        <div style="display:flex;justify-content:space-between;font-size:16px"><b>TOTAL</b><b>${money(pedido.total)}</b></div>
+        <div style="display:flex;justify-content:space-between"><span>Pago</span><span>${esc(pedido.metodo_pago || 'efectivo')}</span></div>
+        <div style="text-align:center;margin-top:10px">¡Gracias por tu compra!</div>
       </div>
-      <div class="row no-print" data-style="margin-top:14px">
+      <div class="row no-print" style="margin-top:14px">
         <button class="btn" id="imprimir" type="button">Imprimir ticket</button>
         <button class="btn ghost" id="cerrarTicket" type="button">Nuevo pedido</button>
       </div>`);

@@ -60,10 +60,10 @@ MP.hydrate = (slug, app) => {
       if (it.img) card.innerHTML += `<img src="${it.img}" alt="" loading="lazy" />`;
       card.innerHTML += `<h3 class="card__title">${MP.esc(it.title)}</h3>`;
       if (it.desc) card.innerHTML += `<p class="card__sub">${MP.esc(it.desc)}</p>`;
-      if (it.price) card.innerHTML += `<p data-style="margin-top:.4rem;font-weight:800">${MP.esc(it.price)}</p>`;
+      if (it.price) card.innerHTML += `<p style="margin-top:.4rem;font-weight:800">${MP.esc(it.price)}</p>`;
       if (it.date) card.innerHTML += `<p class="card__sub">${MP.esc(it.date)}</p>`;
       if (it.excerpt) card.innerHTML += `<p class="card__sub">${MP.esc(it.excerpt)}</p>`;
-      if (it.link) card.innerHTML += `<p data-style="margin-top:.5rem"><a href="${MP.esc(it.link)}">Ver más →</a></p>`;
+      if (it.link) card.innerHTML += `<p style="margin-top:.5rem"><a href="${MP.esc(it.link)}">Ver más →</a></p>`;
       card.style.display = "grid";
       card.style.gap = ".3rem";
       grid.appendChild(card);
@@ -78,12 +78,12 @@ MP.hydrate = (slug, app) => {
     const bars = values
       .map(
         (v, i) =>
-          `<div data-style="display:grid;gap:.2rem;align-items:end;text-align:center">` +
-          `<div data-style="height:${Math.round((v / max) * 140)}px;background:var(--primary);border-radius:3px 3px 0 0" title="${v}"></div>` +
-          `<span data-style="font-size:.6rem;color:var(--muted-foreground)">${MP.esc(DATA.months[i] || i + 1)}</span></div>`
+          `<div style="display:grid;gap:.2rem;align-items:end;text-align:center">` +
+          `<div style="height:${Math.round((v / max) * 140)}px;background:var(--primary);border-radius:3px 3px 0 0" title="${v}"></div>` +
+          `<span style="font-size:.6rem;color:var(--muted-foreground)">${MP.esc(DATA.months[i] || i + 1)}</span></div>`
       )
       .join("");
-    box.innerHTML = `<div data-style="display:flex;gap:.4rem;align-items:flex-end;min-height:170px">${bars}</div>`;
+    box.innerHTML = `<div style="display:flex;gap:.4rem;align-items:flex-end;min-height:170px">${bars}</div>`;
   });
 
   /* Tabs simples */
@@ -123,7 +123,7 @@ MP.initForms = () => {
     const env = await MP.api.post("/ai/chat", { messages: [{ role: "user", content: q }] }).catch(() => null);
     const content = env && !env.offline && env.json ? env.json.data?.content : mock.data.content;
     asistenteBox.insertAdjacentHTML("afterbegin",
-      `<div class="card" data-style="margin-bottom:.6rem"><strong>Tú:</strong> ${MP.esc(q)}<br/><strong>Asistente:</strong> ${MP.esc(content)}</div>`);
+      `<div class="card" style="margin-bottom:.6rem"><strong>Tú:</strong> ${MP.esc(q)}<br/><strong>Asistente:</strong> ${MP.esc(content)}</div>`);
     input.value = "";
   });
 };

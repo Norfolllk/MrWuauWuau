@@ -52,11 +52,11 @@
     mobHtml += '</div></li>';
   }
   mobHtml += '<li class="nav-dropdown-mob"><span class="dd-trigger">Ingreso <i>▾</i></span><div class="dd-sub">' +
-    '<a href="#" data-login>Afiliados</a>' +
+    '<a href="#" onclick="window.openLogin()">Afiliados</a>' +
     '<a href="' + root + '../portales/">Colaboradores</a>' +
-    '<a href="#" data-login>Distribuidores</a>' +
+    '<a href="#" onclick="window.openLogin()">Distribuidores</a>' +
     '</div></li>' +
-    '<hr data-style="border:none;border-top:1px solid rgba(11,38,34,0.12);width:100%;margin:4px 0;">' +
+    '<hr style="border:none;border-top:1px solid rgba(11,38,34,0.12);width:100%;margin:4px 0;">' +
     link('seguimiento.html#pedido', '🛒 Carrito de compras') +
     '</nav>';
 
@@ -94,9 +94,9 @@
           '<li class="nav-dropdown">' +
             '<a href="#">Ingreso</a>' +
             '<div class="dd-menu">' +
-              '<a href="#" data-login>Afiliados</a>' +
+              '<a href="#" onclick="window.openLogin()">Afiliados</a>' +
               '<a href="' + root + '../portales/">Colaboradores</a>' +
-              '<a href="#" data-login>Distribuidores</a>' +
+              '<a href="#" onclick="window.openLogin()">Distribuidores</a>' +
             '</div>' +
           '</li>' +
         '</ul>' +

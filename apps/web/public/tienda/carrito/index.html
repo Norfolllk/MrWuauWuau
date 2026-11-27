@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" data-root="../">
 <head>
-<script src="/public/csp/csp-shim.js"></script>
+
   <meta charset="UTF-8">
   <title>Carrito y pago · Mr. WuauWuau</title>
   <meta name="description" content="Confirma tu pedido y paga por WhatsApp, tarjeta o transferencia bancaria.">
@@ -80,10 +80,10 @@
           <div class="field span2">
             <span class="field-label">Tipo</span>
             <div class="segmented">
-              <label class="check-pill" data-style="cursor:pointer">
+              <label class="check-pill" style="cursor:pointer">
                 <input type="radio" name="entrega-tipo" value="retiro" checked> Retiro en tienda
               </label>
-              <label class="check-pill" data-style="cursor:pointer">
+              <label class="check-pill" style="cursor:pointer">
                 <input type="radio" name="entrega-tipo" value="delivery"> Delivery
               </label>
             </div>
@@ -151,10 +151,10 @@
         <div class="pay-panel hidden" data-pay-panel="tarjeta">
           <h4>Pago con tarjeta</h4>
           <p id="tarjeta-descripcion">Pasarela de pago.</p>
-          <p id="external-gateway-note" class="hidden small mt-1" data-style="color:var(--teal-light)">
+          <p id="external-gateway-note" class="hidden small mt-1" style="color:var(--teal-light)">
             Serás redirigido a la pasarela segura. Al volver confirmamos tu pedido automáticamente.
           </p>
-          <p id="gateway-warning" class="hidden small mt-1" data-style="color:#ffb4b4"></p>
+          <p id="gateway-warning" class="hidden small mt-1" style="color:#ffb4b4"></p>
           <div class="form-grid mt-2" id="local-card-fields">
             <div class="field span2">
               <label for="tarjeta-numero">Número de tarjeta</label>
@@ -200,7 +200,7 @@
     </form>
 
     <aside class="summary glass-card">
-      <h2 data-style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:14px">Resumen</h2>
+      <h2 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:14px">Resumen</h2>
       <div class="summary__rows">
         <div class="summary__row"><span>Unidades</span><b id="sum-units">0</b></div>
         <div class="summary__row"><span>Subtotal</span><b id="sum-subtotal">$0.00</b></div>

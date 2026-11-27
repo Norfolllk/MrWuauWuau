@@ -90,7 +90,7 @@
               <button type="button" data-pos-qty="-1" data-idx="${idx}" aria-label="Quitar uno">−</button>
               <span>${linea.qty}</span>
               <button type="button" data-pos-qty="1" data-idx="${idx}" aria-label="Agregar uno">+</button>
-              <select class="select" data-pos-picor="${idx}" data-style="width:auto;padding:4px 8px;font-size:.72rem">${opciones}</select>
+              <select class="select" data-pos-picor="${idx}" style="width:auto;padding:4px 8px;font-size:.72rem">${opciones}</select>
             </div>
           </div>
           <button type="button" class="link-danger" data-pos-remove="${idx}">Quitar</button>
@@ -124,7 +124,7 @@
       <hr>
       <div class="t-total"><span>TOTAL</span><span>${WW.money(pedido.total)}</span></div>
       <div class="t-row"><span>Pago</span><span>${WW.esc(pedido.metodoPago)}</span></div>
-      <div class="t-center" data-style="margin-top:10px">¡Gracias por tu compra!</div>`;
+      <div class="t-center" style="margin-top:10px">¡Gracias por tu compra!</div>`;
 
     $("pos-ticket-modal").classList.add("is-open");
     document.body.style.overflow = "hidden";

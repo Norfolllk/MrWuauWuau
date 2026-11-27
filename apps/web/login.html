@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="/public/csp/csp-shim.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Acceso · Mr. WuauWuau</title>
@@ -21,7 +21,7 @@
       <h1>Acceso</h1>
       <p class="hint">Administracion y staff de Mr. WuauWuau.</p>
 
-      <div class="form-row" data-style="margin-bottom:14px">
+      <div class="form-row" style="margin-bottom:14px">
         <button type="button" class="btn btn-outline" data-rol="admin">Administrador</button>
         <button type="button" class="btn btn-outline" data-rol="staff">Staff</button>
       </div>
@@ -34,12 +34,64 @@
 
       <div class="error" id="error" role="alert"></div>
 
-      <button class="btn btn-primary w-full" type="submit" data-style="margin-top:8px">Entrar</button>
-      <p class="hint" data-style="margin-top:16px">Demo: <code>admin / 1234</code> · <code>Staff Prueba / 7391</code></p>
+      <button class="btn btn-primary w-full" type="submit" style="margin-top:8px">Entrar</button>
+      <p class="hint" style="margin-top:16px">Demo: <code>admin / 1234</code> · <code>Staff Prueba / 7391</code></p>
     </form>
   </main>
 </div>
 
-<script src="/public/csp/login.html-script-1.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('loginForm');
+  var err = document.getElementById('error');
+  var rol = 'admin';
+  var claveLabel = document.getElementById('claveLabel');
+  var clave = document.getElementById('clave');
+
+  function setRol(nuevo) {
+    rol = nuevo;
+    claveLabel.textContent = rol === 'staff' ? 'PIN' : 'Contrasena';
+    clave.autocomplete = rol === 'staff' ? 'one-time-code' : 'current-password';
+    document.querySelectorAll('[data-rol]').forEach(function (b) {
+      b.classList.toggle('btn-primary', b.dataset.rol === rol);
+      b.classList.toggle('btn-outline', b.dataset.rol !== rol);
+    });
+  }
+  document.querySelectorAll('[data-rol]').forEach(function (b) {
+    b.addEventListener('click', function () { setRol(b.dataset.rol); });
+  });
+  setRol('admin');
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    err.textContent = '';
+    var nombre = form.nombre.value.trim();
+    var claveValor = clave.value;
+    var cuerpo = rol === 'staff' ? { nombre: nombre, pin: claveValor } : { usuario: nombre, password: claveValor };
+    var boton = form.querySelector('button[type=submit]');
+    boton.disabled = true;
+
+    fetch('/api/auth/' + rol, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(cuerpo)
+    }).then(function (res) {
+      return res.json().then(function (d) { return { ok: res.ok, d: d }; });
+    }).then(function (r) {
+      if (!r.ok) throw new Error((r.d && (r.d.error || r.d.mensaje)) || 'Credenciales invalidas.');
+      var storage = rol === 'staff' ? window.localStorage : window.sessionStorage;
+      storage.setItem('ww_' + rol + '_user', JSON.stringify(r.d.usuario || {}));
+      var next = new URLSearchParams(location.search).get('next');
+      location.replace(next || (rol === 'staff' ? '/mobile/' : '/panel/'));
+    }).catch(function (e) {
+      err.textContent = e.message || 'No se pudo iniciar sesion.';
+      boton.disabled = false;
+    });
+  });
+})();
+
+</script>
 </body>
 </html>

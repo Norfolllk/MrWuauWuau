@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="/public/csp/csp-shim.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portales · Mr. WuauWuau</title>
@@ -10,10 +10,48 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@500;600;700;800&family=Caveat:wght@600;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site/desing-system.css">
-<link rel="stylesheet" href="/public/csp/public-portales-index.html-style-1.css"><link rel="stylesheet" href="/public/csp/public-portales-index.html-style-2.css">
+<style>
+html,body{background-color:#04100D!important;background-image:linear-gradient(rgba(4,16,13,.74),rgba(4,16,13,.74)),url('/public/site/assets/img/fondo.webp')!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;background-attachment:fixed!important;}.sec-head h2,.mini-head p,.carousel-head h2,.carousel-head p{color:var(--cream)!important;text-shadow:0 2px 12px rgba(0,0,0,.45);}.sec-head p{color:rgba(251,243,224,.82)!important;}
+
+
+</style><style>
+.hub{max-width:1100px;margin:0 auto;padding:100px 28px 80px;}
+.hub-head{text-align:center;max-width:760px;margin:0 auto 42px;}
+.hub-head img{height:64px;margin:0 auto 16px;display:block;}
+.hub-head h1{color:var(--cream);font-size:clamp(2.2rem,4vw,3.4rem);}
+.hub-head p{color:rgba(251,243,224,.82);margin-top:12px;}
+.hub-groups{display:grid;gap:18px;}
+.portal-group{background:var(--white);border:2px solid var(--ink);border-top:5px solid var(--accent,var(--orange));border-radius:var(--radius);box-shadow:4px 4px 0 var(--ink);overflow:hidden;transition:box-shadow .25s;}
+.portal-group.open{box-shadow:6px 6px 0 var(--orange);}
+.group-toggle{width:100%;display:flex;align-items:center;gap:16px;padding:20px 22px;background:transparent;border:none;text-align:left;cursor:pointer;color:var(--ink);font-family:inherit;}
+.group-toggle:hover{background:rgba(11,38,34,.035);}
+.group-num{font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--orange);width:26px;flex:0 0 auto;}
+.group-copy{flex:1;min-width:0;}
+.group-copy strong{display:block;font-family:'Baloo 2',sans-serif;font-size:1.3rem;color:var(--teal-deep);line-height:1.1;}
+.group-copy small{display:block;font-size:.86rem;color:var(--ink-soft);margin-top:4px;}
+.group-count{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--teal-deep);background:var(--teal-pale);border-radius:999px;padding:5px 10px;white-space:nowrap;}
+.group-plus{font-size:1.5rem;line-height:1;color:var(--orange);transition:transform .25s;flex:0 0 auto;}
+.portal-group.open .group-plus{transform:rotate(45deg);}
+.group-body{max-height:0;overflow:hidden;opacity:0;background:rgba(223,242,230,.35);transition:max-height .4s ease,opacity .25s ease;}
+.portal-group.open .group-body{max-height:1100px;opacity:1;}
+.sub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px;padding:0 22px 22px;}
+.hub-card{display:block;color:inherit;text-decoration:none;background:var(--white);border:2px solid var(--ink);border-radius:14px;padding:17px 18px;box-shadow:3px 3px 0 var(--ink);transition:transform .22s,box-shadow .22s,border-color .22s;}
+.hub-card:hover{transform:translateY(-3px);box-shadow:5px 5px 0 var(--orange);border-color:var(--orange);}
+.hub-card .code{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;font-weight:800;color:var(--orange);}
+.hub-card h3{font-family:'Baloo 2',sans-serif;color:var(--teal-deep);font-size:1.08rem;margin:6px 0 4px;}
+.hub-card p{font-size:.84rem;line-height:1.5;color:var(--ink-soft);}
+.hub-card .go{display:inline-block;margin-top:10px;font-size:.76rem;font-weight:800;color:var(--orange);}
+.hub-foot{text-align:center;margin-top:42px;color:rgba(251,243,224,.72);font-size:.85rem;}
+.hub-foot a{color:var(--cream);font-weight:700;}
+@media(max-width:600px){.hub{padding:70px 18px 60px;}.group-toggle{padding:17px 16px;gap:10px;}.group-count{display:none;}.sub-grid{padding:0 16px 18px;grid-template-columns:1fr;}}
+
+</style>
 </head>
 <body>
-<script src="/public/csp/public-portales-index.html-script-1.js"></script><script src="../site/navbar.js"></script>
+<script>
+window.navbarRoot = '../site/';window.navbarExtraActions = '' +  '<button class="icon-btn" id="loginBtn" aria-label="Ingreso">👤<span class="icon-label">Ingreso</span></button>' +  '<button class="icon-btn cart-btn" id="cartBtn" aria-label="Carrito de compras">🛒<span class="cart-badge" id="cartBadge">0</span></button>';
+
+</script><script src="../site/navbar.js"></script>
 <div class="marquee">  <div class="marquee-track">    <span>FRUTI CHELADA</span><span>·</span><span>GOMI CHELADA</span><span>·</span><span>SPECIAL CHELADA</span><span>·</span>    <span>CHAMOY CASERO</span><span>·</span><span>TAJÍN LIMÓN & MARACUYÁ</span><span>·</span><span>YAJI ENCHILADO</span><span>·</span>    <span>FRUTI CHELADA</span><span>·</span><span>GOMI CHELADA</span><span>·</span><span>SPECIAL CHELADA</span><span>·</span>    <span>CHAMOY CASERO</span><span>·</span><span>TAJÍN LIMÓN & MARACUYÁ</span><span>·</span><span>YAJI ENCHILADO</span><span>·</span>  </div></div>
 <main class="hub">
   <div class="hub-head">
@@ -22,7 +60,7 @@
     <p>Tres accesos: equipo, colaboradores y afiliados.</p>
   </div>
   <div class="hub-groups">
-    <section class="portal-group" data-group="equipo" data-style="--accent:#4ADE80">
+    <section class="portal-group" data-group="equipo" style="--accent:#4ADE80">
       <button class="group-toggle" type="button" aria-expanded="false" aria-controls="group-equipo">
         <span class="group-num">01</span>
         <span class="group-copy"><strong>Portal del Equipo</strong><small>Empleados · acceso según área de trabajo</small></span>
@@ -36,7 +74,7 @@
         <a class="hub-card" href="portal-produccion.html"><div class="code">Equipo · Producción</div><h3>Producción</h3><p>Recetas, insumos, mermas y stock de producción.</p><span class="go">Abrir portal</span></a>
       </div></div>
     </section>
-    <section class="portal-group" data-group="colaboradores" data-style="--accent:#C47A3C">
+    <section class="portal-group" data-group="colaboradores" style="--accent:#C47A3C">
       <button class="group-toggle" type="button" aria-expanded="false" aria-controls="group-colaboradores">
         <span class="group-num">02</span>
         <span class="group-copy"><strong>Portal de Colaboradores</strong><small>Proveedores, distribuidores y personal externo</small></span>
@@ -48,7 +86,7 @@
         <a class="hub-card" href="portal-colaborador.html"><div class="code">Colaboradores · Personal</div><h3>Colaborador</h3><p>Agenda, pedidos asignados y estado del turno.</p><span class="go">Abrir portal</span></a>
       </div></div>
     </section>
-    <section class="portal-group" data-group="afiliado" data-style="--accent:#3B82F6">
+    <section class="portal-group" data-group="afiliado" style="--accent:#3B82F6">
       <button class="group-toggle" type="button" aria-expanded="false" aria-controls="group-afiliado">
         <span class="group-num">03</span>
         <span class="group-copy"><strong>Portal de Afiliado</strong><small>Clientes y usuarios finales</small></span>
@@ -95,10 +133,21 @@
   <div class="foot-bottom">
     <span>© 2026 Mr. WuauWuau · Golosinas Mexicanas. Todos los derechos reservados.</span>
     <span>@marycruz.hidalgo · 098 536 3375</span>
-    <span data-style="width:100%;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;"><a href="../site/politica-privacidad.html" data-style="color:rgba(255,255,255,.78);">Privacidad</a><a href="../site/politica-cookies.html" data-style="color:rgba(255,255,255,.78);">Cookies</a><a href="../site/terminos-condiciones.html" data-style="color:rgba(255,255,255,.78);">Términos</a></span>
+    <span style="width:100%;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;"><a href="../site/politica-privacidad.html" style="color:rgba(255,255,255,.78);">Privacidad</a><a href="../site/politica-cookies.html" style="color:rgba(255,255,255,.78);">Cookies</a><a href="../site/terminos-condiciones.html" style="color:rgba(255,255,255,.78);">Términos</a></span>
   </div>
 </footer>
-<script src="/public/csp/public-portales-index.html-script-2.js"></script>
+<script>
+(function(){
+  document.querySelectorAll('.group-toggle').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var group=btn.closest('.portal-group');
+      var open=group.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+})();
+
+</script>
 <script src="../site/app.js"></script>
 </body>
 </html>

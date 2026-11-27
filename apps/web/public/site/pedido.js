@@ -76,7 +76,7 @@ try {
     if (window.__cart) { window.__cart = []; }
     var confirmEl = document.getElementById('pedidoConfirmacion');
     if (confirmEl) {
-      confirmEl.innerHTML = '<div class="pedido-confirm-enviado"><span data-style="font-size:2rem">\u2705</span><p data-style="margin:8px 0 0;font-weight:700;color:var(--teal-deep)">\u00A1Pedido enviado por WhatsApp!</p><p data-style="margin:4px 0 0;font-size:0.85rem;color:var(--ink-soft)">C\u00F3digo de seguimiento: <strong data-style="color:var(--orange)">' + _pendingTrackingId + '</strong></p><p data-style="margin:6px 0 0"><a href="catalogo.html" class="form-submit" data-style="display:inline-block;width:auto;padding:10px 24px;text-decoration:none;font-size:0.85rem">Seguir comprando</a></p></div>';
+      confirmEl.innerHTML = '<div class="pedido-confirm-enviado"><span style="font-size:2rem">\u2705</span><p style="margin:8px 0 0;font-weight:700;color:var(--teal-deep)">\u00A1Pedido enviado por WhatsApp!</p><p style="margin:4px 0 0;font-size:0.85rem;color:var(--ink-soft)">C\u00F3digo de seguimiento: <strong style="color:var(--orange)">' + _pendingTrackingId + '</strong></p><p style="margin:6px 0 0"><a href="catalogo.html" class="form-submit" style="display:inline-block;width:auto;padding:10px 24px;text-decoration:none;font-size:0.85rem">Seguir comprando</a></p></div>';
     }
   };
 

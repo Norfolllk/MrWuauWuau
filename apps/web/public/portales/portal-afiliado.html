@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="/public/csp/csp-shim.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Afiliado / Distribuidor · Mr. Wuau Wuau</title>
@@ -12,8 +12,28 @@
 <body>
 <div class="portal" id="portal"><div class="loading">Cargando portal…</div></div>
 
-<script src="/public/csp/public-portales-portal-afiliado.html-script-1.js"></script>
-<script src="/public/csp/public-portales-portal-afiliado.html-script-2.js"></script>
+<script>
+window.ROL_CONFIG = {
+  id: 'afiliado',
+  label: 'Afiliado / Distribuidor',
+  accent: '#8CC43C',
+  desc: 'Portal de afiliado / distribuidor conectado a la API de Mr. WuauWuau.',
+  modulos: [
+      { id: 'resumen', label: 'Resumen' },
+      { id: 'catalogo', label: 'Catálogo mayorista' },
+      { id: 'pedidos', label: 'Mis pedidos' },
+      { id: 'comisiones', label: 'Comisiones' },
+      { id: 'promos', label: 'Promociones' },
+      { id: 'cuenta', label: 'Mi cuenta' },
+      { id: 'soporte', label: 'Soporte' }
+  ]
+};
+
+</script>
+<script>
+ROL_CONFIG.res={"st": [["📦", "Mis pedidos", "pedidos|count"], ["⏳", "Por entregar", "pedidos|count|estado=Pendiente"], ["💰", "Comisiones", "comisiones|sum:monto"], ["🍬", "Productos", "catalogo|count"]], "ch": "pedidos", "ch2": "comisiones", "cal": "pedidos", "ls": "pedidos", "nt": ["promos|estado=Por vencer|🎟️|{n} promoción(es) por vencer", "pedidos|estado=Enviado|🚚|{n} pedido(s) de tu red en camino", "soporte|estado=Abierto|💬|{n} ticket(s) de soporte abierto(s)"]};ROL_CONFIG.ov={"pedidos": {"ro": 1, "scope": "cliente", "sub": "Pedidos hechos desde tu catálogo mayorista"}};
+
+</script>
 <script src="wuau-portal.js"></script>
 </body>
 </html>

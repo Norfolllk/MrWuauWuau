@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" data-root="../../">
 <head>
-<script src="/public/csp/csp-shim.js"></script>
+
   <meta charset="UTF-8">
   <title>POS / Kiosco · Mr. WuauWuau</title>
   <meta name="description" content="Punto de venta en mostrador: cobra efectivo, tarjeta o transferencia e imprime el ticket.">
@@ -39,20 +39,20 @@
     </div>
   </section>
 
-  <section class="section" data-style="padding-top:10px">
+  <section class="section" style="padding-top:10px">
     <div class="ww-container">
-      <div class="glass-card" data-style="margin-bottom:16px">
+      <div class="glass-card" style="margin-bottom:16px">
         <div class="admin-toolbar">
-          <div class="field" data-style="flex:1;min-width:220px;margin:0">
+          <div class="field" style="flex:1;min-width:220px;margin:0">
             <label for="pos-token">Token de administrador</label>
             <input class="input" id="pos-token" type="password" placeholder="ADMIN_TOKEN" autocomplete="off">
           </div>
           <button class="btn btn--glass" type="button" id="pos-token-save">Guardar token</button>
-          <div class="field" data-style="min-width:170px;margin:0">
+          <div class="field" style="min-width:170px;margin:0">
             <label for="pos-cliente">Cliente</label>
             <input class="input" id="pos-cliente" type="text" value="Mostrador" maxlength="80">
           </div>
-          <div class="field" data-style="min-width:150px;margin:0">
+          <div class="field" style="min-width:150px;margin:0">
             <label for="pos-telefono">Teléfono</label>
             <input class="input" id="pos-telefono" type="tel" value="0000000000" maxlength="20">
           </div>
@@ -63,14 +63,14 @@
       <div class="pos-layout">
         <div>
           <div class="chips" id="pos-filtros"></div>
-          <input class="input" id="pos-buscar" type="search" placeholder="Buscar producto…" data-style="margin:12px 0">
+          <input class="input" id="pos-buscar" type="search" placeholder="Buscar producto…" style="margin:12px 0">
           <div class="pos-products" id="pos-grid">
             <p class="muted">Cargando menú…</p>
           </div>
         </div>
 
         <aside class="pos-panel glass-card">
-          <h2 data-style="font-family:var(--font-display);font-size:1.25rem">Venta actual</h2>
+          <h2 style="font-family:var(--font-display);font-size:1.25rem">Venta actual</h2>
           <div class="pos-lines" id="pos-lines">
             <p class="muted small">Agrega productos del catálogo.</p>
           </div>

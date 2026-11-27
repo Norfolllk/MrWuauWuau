@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="/public/csp/csp-shim.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Operaciones · Mr. Wuau Wuau</title>
@@ -12,8 +12,29 @@
 <body>
 <div class="portal" id="portal"><div class="loading">Cargando portal…</div></div>
 
-<script src="/public/csp/public-portales-portal-operaciones.html-script-1.js"></script>
-<script src="/public/csp/public-portales-portal-operaciones.html-script-2.js"></script>
+<script>
+window.ROL_CONFIG = {
+  id: 'operaciones',
+  label: 'Operaciones',
+  accent: '#3EE8C6',
+  desc: 'Portal de operaciones conectado a la API de Mr. WuauWuau.',
+  modulos: [
+      { id: 'resumen', label: 'Resumen' },
+      { id: 'pedidos', label: 'Pedidos' },
+      { id: 'agenda', label: 'Agenda' },
+      { id: 'inventario', label: 'Inventario' },
+      { id: 'entregas', label: 'Despachos' },
+      { id: 'personal', label: 'Personal' },
+      { id: 'cuenta', label: 'Mi cuenta' },
+      { id: 'soporte', label: 'Soporte' }
+  ]
+};
+
+</script>
+<script>
+ROL_CONFIG.res={"st": [["📦", "Pedidos pendientes", "pedidos|count|estado=Pendiente"], ["📅", "Agenda", "agenda|count|estado=Programada"], ["⚠️", "Inventario bajo", "inventario|count|estado=Bajo"], ["🧑‍🤝‍🧑", "Personal activo", "personal|count|estado=Activo"]], "ch": "inventario", "ch2": "pedidos", "cal": "agenda", "ls": "pedidos", "nt": ["pedidos|estado=Pendiente|📦|{n} pedido(s) pendiente(s) de atender", "inventario|estado!=OK|⚠️|{n} ítem(s) con stock bajo o agotado", "entregas|estado=Retrasada|🚛|{n} entrega(s) retrasada(s)", "agenda|estado=Programada|📅|{n} actividad(es) programada(s)", "soporte|estado=Abierto|💬|{n} ticket(s) de soporte abierto(s)"]};ROL_CONFIG.ov={};
+
+</script>
 <script src="wuau-portal.js"></script>
 </body>
 </html>

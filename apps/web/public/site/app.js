@@ -92,7 +92,7 @@ try { (function() {
           '<div class="login-overlay" id="loginOverlay">' +
             '<div class="login-card">' +
               '<button class="login-close" id="loginClose">✕</button>' +
-              '<img src="' + '../assets/pictures/rotulo.png" alt="Mr. WuauWuau!" data-style="max-width:75%;display:block;margin:0 auto 4px;">' +
+              '<img src="' + '../assets/pictures/rotulo.png" alt="Mr. WuauWuau!" style="max-width:75%;display:block;margin:0 auto 4px;">' +
               '<h3>Ingreso</h3>' +
               '<p class="login-sub">Acceso exclusivo para afiliados, colaboradores y distribuidores.</p>' +
               '<div class="login-tabs">' +

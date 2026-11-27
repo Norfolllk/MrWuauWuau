@@ -101,7 +101,7 @@ function renderDetail(){
   detailEyebrow.textContent = d.tag || 'Producto';
   detailName.textContent = d.name;
   detailWeight.textContent = d.weight;
-  detailPrice.innerHTML = d.priceMain + '<span data-style="font-size:1rem;">' + d.priceSmall + '</span>';
+  detailPrice.innerHTML = d.priceMain + '<span style="font-size:1rem;">' + d.priceSmall + '</span>';
   detailDesc.textContent = d.desc;
   detailImg.src = d.img || '';
   detailImg.alt = d.name;

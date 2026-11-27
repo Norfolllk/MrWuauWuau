@@ -1,7 +1,0 @@
-.nosotros-wrap { padding: 100px 0; }
-.nosotros-grid { max-width: 820px; margin: 0 auto; }
-.nosotros-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
-.nosotros-stats .stat { background: var(--white); border-radius: var(--radius); padding: 20px; text-align: center; border: 2px solid var(--ink); }
-.nosotros-stats .stat b { display: block; font-family: 'Anton', sans-serif; font-size: 1.8rem; color: var(--orange); line-height: 1; }
-.nosotros-stats .stat span { font-size: .8rem; color: var(--ink-soft); }
-.body-text { line-height: 1.7; color: var(--ink-soft); font-size: .95rem; margin-bottom: 12px; }

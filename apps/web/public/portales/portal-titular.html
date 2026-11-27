@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script src="/public/csp/csp-shim.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Titular / Direccion · Mr. Wuau Wuau</title>
@@ -12,8 +12,31 @@
 <body>
 <div class="portal" id="portal"><div class="loading">Cargando portal…</div></div>
 
-<script src="/public/csp/public-portales-portal-titular.html-script-1.js"></script>
-<script src="/public/csp/public-portales-portal-titular.html-script-2.js"></script>
+<script>
+window.ROL_CONFIG = {
+  id: 'titular',
+  label: 'Titular / Direccion',
+  accent: '#FFC93C',
+  desc: 'Portal de titular / direccion conectado a la API de Mr. WuauWuau.',
+  modulos: [
+      { id: 'resumen', label: 'Resumen' },
+      { id: 'pedidos', label: 'Pedidos' },
+      { id: 'produccion', label: 'Producción' },
+      { id: 'inventario', label: 'Inventario' },
+      { id: 'caja', label: 'Caja' },
+      { id: 'reportes', label: 'Reportes' },
+      { id: 'clientes', label: 'Clientes' },
+      { id: 'personal', label: 'Personal' },
+      { id: 'cuenta', label: 'Mi cuenta' },
+      { id: 'soporte', label: 'Soporte' }
+  ]
+};
+
+</script>
+<script>
+ROL_CONFIG.res={"st": [["💵", "Ingresos", "caja|sum:monto|tipo=Ingreso"], ["🧾", "Egresos", "caja|sum:monto|tipo=Egreso"], ["📦", "Pedidos pendientes", "pedidos|count|estado=Pendiente"], ["👥", "Clientes", "clientes|count"]], "ch": "pedidos", "ch2": "inventario", "cal": "pedidos", "ls": "pedidos", "nt": ["pedidos|estado=Pendiente|📦|{n} pedido(s) pendiente(s) de atender", "inventario|estado!=OK|⚠️|{n} ítem(s) con stock bajo o agotado", "calidad|resultado=Rechazado|⛔|{n} lote(s) rechazado(s) por calidad", "pagos|estado=Vencido|💳|{n} pago(s) vencido(s)", "soporte|estado=Abierto|💬|{n} ticket(s) de soporte abierto(s)"]};ROL_CONFIG.ov={};
+
+</script>
 <script src="wuau-portal.js"></script>
 </body>
 </html>

@@ -31,15 +31,15 @@
   // ---------- plantillas pequeñas ----------
   const titulo = (t, extra, sub) => `<div class="top"><div><h1>${t}</h1>${sub ? `<p>${sub}</p>` : ''}</div><div class="row wrap">${extra || ''}</div></div>`;
   const vacio = (t) => `<div class="empty">${t}</div>`;
-  const kpi = (l, n, color) => `<div class="card kpi"><p>${l}</p><div class="n" ${color ? `data-style="color:${color}"` : ''}>${n}</div></div>`;
+  const kpi = (l, n, color) => `<div class="card kpi"><p>${l}</p><div class="n" ${color ? `style="color:${color}"` : ''}>${n}</div></div>`;
   const barras = (lista, etiqueta, valor, fmt) => {
     const max = Math.max(1, ...lista.map(valor));
-    return lista.length ? lista.map(x => `<div data-style="margin:12px 0"><div class="row between"><span>${esc(etiqueta(x))}</span><b>${fmt ? fmt(valor(x)) : valor(x)}</b></div><div class="bar"><i data-style="width:${valor(x) / max * 100}%"></i></div></div>`).join('') : vacio('Sin datos en este rango.');
+    return lista.length ? lista.map(x => `<div style="margin:12px 0"><div class="row between"><span>${esc(etiqueta(x))}</span><b>${fmt ? fmt(valor(x)) : valor(x)}</b></div><div class="bar"><i style="width:${valor(x) / max * 100}%"></i></div></div>`).join('') : vacio('Sin datos en este rango.');
   };
 
   function campoHtml(c) {
     const id = 'f-' + c.id, v = c.valor == null ? '' : c.valor, req = c.req ? 'required' : '';
-    if (c.tipo === 'checkbox') return `<label data-style="text-transform:none;letter-spacing:0;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text)"><input type="checkbox" id="${id}" name="${c.id}" data-style="width:20px;height:20px" ${v ? 'checked' : ''}> ${esc(c.label)}</label>`;
+    if (c.tipo === 'checkbox') return `<label style="text-transform:none;letter-spacing:0;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text)"><input type="checkbox" id="${id}" name="${c.id}" style="width:20px;height:20px" ${v ? 'checked' : ''}> ${esc(c.label)}</label>`;
     let inp;
     if (c.tipo === 'textarea') inp = `<textarea id="${id}" name="${c.id}" rows="3" ${c.max ? `maxlength="${c.max}"` : ''} ${req}>${esc(v)}</textarea>`;
     else if (c.tipo === 'select') inp = `<select id="${id}" name="${c.id}">${c.opciones.map(o => `<option value="${esc(o[0])}" ${String(o[0]) === String(v) ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
@@ -49,7 +49,7 @@
   // Cuadro con formulario: valida con los atributos del navegador, muestra el error del servidor dentro del cuadro.
   function formulario(tit, campos, boton, enviar, nota) {
     const m = P.openModal(`<h2>${esc(tit)}</h2>${nota ? `<p>${nota}</p>` : ''}<form id="m-form">${campos.map(campoHtml).join('')}<div id="m-err"></div>
-      <div class="row between" data-style="margin-top:18px"><button type="button" class="btn ghost" data-m="cancelar">Cancelar</button><button type="submit" class="btn">${esc(boton)}</button></div></form>`);
+      <div class="row between" style="margin-top:18px"><button type="button" class="btn ghost" data-m="cancelar">Cancelar</button><button type="submit" class="btn">${esc(boton)}</button></div></form>`);
     m.querySelector('[data-m=cancelar]').addEventListener('click', P.closeModal);
     m.querySelector('form').addEventListener('submit', (ev) => {
       ev.preventDefault();
@@ -59,19 +59,19 @@
       Promise.resolve().then(() => enviar(vals)).then(() => { P.closeModal(); recargar(); }).catch((e) => {
         b.disabled = false;
         if (e && e.status === 401) { P.closeModal(); return fallo(e); }
-        $('#m-err').innerHTML = `<div class="alert error" data-style="margin-top:12px" role="alert">${esc(e && e.message === 'local' ? e.detalle : P.msgError(e))}</div>`;
+        $('#m-err').innerHTML = `<div class="alert error" style="margin-top:12px" role="alert">${esc(e && e.message === 'local' ? e.detalle : P.msgError(e))}</div>`;
       });
     });
     return m;
   }
   function confirmar(tit, texto, boton, accion) {
-    const m = P.openModal(`<h2>${esc(tit)}</h2><p>${texto}</p><div id="m-err"></div><div class="row between" data-style="margin-top:18px"><button class="btn ghost" data-m="no">Cancelar</button><button class="btn" data-m="si">${esc(boton)}</button></div>`);
+    const m = P.openModal(`<h2>${esc(tit)}</h2><p>${texto}</p><div id="m-err"></div><div class="row between" style="margin-top:18px"><button class="btn ghost" data-m="no">Cancelar</button><button class="btn" data-m="si">${esc(boton)}</button></div>`);
     m.querySelector('[data-m=no]').addEventListener('click', P.closeModal);
     m.querySelector('[data-m=si]').addEventListener('click', (ev) => {
       ev.target.disabled = true;
       Promise.resolve().then(accion).then(() => { P.closeModal(); recargar(); }).catch((e) => {
         ev.target.disabled = false; if (e.status === 401) { P.closeModal(); return fallo(e); }
-        $('#m-err').innerHTML = `<div class="alert error" data-style="margin-top:12px">${esc(P.msgError(e))}</div>`;
+        $('#m-err').innerHTML = `<div class="alert error" style="margin-top:12px">${esc(P.msgError(e))}</div>`;
       });
     });
   }
@@ -88,10 +88,10 @@
   // ---------- login ----------
   function pantallaLogin(aviso) {
     app.innerHTML = `<div class="login"><div class="card"><h1>Mr. WuauWuau</h1><p>Portal del Administrador</p>
-      ${aviso ? `<div class="alert error" data-style="margin-top:12px" role="alert">${esc(aviso)}</div>` : ''}
+      ${aviso ? `<div class="alert error" style="margin-top:12px" role="alert">${esc(aviso)}</div>` : ''}
       <form id="f-login"><label for="l-u">Usuario</label><input id="l-u" name="usuario" autocomplete="username" required>
       <label for="l-p">Contraseña</label><input id="l-p" name="password" type="password" autocomplete="current-password" required>
-      <button class="btn big" data-style="margin-top:18px" type="submit">Entrar</button></form></div></div>`;
+      <button class="btn big" style="margin-top:18px" type="submit">Entrar</button></form></div></div>`;
     $('#f-login').addEventListener('submit', (ev) => {
       ev.preventDefault();
       const b = ev.target.querySelector('button'); b.disabled = true;
@@ -99,7 +99,7 @@
         b.disabled = false; ev.target.password.value = '';
         const msg = e.status === 401 ? 'Usuario o contraseña incorrectos.' : P.msgError(e);
         const box = app.querySelector('.alert'); if (box) box.remove();
-        ev.target.insertAdjacentHTML('beforebegin', `<div class="alert error" data-style="margin-top:12px" role="alert">${esc(msg)}</div>`);
+        ev.target.insertAdjacentHTML('beforebegin', `<div class="alert error" style="margin-top:12px" role="alert">${esc(msg)}</div>`);
       });
     });
   }
@@ -144,15 +144,15 @@
   // =====================================================================
   function pgResumen() {
     const r = st.d.resumen, p = r.pedidos, c = r.caja_hoy;
-    const k = (e, color) => `<div class="card kpi" data-style="cursor:pointer" data-act="irPedidos" data-v="${e}"><p>${ESTADOS[e][0]} ${ESTADOS[e][1]}</p><div class="n" data-style="color:${color}">${p[e]}</div></div>`;
+    const k = (e, color) => `<div class="card kpi" style="cursor:pointer" data-act="irPedidos" data-v="${e}"><p>${ESTADOS[e][0]} ${ESTADOS[e][1]}</p><div class="n" style="color:${color}">${p[e]}</div></div>`;
     return titulo('Resumen del día', '<button class="btn" data-act="nuevoPedido">+ Nuevo pedido</button><a class="btn ghost" href="pos/">Abrir POS</a>', new Date().toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'long' })) +
       `<div class="grid4">${k('nuevo', 'var(--s-nuevo)')}${k('en_preparacion', 'var(--s-prep)')}${k('listo', 'var(--tealL)')}${kpi('📦 Entregados hoy', p.entregados_hoy, 'var(--s-ent)')}</div>
-      <div class="grid3" data-style="margin-top:14px">
-        <div class="card"><h3>💰 Caja de hoy</h3><div class="item-line"><span>Ingresos</span><b data-style="color:var(--tealL)">${money(c.ingresos)}</b></div><div class="item-line"><span>Gastos</span><b data-style="color:var(--s-prep)">${money(c.gastos)}</b></div><div class="item-line"><span>Balance</span><b data-style="color:var(--yellow)">${money(c.balance)}</b></div></div>
+      <div class="grid3" style="margin-top:14px">
+        <div class="card"><h3>💰 Caja de hoy</h3><div class="item-line"><span>Ingresos</span><b style="color:var(--tealL)">${money(c.ingresos)}</b></div><div class="item-line"><span>Gastos</span><b style="color:var(--s-prep)">${money(c.gastos)}</b></div><div class="item-line"><span>Balance</span><b style="color:var(--yellow)">${money(c.balance)}</b></div></div>
         <div class="card"><h3>⚠️ Stock bajo</h3>${r.stock_bajo.length ? r.stock_bajo.map(i => `<div class="item-line"><span>${esc(i.nombre)}</span><span>${i.stock_actual} / mín. ${i.stock_minimo} ${esc(i.unidad)}</span></div>`).join('') : '<p>Todo en orden ✔</p>'}</div>
-        <div class="card"><h3>📍 Stand de hoy</h3>${r.stand_hoy.length ? r.stand_hoy.map(s => `<p data-style="color:var(--text)">${esc(s.lugar)}<br>${esc(s.desde)} a ${esc(s.hasta)}</p>`).join('') : '<p>No hay ubicación cargada para hoy.</p>'}</div>
+        <div class="card"><h3>📍 Stand de hoy</h3>${r.stand_hoy.length ? r.stand_hoy.map(s => `<p style="color:var(--text)">${esc(s.lugar)}<br>${esc(s.desde)} a ${esc(s.hasta)}</p>`).join('') : '<p>No hay ubicación cargada para hoy.</p>'}</div>
       </div>
-      <div class="card" data-style="margin-top:14px"><h3>Próximas entregas</h3>${r.proximas_entregas.length ? r.proximas_entregas.map(o => `<div class="fila" data-style="cursor:pointer" data-act="abrirDesde" data-v="${esc(o.id)}"><span><b>${fechaHora(o.fecha_solicitada)}</b> · ${esc(o.id)} · ${esc(o.cliente_nombre)}</span><span>${ENTREGA[o.tipo_entrega]} ${chip(o.estado)}</span></div>`).join('') : vacio('Sin entregas pendientes 🎉')}</div>`;
+      <div class="card" style="margin-top:14px"><h3>Próximas entregas</h3>${r.proximas_entregas.length ? r.proximas_entregas.map(o => `<div class="fila" style="cursor:pointer" data-act="abrirDesde" data-v="${esc(o.id)}"><span><b>${fechaHora(o.fecha_solicitada)}</b> · ${esc(o.id)} · ${esc(o.cliente_nombre)}</span><span>${ENTREGA[o.tipo_entrega]} ${chip(o.estado)}</span></div>`).join('') : vacio('Sin entregas pendientes 🎉')}</div>`;
   }
 
   function pgPedidos() {
@@ -161,14 +161,14 @@
     const t = st.tab.pedidos;
     const filas = st.d.pedidos.map(o => {
       const n = SIGUIENTE[o.estado];
-      return `<div class="order" data-act="abrir" data-v="${esc(o.id)}"><b data-style="font-family:'Baloo 2'">${esc(o.id)}</b><span>${chip(o.estado)}</span>
+      return `<div class="order" data-act="abrir" data-v="${esc(o.id)}"><b style="font-family:'Baloo 2'">${esc(o.id)}</b><span>${chip(o.estado)}</span>
         <div><div>${esc(o.cliente_nombre)} · ${itemsTxt(o)}</div><p>${ENTREGA[o.tipo_entrega]} · ${fechaHora(o.fecha_solicitada)} · ${CANAL[o.canal] || ''}${o.pagado ? ' · 💵 pagado' : ''}</p></div>
         <b>${money(o.total)}</b>${n ? `<button class="btn sm" data-act="avanzar" data-v="${esc(o.id)}" data-s="${o.estado}">${n[1]} ▸</button>` : '<span></span>'}</div>`;
     }).join('');
     return titulo('Pedidos', '<button class="btn" data-act="nuevoPedido">+ Nuevo pedido manual</button>') +
       `<div class="tabs">${tabs.map(([k, l, n]) => `<button class="${t === k && !st.q ? 'on' : ''}" data-act="tab" data-g="pedidos" data-v="${k}">${l}${n != null ? ' ' + n : ''}</button>`).join('')}</div>
-      <input id="busq" data-q="1" placeholder="🔎 Buscar por código, teléfono o nombre (busca en todos los pedidos)…" value="${esc(st.q)}" data-style="margin-bottom:14px">
-      <div class="card" data-style="padding:0">${filas || vacio('No hay pedidos en esta vista.')}</div>${st.d.pedidos.length >= 200 ? '<p class="muted" data-style="margin-top:8px">Se muestran los primeros 200; usa el buscador para encontrar uno específico.</p>' : ''}`;
+      <input id="busq" data-q="1" placeholder="🔎 Buscar por código, teléfono o nombre (busca en todos los pedidos)…" value="${esc(st.q)}" style="margin-bottom:14px">
+      <div class="card" style="padding:0">${filas || vacio('No hay pedidos en esta vista.')}</div>${st.d.pedidos.length >= 200 ? '<p class="muted" style="margin-top:8px">Se muestran los primeros 200; usa el buscador para encontrar uno específico.</p>' : ''}`;
   }
 
   function pgDetalle() {
@@ -176,17 +176,17 @@
     const n = SIGUIENTE[o.estado], puedeCancelar = ['nuevo', 'en_preparacion'].includes(o.estado);
     return `<div class="top"><div class="row"><button class="btn ghost sm" data-act="volver">← Volver</button><h1>${esc(o.id)}</h1></div>${chip(o.estado)}</div>
       <div class="grid2">
-        <div class="card"><div class="row between"><div><h3>${esc(o.cliente_nombre)}</h3><p>📞 <a href="tel:${esc(o.cliente_tel)}">${esc(o.cliente_tel)}</a> · ${CANAL[o.canal] || ''}</p></div><b data-style="font-family:'Baloo 2';font-size:1.6rem;color:var(--yellow)">${money(o.total)}</b></div>
-          ${o.notas ? `<p data-style="margin-top:8px;color:var(--yellow)">📝 ${esc(o.notas)}</p>` : ''}
-          <div data-style="margin:14px 0">${o.items.map(i => `<div class="item-line"><span>${esc(i.nombre)} ×${i.cantidad} <span class="muted">· picor ${esc(i.picor || '—')}</span></span><span>${money(i.precio_unitario * i.cantidad)}</span></div>`).join('')}
+        <div class="card"><div class="row between"><div><h3>${esc(o.cliente_nombre)}</h3><p>📞 <a href="tel:${esc(o.cliente_tel)}">${esc(o.cliente_tel)}</a> · ${CANAL[o.canal] || ''}</p></div><b style="font-family:'Baloo 2';font-size:1.6rem;color:var(--yellow)">${money(o.total)}</b></div>
+          ${o.notas ? `<p style="margin-top:8px;color:var(--yellow)">📝 ${esc(o.notas)}</p>` : ''}
+          <div style="margin:14px 0">${o.items.map(i => `<div class="item-line"><span>${esc(i.nombre)} ×${i.cantidad} <span class="muted">· picor ${esc(i.picor || '—')}</span></span><span>${money(i.precio_unitario * i.cantidad)}</span></div>`).join('')}
           ${o.descuento ? `<div class="item-line"><span>Cupón ${esc(o.cupon_codigo)}</span><span>−${money(o.descuento)}</span></div>` : ''}</div>
           <p>${ENTREGA[o.tipo_entrega]}${o.direccion ? ' · ' + esc(o.direccion) : ''}<br>🕑 ${fechaHora(o.fecha_solicitada)}</p>
-          ${o.calificacion ? `<p data-style="margin-top:10px"><span class="stars">${stars(o.calificacion.estrellas)}</span> ${o.calificacion.comentario ? '“' + esc(o.calificacion.comentario) + '”' : ''}</p>` : ''}</div>
+          ${o.calificacion ? `<p style="margin-top:10px"><span class="stars">${stars(o.calificacion.estrellas)}</span> ${o.calificacion.comentario ? '“' + esc(o.calificacion.comentario) + '”' : ''}</p>` : ''}</div>
         <div class="card"><h3>Pago</h3>
           <div class="fila"><span>${o.pagado ? `<span class="chip ok">💵 Pagado · ${esc(o.metodo_pago)}</span>` : '<span class="chip nuevo">Pendiente de cobro</span>'}</span>
             ${o.estado === 'cancelado' ? '' : o.pagado ? `<button class="btn ghost sm" data-act="despagar" data-v="${esc(o.id)}">Desmarcar pago</button>` : `<button class="btn sm" data-act="pagar" data-v="${esc(o.id)}">Marcar pagado</button>`}</div>
-          <p data-style="font-size:12px">El pago es independiente del estado: un pedido puede entregarse y cobrarse después.</p>
-          <div class="row between" data-style="margin:16px 0">${puedeCancelar ? `<button class="btn ghost" data-act="cancelar" data-v="${esc(o.id)}">✖ Cancelar pedido</button>` : '<span></span>'}${n ? `<button class="btn" data-act="avanzar" data-v="${esc(o.id)}" data-s="${o.estado}">${n[1]} ▸</button>` : ''}</div>
+          <p style="font-size:12px">El pago es independiente del estado: un pedido puede entregarse y cobrarse después.</p>
+          <div class="row between" style="margin:16px 0">${puedeCancelar ? `<button class="btn ghost" data-act="cancelar" data-v="${esc(o.id)}">✖ Cancelar pedido</button>` : '<span></span>'}${n ? `<button class="btn" data-act="avanzar" data-v="${esc(o.id)}" data-s="${o.estado}">${n[1]} ▸</button>` : ''}</div>
           <h3>Historial</h3>${o.historial.map(h => `<div class="item-line"><span>${chip(h.estado)}</span><span class="muted">${esc(h.cambiado_por)} · ${fechaHora(h.cambiado_en)}</span></div>`).join('')}</div>
       </div>`;
   }
@@ -196,20 +196,20 @@
     try { prods = (await api('GET', '/productos')).productos.filter(p => p.activo); } catch (e) { return fallo(e); }
     if (!prods.length) return P.toast('No hay productos activos en el catálogo.', 'error');
     const opt = prods.map(p => `<option value="${esc(p.id)}">${esc(p.nombre)} — ${money(p.precio)}</option>`).join('');
-    const fila = () => `<div class="row lin" data-style="margin-top:8px"><select class="lp">${opt}</select><input class="lc" type="number" min="1" max="99" value="1" data-style="width:84px" aria-label="Cantidad"><button type="button" class="btn ghost sm" data-m="quitar" aria-label="Quitar">✕</button></div>`;
+    const fila = () => `<div class="row lin" style="margin-top:8px"><select class="lp">${opt}</select><input class="lc" type="number" min="1" max="99" value="1" style="width:84px" aria-label="Cantidad"><button type="button" class="btn ghost sm" data-m="quitar" aria-label="Quitar">✕</button></div>`;
     const m = P.openModal(`<h2>Nuevo pedido manual</h2><form id="m-form"><label>Productos</label><div id="m-lineas">${fila()}</div>
-      <button type="button" class="btn ghost sm" data-style="margin-top:8px" data-m="mas">+ Producto</button>
+      <button type="button" class="btn ghost sm" style="margin-top:8px" data-m="mas">+ Producto</button>
       <label for="n-nombre">Cliente</label><input id="n-nombre" required maxlength="80">
       <label for="n-tel">Teléfono</label><input id="n-tel" type="tel" required maxlength="20" placeholder="0991234567">
       <div class="grid2"><div><label for="n-canal">Canal</label><select id="n-canal"><option value="whatsapp">WhatsApp</option><option value="stand">Stand</option></select></div>
       <div><label for="n-ent">Entrega</label><select id="n-ent"><option value="recoger">Recoger en stand</option><option value="domicilio">Domicilio</option><option value="evento">Evento</option></select></div></div>
       <label for="n-dir">Dirección (domicilio o evento)</label><input id="n-dir" maxlength="200">
       <div class="grid2"><div><label for="n-picor">Picor</label><select id="n-picor"><option>suave</option><option selected>medio</option><option>picante</option><option>extra</option></select></div>
-      <div><label for="n-cup">Cupón</label><input id="n-cup" maxlength="30" data-style="text-transform:uppercase"></div></div>
+      <div><label for="n-cup">Cupón</label><input id="n-cup" maxlength="30" style="text-transform:uppercase"></div></div>
       <label for="n-notas">Notas</label><input id="n-notas" maxlength="500">
-      <label data-style="text-transform:none;letter-spacing:0;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text)"><input type="checkbox" id="n-pag" data-style="width:20px;height:20px"> Ya está cobrado</label>
-      <select id="n-met" class="hidden" data-style="margin-top:8px"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option></select>
-      <div id="m-err"></div><div class="row between" data-style="margin-top:18px"><button type="button" class="btn ghost" data-m="cancelar">Cancelar</button><button type="submit" class="btn">Crear pedido</button></div></form>`);
+      <label style="text-transform:none;letter-spacing:0;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text)"><input type="checkbox" id="n-pag" style="width:20px;height:20px"> Ya está cobrado</label>
+      <select id="n-met" class="hidden" style="margin-top:8px"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option></select>
+      <div id="m-err"></div><div class="row between" style="margin-top:18px"><button type="button" class="btn ghost" data-m="cancelar">Cancelar</button><button type="submit" class="btn">Crear pedido</button></div></form>`);
     const lineas = m.querySelector('#m-lineas');
     m.querySelector('[data-m=cancelar]').addEventListener('click', P.closeModal);
     m.querySelector('[data-m=mas]').addEventListener('click', () => lineas.insertAdjacentHTML('beforeend', fila()));
@@ -222,7 +222,7 @@
       const picor = m.querySelector('#n-picor').value;
       const items = Object.entries(juntos).filter(([, c]) => c > 0).map(([producto_id, cantidad]) => ({ producto_id, cantidad: Math.min(99, cantidad), picor }));
       const ent = m.querySelector('#n-ent').value, dir = m.querySelector('#n-dir').value.trim();
-      const err = (t) => { m.querySelector('#m-err').innerHTML = `<div class="alert error" data-style="margin-top:12px" role="alert">${esc(t)}</div>`; };
+      const err = (t) => { m.querySelector('#m-err').innerHTML = `<div class="alert error" style="margin-top:12px" role="alert">${esc(t)}</div>`; };
       if (!items.length) return err('Agrega al menos un producto con cantidad.');
       if (ent !== 'recoger' && !dir) return err('La dirección es obligatoria para domicilio o evento.');
       const body = { nombre: m.querySelector('#n-nombre').value.trim(), telefono: m.querySelector('#n-tel').value.trim(), canal: m.querySelector('#n-canal').value, tipo_entrega: ent, items };
@@ -252,14 +252,14 @@
     const t = st.tab.incidencias;
     return titulo('Incidencias', '', 'Las reporta el Staff durante la operación.') +
       `<div class="tabs">${[['abierta', 'Abiertas'], ['resuelta', 'Resueltas'], ['todas', 'Todas']].map(([k, l]) => `<button class="${t === k ? 'on' : ''}" data-act="tab" data-g="incidencias" data-v="${k}">${l}</button>`).join('')}</div>
-      <div class="card">${st.d.incidencias.length ? st.d.incidencias.map(i => `<div class="fila"><span><span class="chip ${i.estado === 'abierta' ? 'nuevo' : 'ok'}">${i.estado === 'abierta' ? 'Abierta' : 'Resuelta'}</span> ${esc(i.descripcion)}<br><span class="muted">${i.pedido_id ? `Pedido <a href="#" data-act="abrirDesde" data-v="${esc(i.pedido_id)}" data-style="color:var(--yellow)">${esc(i.pedido_id)}</a> · ` : ''}por ${esc(i.reportado_por)} · ${fechaHora(i.creado_en)}</span></span>${i.estado === 'abierta' ? `<button class="btn sm" data-act="resolver" data-v="${esc(i.id)}">Resolver</button>` : ''}</div>`).join('') : vacio('No hay incidencias en esta vista.')}</div>`;
+      <div class="card">${st.d.incidencias.length ? st.d.incidencias.map(i => `<div class="fila"><span><span class="chip ${i.estado === 'abierta' ? 'nuevo' : 'ok'}">${i.estado === 'abierta' ? 'Abierta' : 'Resuelta'}</span> ${esc(i.descripcion)}<br><span class="muted">${i.pedido_id ? `Pedido <a href="#" data-act="abrirDesde" data-v="${esc(i.pedido_id)}" style="color:var(--yellow)">${esc(i.pedido_id)}</a> · ` : ''}por ${esc(i.reportado_por)} · ${fechaHora(i.creado_en)}</span></span>${i.estado === 'abierta' ? `<button class="btn sm" data-act="resolver" data-v="${esc(i.id)}">Resolver</button>` : ''}</div>`).join('') : vacio('No hay incidencias en esta vista.')}</div>`;
   }
 
   function pgCatalogo() {
     const fila = (p) => `<div class="fila"><span>${esc(p.emoji || '')} <b>${esc(p.nombre)}</b><br><span class="muted">${esc(p.descripcion || '')}</span></span><span class="row"><b>${money(p.precio)}</b><span class="chip ${p.activo ? 'ok' : 'off'}">${p.activo ? 'Activo' : 'Inactivo'}</span><button class="btn ghost sm" data-act="editarProd" data-v="${esc(p.id)}">Editar</button><button class="btn ghost sm" data-act="toggleProd" data-v="${esc(p.id)}">${p.activo ? 'Desactivar' : 'Activar'}</button></span></div>`;
     const grupo = (t) => st.d.productos.filter(p => p.tipo === t).map(fila).join('') || vacio('Sin productos.');
     return titulo('Catálogo', '<button class="btn" data-act="nuevoProd">+ Nuevo producto</button>', 'Lo que se vende en el sitio. Cambiar un precio <b>no</b> altera los pedidos ya hechos.') +
-      `<div class="card"><h3>Combos</h3>${grupo('combo')}</div><div class="card" data-style="margin-top:14px"><h3>Productos individuales</h3>${grupo('individual')}</div>`;
+      `<div class="card"><h3>Combos</h3>${grupo('combo')}</div><div class="card" style="margin-top:14px"><h3>Productos individuales</h3>${grupo('individual')}</div>`;
   }
   const camposProd = (p) => [
     { id: 'nombre', label: 'Nombre', valor: p.nombre, req: true, max: 80 }, { id: 'descripcion', label: 'Descripción', tipo: 'textarea', valor: p.descripcion, max: 300 },
@@ -283,13 +283,13 @@
 
   function pgClientes() {
     return titulo('Clientes', '', 'Se crean solos con cada pedido (la clave es el teléfono). Toca uno para ver su historial y notas.') +
-      `<input id="busq" data-q="1" placeholder="🔎 Buscar por nombre o teléfono…" value="${esc(st.q)}" data-style="margin-bottom:14px">
+      `<input id="busq" data-q="1" placeholder="🔎 Buscar por nombre o teléfono…" value="${esc(st.q)}" style="margin-bottom:14px">
       <div class="card scroll"><table class="t"><tr><th>Cliente</th><th>Teléfono</th><th>Pedidos</th><th>Gastado</th><th>Último</th><th>Notas</th></tr>
       ${st.d.clientes.map(c => `<tr class="click" data-act="verCliente" data-v="${esc(c.telefono)}"><td><b>${esc(c.nombre)}</b></td><td>${esc(c.telefono)}</td><td>${c.pedidos}</td><td>${money(c.gastado)}</td><td>${c.ultimo_pedido ? fechaHora(c.ultimo_pedido) : '—'}</td><td class="muted">${esc((c.notas || '').slice(0, 40))}</td></tr>`).join('')}</table>${st.d.clientes.length ? '' : vacio('Sin clientes todavía.')}</div>`;
   }
   async function verCliente(tel) {
     let c; try { c = await api('GET', '/clientes/' + encodeURIComponent(tel)); } catch (e) { return fallo(e); }
-    const hist = `<div data-style="margin:10px 0 4px">${c.historial.length ? c.historial.map(o => `<div class="item-line"><span>${esc(o.id)} ${chip(o.estado)}</span><span>${money(o.total)} · ${fechaHora(o.creado_en)}</span></div>`).join('') : '<p>Sin pedidos.</p>'}</div>`;
+    const hist = `<div style="margin:10px 0 4px">${c.historial.length ? c.historial.map(o => `<div class="item-line"><span>${esc(o.id)} ${chip(o.estado)}</span><span>${money(o.total)} · ${fechaHora(o.creado_en)}</span></div>`).join('') : '<p>Sin pedidos.</p>'}</div>`;
     formulario(c.nombre, [{ id: 'nombre', label: 'Nombre', valor: c.nombre, req: true, max: 80 }, { id: 'direccion_habitual', label: 'Dirección habitual', valor: c.direccion_habitual, max: 200 },
       { id: 'notas', label: 'Notas (picor preferido, alergias)', tipo: 'textarea', valor: c.notas, max: 500 }], 'Guardar',
       (v) => api('PATCH', '/clientes/' + encodeURIComponent(tel), { nombre: v.nombre.trim(), direccion_habitual: v.direccion_habitual.trim() || null, notas: v.notas.trim() || null }),
@@ -300,14 +300,14 @@
     const c = st.d.cal;
     return titulo('Satisfacción', '', 'Calificaciones que dejan los clientes sobre sus pedidos entregados.') +
       `<div class="grid3">${kpi('Promedio', c.total ? c.promedio.toFixed(2) + ' ★' : '—', 'var(--yellow)')}${kpi('Calificaciones', c.total)}${kpi('Entregados por calificar', c.por_calificar, 'var(--s-prep)')}</div>
-      <div class="card" data-style="margin-top:14px">${c.calificaciones.length ? c.calificaciones.map(x => `<div class="fila"><span><span class="stars">${stars(x.estrellas)}</span> ${esc(x.cliente_nombre)} · ${esc(x.pedido_id)}<br><span class="muted">${x.comentario ? '“' + esc(x.comentario) + '”' : 'Sin comentario'}</span></span><span class="muted">${fechaHora(x.creado_en)}</span></div>`).join('') : vacio('Aún no hay calificaciones.')}</div>`;
+      <div class="card" style="margin-top:14px">${c.calificaciones.length ? c.calificaciones.map(x => `<div class="fila"><span><span class="stars">${stars(x.estrellas)}</span> ${esc(x.cliente_nombre)} · ${esc(x.pedido_id)}<br><span class="muted">${x.comentario ? '“' + esc(x.comentario) + '”' : 'Sin comentario'}</span></span><span class="muted">${fechaHora(x.creado_en)}</span></div>`).join('') : vacio('Aún no hay calificaciones.')}</div>`;
   }
 
   function pgInventario() {
     const chk = st.d.checklist;
     return titulo('Inventario', '<button class="btn" data-act="nuevoInsumo">+ Nuevo insumo</button>', 'Ajuste manual del stock; la alerta salta cuando el stock baja del mínimo.') +
-      `<div class="card">${st.d.inventario.map(i => `<div class="fila"><span><b>${esc(i.nombre)}</b> <span class="muted">· mín. ${i.stock_minimo} ${esc(i.unidad)}</span></span><span class="row"><b data-style="min-width:90px;text-align:right">${i.stock_actual} ${esc(i.unidad)}</b><span class="chip ${i.bajo ? 'bajo' : 'ok'}">${i.bajo ? '⚠ Bajo' : 'OK'}</span><button class="btn ghost sm" data-act="ajuste" data-v="${esc(i.id)}">Ajustar</button><button class="btn ghost sm" data-act="minimo" data-v="${esc(i.id)}">Mínimo</button></span></div>`).join('') || vacio('Sin insumos.')}</div>
-      <div class="card" data-style="margin-top:14px"><div class="row between"><h3>🧃 Checklist de insumos de hoy (${esc(chk.fecha)})</h3><button class="btn sm" data-act="editarChecklist">Armar checklist</button></div>
+      `<div class="card">${st.d.inventario.map(i => `<div class="fila"><span><b>${esc(i.nombre)}</b> <span class="muted">· mín. ${i.stock_minimo} ${esc(i.unidad)}</span></span><span class="row"><b style="min-width:90px;text-align:right">${i.stock_actual} ${esc(i.unidad)}</b><span class="chip ${i.bajo ? 'bajo' : 'ok'}">${i.bajo ? '⚠ Bajo' : 'OK'}</span><button class="btn ghost sm" data-act="ajuste" data-v="${esc(i.id)}">Ajustar</button><button class="btn ghost sm" data-act="minimo" data-v="${esc(i.id)}">Mínimo</button></span></div>`).join('') || vacio('Sin insumos.')}</div>
+      <div class="card" style="margin-top:14px"><div class="row between"><h3>🧃 Checklist de insumos de hoy (${esc(chk.fecha)})</h3><button class="btn sm" data-act="editarChecklist">Armar checklist</button></div>
       <p>Lo que Staff debe llevar al stand; lo marcan desde su celular.</p>${chk.items.length ? chk.items.map(i => `<div class="fila"><span>${esc(i.nombre)} — ${esc(i.cantidad_texto)}</span><span class="chip ${i.listo ? 'ok' : 'nuevo'}">${i.listo ? 'Listo' : 'Pendiente'}</span></div>`).join('') : vacio('Aún no hay checklist para hoy.')}</div>`;
   }
   const numero = (t) => { const n = Number(String(t).replace(',', '.')); if (!Number.isFinite(n)) throw errLocal('Escribe un número válido.'); return n; };
@@ -332,8 +332,8 @@
   function editarChecklist() {
     const actual = Object.fromEntries(st.d.checklist.items.map(i => [i.item_id, i.cantidad_texto]));
     const m = P.openModal(`<h2>Checklist de hoy</h2><p>Marca lo que Staff debe llevar y escribe la cantidad (ej. "6 kg").</p><form id="m-form">
-      ${st.d.inventario.map(i => `<div class="row" data-style="margin-top:10px"><input type="checkbox" data-id="${esc(i.id)}" data-style="width:22px;height:22px" ${i.id in actual ? 'checked' : ''} aria-label="${esc(i.nombre)}"><span data-style="min-width:110px">${esc(i.nombre)}</span><input type="text" data-c="${esc(i.id)}" maxlength="40" placeholder="cantidad" value="${esc(actual[i.id] || '')}"></div>`).join('')}
-      <div id="m-err"></div><div class="row between" data-style="margin-top:18px"><button type="button" class="btn ghost" data-m="cancelar">Cancelar</button><button type="submit" class="btn">Guardar checklist</button></div></form>`);
+      ${st.d.inventario.map(i => `<div class="row" style="margin-top:10px"><input type="checkbox" data-id="${esc(i.id)}" style="width:22px;height:22px" ${i.id in actual ? 'checked' : ''} aria-label="${esc(i.nombre)}"><span style="min-width:110px">${esc(i.nombre)}</span><input type="text" data-c="${esc(i.id)}" maxlength="40" placeholder="cantidad" value="${esc(actual[i.id] || '')}"></div>`).join('')}
+      <div id="m-err"></div><div class="row between" style="margin-top:18px"><button type="button" class="btn ghost" data-m="cancelar">Cancelar</button><button type="submit" class="btn">Guardar checklist</button></div></form>`);
     m.querySelector('[data-m=cancelar]').addEventListener('click', P.closeModal);
     m.querySelector('form').addEventListener('submit', (ev) => {
       ev.preventDefault();
@@ -342,10 +342,10 @@
         if (!cb.checked) return; const t = m.querySelector(`[data-c="${cb.dataset.id}"]`).value.trim();
         if (!t) falta = cb.dataset.id; items.push({ item_id: cb.dataset.id, cantidad_texto: t });
       });
-      if (falta) { m.querySelector('#m-err').innerHTML = '<div class="alert error" data-style="margin-top:12px">Escribe la cantidad de cada insumo marcado.</div>'; return; }
+      if (falta) { m.querySelector('#m-err').innerHTML = '<div class="alert error" style="margin-top:12px">Escribe la cantidad de cada insumo marcado.</div>'; return; }
       const b = ev.target.querySelector('button[type=submit]'); b.disabled = true;
       api('PUT', '/checklist', { items }).then(() => { P.closeModal(); P.toast('Checklist guardado'); recargar(); })
-        .catch((e) => { b.disabled = false; if (e.status === 401) { P.closeModal(); return fallo(e); } m.querySelector('#m-err').innerHTML = `<div class="alert error" data-style="margin-top:12px">${esc(P.msgError(e))}</div>`; });
+        .catch((e) => { b.disabled = false; if (e.status === 401) { P.closeModal(); return fallo(e); } m.querySelector('#m-err').innerHTML = `<div class="alert error" style="margin-top:12px">${esc(P.msgError(e))}</div>`; });
     });
   }
 
@@ -359,14 +359,14 @@
   }
 
   function selectorRango(extra) {
-    return `<div class="card" data-style="margin-bottom:14px"><div class="row wrap"><div><label for="r-desde">Desde</label><input id="r-desde" type="date" value="${esc(st.rango.desde)}"></div><div><label for="r-hasta">Hasta</label><input id="r-hasta" type="date" value="${esc(st.rango.hasta)}"></div><button class="btn" data-style="margin-top:22px" data-act="rango">Ver</button>${extra || ''}</div></div>`;
+    return `<div class="card" style="margin-bottom:14px"><div class="row wrap"><div><label for="r-desde">Desde</label><input id="r-desde" type="date" value="${esc(st.rango.desde)}"></div><div><label for="r-hasta">Hasta</label><input id="r-hasta" type="date" value="${esc(st.rango.hasta)}"></div><button class="btn" style="margin-top:22px" data-act="rango">Ver</button>${extra || ''}</div></div>`;
   }
   function pgCaja() {
     const c = st.d.caja;
     return titulo('Caja y finanzas', '<button class="btn" data-act="gasto">+ Registrar gasto</button>', 'Días según la hora de Quito.') + selectorRango() +
       `<div class="grid3">${kpi('Ingresos', money(c.ingresos), 'var(--tealL)')}${kpi('Gastos', money(c.gastos), 'var(--s-prep)')}${kpi('Balance', money(c.balance), 'var(--yellow)')}</div>
-      <div class="card scroll" data-style="margin-top:14px"><table class="t"><tr><th>Fecha</th><th>Concepto</th><th>Registró</th><th class="right">Monto</th></tr>
-      ${c.movimientos.map(m => `<tr><td>${fechaHora(m.fecha)}</td><td>${esc(m.concepto)}${m.pedido_id ? ` <a href="#" data-act="abrirDesde" data-v="${esc(m.pedido_id)}" data-style="color:var(--yellow)">${esc(m.pedido_id)}</a>` : ''}</td><td class="muted">${esc(m.creado_por)}</td><td class="right"><b data-style="color:${m.tipo === 'ingreso' ? 'var(--tealL)' : 'var(--s-prep)'}">${m.tipo === 'ingreso' ? '+' : '−'}${money(m.monto)}</b></td></tr>`).join('')}</table>${c.movimientos.length ? '' : vacio('Sin movimientos en este rango.')}</div>`;
+      <div class="card scroll" style="margin-top:14px"><table class="t"><tr><th>Fecha</th><th>Concepto</th><th>Registró</th><th class="right">Monto</th></tr>
+      ${c.movimientos.map(m => `<tr><td>${fechaHora(m.fecha)}</td><td>${esc(m.concepto)}${m.pedido_id ? ` <a href="#" data-act="abrirDesde" data-v="${esc(m.pedido_id)}" style="color:var(--yellow)">${esc(m.pedido_id)}</a>` : ''}</td><td class="muted">${esc(m.creado_por)}</td><td class="right"><b style="color:${m.tipo === 'ingreso' ? 'var(--tealL)' : 'var(--s-prep)'}">${m.tipo === 'ingreso' ? '+' : '−'}${money(m.monto)}</b></td></tr>`).join('')}</table>${c.movimientos.length ? '' : vacio('Sin movimientos en este rango.')}</div>`;
   }
   function gasto() {
     formulario('Registrar gasto', [{ id: 'concepto', label: 'Concepto', ph: 'Compra de fruta, gas, empaques…', req: true, max: 120 }, { id: 'monto', label: 'Monto (USD)', tipo: 'number', step: '0.01', min: 0.01, req: true }], 'Guardar',
@@ -377,16 +377,16 @@
     const r = st.d.reportes, canales = { whatsapp: '💬 WhatsApp', sitio_web: '🌐 Sitio web', stand: '🏪 Stand', cliente: '🙋 Portal cliente' };
     return titulo('Reportes', '', 'Por fecha de creación del pedido (hora de Quito). Los cancelados no cuentan.') + selectorRango() +
       `<div class="grid4">${kpi('Pedidos válidos', r.pedidos_validos)}${kpi('Ventas', money(r.ventas), 'var(--tealL)')}${kpi('Ticket promedio', money(r.ticket_promedio), 'var(--yellow)')}${kpi('Cancelados', r.cancelados, 'var(--s-canc)')}</div>
-      <div class="grid2" data-style="margin-top:14px"><div class="card"><h3>Unidades por producto</h3>${barras(r.unidades_por_producto, x => x.producto, x => x.unidades)}</div>
+      <div class="grid2" style="margin-top:14px"><div class="card"><h3>Unidades por producto</h3>${barras(r.unidades_por_producto, x => x.producto, x => x.unidades)}</div>
       <div class="card"><h3>Ventas por canal</h3>${barras(r.ventas_por_canal, x => canales[x.canal] || x.canal, x => x.total, money)}</div></div>
-      <div class="card" data-style="margin-top:14px"><h3>Pedidos por tipo de entrega</h3>${barras(r.pedidos_por_entrega, x => ENTREGA[x.tipo_entrega] || x.tipo_entrega, x => x.pedidos)}</div>`;
+      <div class="card" style="margin-top:14px"><h3>Pedidos por tipo de entrega</h3>${barras(r.pedidos_por_entrega, x => ENTREGA[x.tipo_entrega] || x.tipo_entrega, x => x.pedidos)}</div>`;
   }
 
   function pgContenido() {
     const t = st.tab.contenido;
     const cuerpo = t === 'testimonios'
-      ? `<div data-style="margin-bottom:10px"><button class="btn sm" data-act="nuevoTesti">+ Agregar testimonio</button></div>` + (st.d.testimonios.map(x => `<div class="fila"><span><span class="stars">${stars(x.estrellas)}</span> <b>${esc(x.nombre)}</b><br><span class="muted">“${esc(x.texto)}”</span></span><span class="row"><span class="chip ${x.publicado ? 'ok' : 'off'}">${x.publicado ? 'Publicado' : 'Oculto'}</span><button class="btn ghost sm" data-act="toggleTesti" data-v="${esc(x.id)}" data-a="${x.publicado ? 1 : 0}">${x.publicado ? 'Ocultar' : 'Publicar'}</button><button class="btn ghost sm" data-act="editarTesti" data-v="${esc(x.id)}">Editar</button><button class="btn ghost sm" data-act="delTesti" data-v="${esc(x.id)}">Eliminar</button></span></div>`).join('') || vacio('Sin testimonios.'))
-      : `<div data-style="margin-bottom:10px"><button class="btn sm" data-act="nuevaFaq">+ Agregar pregunta</button></div>` + (st.d.faqs.map(x => `<div class="fila"><span><b>${esc(x.pregunta)}</b><br><span class="muted">${esc(x.respuesta)}</span></span><span class="row"><button class="btn ghost sm" data-act="editarFaq" data-v="${esc(x.id)}">Editar</button><button class="btn ghost sm" data-act="delFaq" data-v="${esc(x.id)}">Eliminar</button></span></div>`).join('') || vacio('Sin preguntas.'));
+      ? `<div style="margin-bottom:10px"><button class="btn sm" data-act="nuevoTesti">+ Agregar testimonio</button></div>` + (st.d.testimonios.map(x => `<div class="fila"><span><span class="stars">${stars(x.estrellas)}</span> <b>${esc(x.nombre)}</b><br><span class="muted">“${esc(x.texto)}”</span></span><span class="row"><span class="chip ${x.publicado ? 'ok' : 'off'}">${x.publicado ? 'Publicado' : 'Oculto'}</span><button class="btn ghost sm" data-act="toggleTesti" data-v="${esc(x.id)}" data-a="${x.publicado ? 1 : 0}">${x.publicado ? 'Ocultar' : 'Publicar'}</button><button class="btn ghost sm" data-act="editarTesti" data-v="${esc(x.id)}">Editar</button><button class="btn ghost sm" data-act="delTesti" data-v="${esc(x.id)}">Eliminar</button></span></div>`).join('') || vacio('Sin testimonios.'))
+      : `<div style="margin-bottom:10px"><button class="btn sm" data-act="nuevaFaq">+ Agregar pregunta</button></div>` + (st.d.faqs.map(x => `<div class="fila"><span><b>${esc(x.pregunta)}</b><br><span class="muted">${esc(x.respuesta)}</span></span><span class="row"><button class="btn ghost sm" data-act="editarFaq" data-v="${esc(x.id)}">Editar</button><button class="btn ghost sm" data-act="delFaq" data-v="${esc(x.id)}">Eliminar</button></span></div>`).join('') || vacio('Sin preguntas.'));
     return titulo('Contenido del sitio', '', 'Lo que se ve en el sitio público. Un testimonio nuevo queda oculto hasta que lo publiques.') +
       `<div class="tabs">${[['testimonios', 'Testimonios'], ['faqs', 'Preguntas frecuentes']].map(([k, l]) => `<button class="${t === k ? 'on' : ''}" data-act="tab" data-g="contenido" data-v="${k}">${l}</button>`).join('')}</div><div class="card">${cuerpo}</div>`;
   }
@@ -410,22 +410,22 @@
     const tu = st.d.turnos || { fecha: '', turnos: [] };
     return titulo('Equipo', '<button class="btn" data-act="nuevoStaff">+ Agregar Staff</button>', 'El Admin se crea solo por el servidor; aquí se gestiona al Staff (PIN de 4 dígitos).') +
       `<div class="card">${us.map(u => `<div class="fila"><span><b>${esc(u.nombre)}</b> <span class="chip ${u.rol === 'admin' ? 'listo' : 'nuevo'}">${esc(u.rol)}</span> ${u.activo ? '' : '<span class="chip off">Inactivo</span>'} ${u.bloqueado ? '<span class="chip cancelado">Bloqueado</span>' : ''}</span>${u.rol === 'staff' ? `<span class="row"><button class="btn ghost sm" data-act="resetPin" data-v="${esc(u.id)}" data-n="${esc(u.nombre)}">Restablecer PIN</button><button class="btn ghost sm" data-act="toggleUser" data-v="${esc(u.id)}" data-a="${u.activo ? 1 : 0}" data-n="${esc(u.nombre)}">${u.activo ? 'Desactivar' : 'Activar'}</button></span>` : ''}</div>`).join('')}</div>
-      <div class="card" data-style="margin-top:14px"><h3>🕑 Turnos de hoy (${esc(tu.fecha)})</h3><p>Cuando alguien cierra su turno ya no puede confirmar entregas; solo tú puedes reabrirlo.</p>
+      <div class="card" style="margin-top:14px"><h3>🕑 Turnos de hoy (${esc(tu.fecha)})</h3><p>Cuando alguien cierra su turno ya no puede confirmar entregas; solo tú puedes reabrirlo.</p>
       ${tu.turnos.length ? tu.turnos.map(t => `<div class="fila"><span><b>${esc(t.nombre)}</b> · efectivo ${t.efectivo_cobrado == null ? '—' : money(t.efectivo_cobrado)}</span><span class="row">${t.cerrado_en ? `<span class="chip off">Cerrado ${hhmm(t.cerrado_en)}</span><button class="btn ghost sm" data-act="reabrir" data-v="${esc(t.usuario_id)}" data-n="${esc(t.nombre)}">Reabrir</button>` : '<span class="chip ok">Abierto</span>'}</span></div>`).join('') : vacio('Nadie ha cerrado turno hoy.')}</div>`;
   }
   const campoPin = { id: 'pin', label: 'PIN (4 dígitos, no obvio)', tipo: 'password', inputmode: 'numeric', max: 4, req: true };
 
   function pgActividad() {
     const portales = [['', 'Todos'], ['admin', 'Admin'], ['staff', 'Staff'], ['sitio', 'Sitio'], ['cliente', 'Cliente'], ['sistema', 'Sistema']];
-    return titulo('Historial de actividad', `<select id="act-filtro" data-style="width:auto" aria-label="Filtrar por portal">${portales.map(([v, l]) => `<option value="${v}" ${st.actFiltro === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`, 'Las últimas 100 acciones.') +
+    return titulo('Historial de actividad', `<select id="act-filtro" style="width:auto" aria-label="Filtrar por portal">${portales.map(([v, l]) => `<option value="${v}" ${st.actFiltro === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`, 'Las últimas 100 acciones.') +
       `<div class="card">${st.d.actividad.length ? st.d.actividad.map(a => `<div class="fila"><span><b>${esc(a.quien)}</b> <span class="chip off">${esc(a.portal)}</span><br>${esc(a.texto)}</span><span class="muted">${fechaHora(a.fecha)}</span></div>`).join('') : vacio('Sin actividad.')}</div>`;
   }
 
   function pgConfig() {
-    const c = st.d.config, f = (k, l, ayuda) => `<label for="c-${k}">${l}</label><input id="c-${k}" name="${k}" value="${esc(c[k] || '')}" maxlength="80" required>${ayuda ? `<p data-style="font-size:12px">${ayuda}</p>` : ''}`;
-    return titulo('Configuración') + `<div class="card" data-style="max-width:560px"><form id="f-config">${f('nombre', 'Nombre del negocio')}${f('tel', 'Teléfono / WhatsApp', 'Se usa en el enlace de WhatsApp que recibe el cliente al pedir.')}${f('ig', 'Instagram')}${f('ciudad', 'Ciudad')}
+    const c = st.d.config, f = (k, l, ayuda) => `<label for="c-${k}">${l}</label><input id="c-${k}" name="${k}" value="${esc(c[k] || '')}" maxlength="80" required>${ayuda ? `<p style="font-size:12px">${ayuda}</p>` : ''}`;
+    return titulo('Configuración') + `<div class="card" style="max-width:560px"><form id="f-config">${f('nombre', 'Nombre del negocio')}${f('tel', 'Teléfono / WhatsApp', 'Se usa en el enlace de WhatsApp que recibe el cliente al pedir.')}${f('ig', 'Instagram')}${f('ciudad', 'Ciudad')}
       ${f('horario', 'Horario de atención', 'Se muestra en la página de Contacto. Si dice "Por confirmar", no se muestra.')}${f('zona_horaria', 'Zona horaria', 'Define qué es "hoy" (por defecto America/Guayaquil, Quito).')}
-      <div id="m-err"></div><button class="btn" data-style="margin-top:18px" type="submit">Guardar cambios</button></form></div>`;
+      <div id="m-err"></div><button class="btn" style="margin-top:18px" type="submit">Guardar cambios</button></form></div>`;
   }
 
   function pgIntegraciones() {
@@ -433,12 +433,12 @@
     const filas = (r.integraciones || []).map((i) => {
       const ok = i.configurado;
       const color = ok ? 'var(--tealL)' : 'var(--yellow)';
-      return `<div class="fila"><div><b>${esc(i.nombre)}</b><p class="muted">${esc(i.descripcion || '')}</p>${i.faltan && i.faltan.length ? `<p class="muted" data-style="margin-top:4px">Faltan: <code>${esc(i.faltan.join(', '))}</code></p>` : ''}</div><span class="chip" data-style="border-color:${color};color:${color}">${ok ? 'Configurada' : 'Pendiente'}</span></div>`;
+      return `<div class="fila"><div><b>${esc(i.nombre)}</b><p class="muted">${esc(i.descripcion || '')}</p>${i.faltan && i.faltan.length ? `<p class="muted" style="margin-top:4px">Faltan: <code>${esc(i.faltan.join(', '))}</code></p>` : ''}</div><span class="chip" style="border-color:${color};color:${color}">${ok ? 'Configurada' : 'Pendiente'}</span></div>`;
     }).join('');
     return titulo('Integraciones', '', 'Estado de credenciales y cuentas externas. Los valores nunca se muestran.') +
       `<div class="grid3">${kpi('Requeridas', r.resumen.total || 0)}${kpi('Configuradas', r.resumen.configuradas || 0, 'var(--tealL)')}${kpi('Pendientes', r.resumen.pendientes || 0, 'var(--yellow)')}</div>` +
-      `<div class="card" data-style="padding:0">${filas || vacio('Sin integraciones registradas.')}</div>` +
-      `<p class="muted" data-style="margin-top:12px">Completa las variables en <code>platform/backend/.env</code>. Ver <code>platform/CREDENCIALES.md</code>.</p>`;
+      `<div class="card" style="padding:0">${filas || vacio('Sin integraciones registradas.')}</div>` +
+      `<p class="muted" style="margin-top:12px">Completa las variables en <code>platform/backend/.env</code>. Ver <code>platform/CREDENCIALES.md</code>.</p>`;
   }
 
   // =====================================================================
@@ -450,7 +450,7 @@
     proveedores: 'proveedores', caja: 'caja', reportes: 'reportes', contenido: 'faqs', postulaciones: 'postulaciones', equipo: 'turnos', actividad: 'actividad', config: 'config', integraciones: 'integraciones' };
 
   function contenido() {
-    const aviso = st.error ? `<div class="alert error" role="alert" data-style="margin-bottom:14px">${esc(st.error)} <button class="btn ghost sm" data-act="reintentar" data-style="margin-left:10px">Reintentar</button></div>` : '';
+    const aviso = st.error ? `<div class="alert error" role="alert" style="margin-bottom:14px">${esc(st.error)} <button class="btn ghost sm" data-act="reintentar" style="margin-left:10px">Reintentar</button></div>` : '';
     if (st.detalle) return aviso + pgDetalle();
     if (st.d[DATO[st.page]] === undefined) return aviso + (st.cargando ? '<div class="spin">Cargando…</div>' : '');
     return aviso + PAGINAS[st.page]();
@@ -479,7 +479,7 @@
     ev.preventDefault();
     const body = {}; new FormData(ev.target).forEach((v, k) => { body[k] = String(v).trim(); });
     const b = ev.target.querySelector('button'); b.disabled = true;
-    api('PUT', '/config', body).then((c) => { st.d.config = c; P.toast('Configuración guardada'); }).catch((e) => { if (e.status === 401) return fallo(e); $('#m-err').innerHTML = `<div class="alert error" data-style="margin-top:12px">${esc(P.msgError(e))}</div>`; }).finally(() => { b.disabled = false; });
+    api('PUT', '/config', body).then((c) => { st.d.config = c; P.toast('Configuración guardada'); }).catch((e) => { if (e.status === 401) return fallo(e); $('#m-err').innerHTML = `<div class="alert error" style="margin-top:12px">${esc(P.msgError(e))}</div>`; }).finally(() => { b.disabled = false; });
   });
 
   app.addEventListener('click', (ev) => {

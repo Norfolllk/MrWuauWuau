@@ -46,9 +46,9 @@
 
     box.innerHTML = `
       <div class="glass-card">
-        <div class="section__head" data-style="margin-bottom:6px">
+        <div class="section__head" style="margin-bottom:6px">
           <div>
-            <h2 data-style="font-size:1.4rem">Pedido ${WW.esc(p.codigo)}</h2>
+            <h2 style="font-size:1.4rem">Pedido ${WW.esc(p.codigo)}</h2>
             <p class="small muted">${WW.esc(ESTADO_LABEL[p.estado] || p.estado)} · ${WW.esc(WW.fecha(p.creadoEn))}</p>
           </div>
           <a class="btn btn--teal btn--sm" href="${WW.esc(data.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>
@@ -56,10 +56,10 @@
         <div class="timeline">${pasos}</div>
         <div class="order-items">
           ${items}
-          <div data-style="border-top:1px solid var(--glass-border);padding-top:8px;margin-top:6px">
+          <div style="border-top:1px solid var(--glass-border);padding-top:8px;margin-top:6px">
             <span>Envío (${WW.esc(p.entrega?.zonaId || "retiro")})</span><b>${p.envio ? WW.money(p.envio) : "Gratis"}</b>
           </div>
-          <div><span>Total</span><b data-style="color:var(--yellow)">${WW.money(p.total)}</b></div>
+          <div><span>Total</span><b style="color:var(--yellow)">${WW.money(p.total)}</b></div>
         </div>
       </div>`;
   }

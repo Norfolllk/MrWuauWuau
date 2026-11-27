@@ -29,7 +29,7 @@
         </div>
         <div class="cart-row__right">
           <b>${WW.money(p.total)}</b>
-          <a class="link-danger" data-style="color:var(--teal-light)" href="${WW.link("seguimiento.html")}?codigo=${encodeURIComponent(p.codigo)}&token=${encodeURIComponent(p.token || "")}">Ver estado</a>
+          <a class="link-danger" style="color:var(--teal-light)" href="${WW.link("seguimiento.html")}?codigo=${encodeURIComponent(p.codigo)}&token=${encodeURIComponent(p.token || "")}">Ver estado</a>
         </div>
       </div>`;
   }
