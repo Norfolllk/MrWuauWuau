@@ -49,3 +49,5 @@ sbom.cdx.json
 Thumbs.db
 desktop.ini
 *.log
+
+.vercel

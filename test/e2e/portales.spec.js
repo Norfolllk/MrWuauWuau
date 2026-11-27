@@ -10,11 +10,9 @@ test("el indice de portales muestra los roles", async ({ page }) => {
   expect(await enlaces.count()).toBeGreaterThanOrEqual(9);
 });
 
-test("el portal titular carga sus KPIs desde la API", async ({ page }) => {
+test("el portal titular abre directo y muestra sus KPIs", async ({ page }) => {
+  // El login esta desactivado: el portal abre directamente.
   await page.goto("/portales/portal-titular.html");
-  await page.locator("input[type=email]").fill("demo@mrwuauwuau.com");
-  await page.locator("input[type=password]").fill("wuau123");
-  await page.locator(".lgo").click();
   await expect(page.locator(".side")).toBeVisible({ timeout: 15000 });
   await expect(page.locator(".stats .stat").first()).toBeVisible({ timeout: 15000 });
 });
