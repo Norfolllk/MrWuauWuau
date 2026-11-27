@@ -17,7 +17,7 @@
     "build": "node scripts/check-js.mjs",
     "vercel-build": "node scripts/check-js.mjs",
     "test": "npm run test -w backend",
-    "test:unit": "node --test \"backend/test/*.test.js\" \"test/unit/*.test.mjs\"",
+    "test:unit": "node --test test/unit/*.test.mjs",
     "test:smoke": "node test/smoke/api-smoke.mjs",
     "test:security": "node test/security/cabeceras.mjs",
     "test:secrets": "node scripts/ci/escanear-secretos.mjs",
@@ -39,3 +39,5 @@
     "@playwright/test": "^1.64.1"
   }
 }
+
+

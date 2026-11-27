@@ -72,12 +72,22 @@ jobs:
       - run: npm ci
       - name: Migraciones
         run: npm run db:migrate
+      - name: Crear rol de aplicacion (RLS)
+        run: node scripts/ci/preparar-rol-app.mjs
+        env:
+          APP_DB_USER: golosinas_app
+          APP_DB_PASSWORD: golosinas_app_ci
       - name: Seed
         run: npm run db:seed
       - name: Verificar persistencia PostgreSQL
         run: npm run db:verify
       - name: Verificar Row-Level Security
         run: npm run test:rls
+        env:
+          DB_USER: golosinas_app
+          DB_PASSWORD: golosinas_app_ci
+          DB_MIGRATE_USER: golosinas
+          DB_MIGRATE_PASSWORD: golosinas_ci
 
   e2e:
     runs-on: ubuntu-latest
