@@ -327,6 +327,53 @@ body {
 
 
 
+@media (max-width: 860px) {
+  html, body { background-attachment: scroll; }
+  body { min-height: 100vh; height: auto; overflow-x: hidden; overflow-y: auto; }
+  #webgl, #splat-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; }
+  .cinematic-container {
+    position: relative;
+    height: auto;
+    min-height: 100vh;
+    padding: 14px 16px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 26px;
+    z-index: 10;
+  }
+  .main-header { flex-direction: column; align-items: flex-start; gap: 10px; padding: 10px 0; }
+  .header-nav { flex-wrap: wrap; gap: 14px; width: 100%; }
+  .header-right { flex-wrap: wrap; gap: 10px; width: 100%; }
+  .nav-link { font-size: 11px; }
+  .grid-lines, .grid-horizontal-line, .brand-seal, .chili-spin, .floating-mascot, .story-dashes { display: none !important; }
+  .slide {
+    position: relative !important;
+    left: auto !important; right: auto !important; top: auto !important; bottom: auto !important;
+    width: 100% !important; max-width: 100% !important;
+    margin: 0 !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+  }
+  #slide-1 .slide-title, #slide-2 .slide-title, #slide-3 .slide-title {
+    display: inline-block !important; margin-left: 0 !important; white-space: normal !important;
+  }
+  #slide-1 .desc-row { display: block; }
+  #slide-1 .col-1, #slide-1 .col-2 {
+    position: static !important; left: auto !important;
+    width: 100% !important; max-width: 100% !important; margin: 0 0 12px 0 !important;
+  }
+  #slide-2 .slide-desc, #slide-3, #slide-4 { margin-left: 0 !important; width: 100% !important; max-width: 100% !important; }
+  .slide-title { font-size: 34px !important; padding: 10px 14px; margin-bottom: 12px; line-height: 1.05; }
+  .slide-desc { font-size: 14px !important; padding: 12px 14px; }
+  .slide-tag { font-size: 10px; }
+  .slide-title, .slide-desc, .slide-tag, .combo-title-img, .slide-cta {
+    opacity: 1 !important; transform: none !important; filter: none !important;
+  }
+  .slide-title .char { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .combo-titles { margin-top: 10px; }
+  .nav-cta.slide-cta { display: inline-block !important; }
+}
 </style>
 </head>
 <body>
@@ -360,7 +407,7 @@ body {
 
   <div class="slide" id="slide-1">
     <div class="slide-tag">🌶 Golosinas mexicanas enchiladas</div>
-    <h2 class="slide-title">Fruta <br>Enchilada</h2>
+    <h2 class="slide-title">Gomi <br>Chelada</h2>
     <div class="desc-row">
       <p class="slide-desc col-1">Mango, sandía, piña y fresas cortadas frescas cada día, bañadas en chamoy casero y gomitas Grissly. Un clásico que nunca falla.</p>
       <p class="slide-desc col-2">Elige tu combinación de sabores y arma tu vaso al momento. Seis frutas, mil combinaciones — y siempre frescas.</p>
@@ -372,13 +419,13 @@ body {
 
   <div class="slide" id="slide-2">
     <div class="slide-tag">🥭 Receta de la casa</div>
-    <h2 class="slide-title">Chamoy <br>Casero</h2>
+    <h2 class="slide-title">Special <br>Chelada</h2>
     <p class="slide-desc">Nuestro chamoy se prepara todos los días con tamarindo, chile y un toque de dulce. Es la firma detrás de cada vaso, sobre y charola.</p>
   </div>
 
   <div class="slide" id="slide-3">
     <div class="slide-tag">🍬 Menú completo</div>
-    <h2 class="slide-title">Combos<br>Explosivos</h2>
+    <h2 class="slide-title">Fruti<br>Chelada</h2>
     <p class="slide-desc">Fruti Chelada, Gomi Chelada y Special Chelada. Elige tu combo, tu fruta y el nivel de picor — todos incluyen gomitas Grissly y extras.</p>
   </div>
 
