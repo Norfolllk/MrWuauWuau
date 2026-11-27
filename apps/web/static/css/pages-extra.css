@@ -1,0 +1,21 @@
+/* Extras de paginas internas (apps/web/static/css/pages-extra.css)
+   Ajustes que no pertenecen al sistema base ni a los componentes. */
+.page-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.page-shell > main { flex: 1; }
+.page-header { padding: 28px 0 18px; border-bottom: 1px solid rgba(255, 255, 255, .08); margin-bottom: 26px; }
+.page-header h1 { margin-bottom: 6px; }
+.page-header .sub { color: var(--text-muted, #94a3b8); font-size: 14px; }
+.panel-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.kpi-card { padding: 18px 20px; }
+.kpi-card .label { font-size: 11px; letter-spacing: .8px; text-transform: uppercase; opacity: .7; }
+.kpi-card .value { font-size: 2rem; font-weight: 800; line-height: 1.1; margin-top: 6px; }
+.table-wrap { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.data th, table.data td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+table.data th { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; opacity: .7; }
+.form-row { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 680px) { .form-row { grid-template-columns: 1fr; } }
+.auth-card { max-width: 420px; margin: 10vh auto; padding: 30px; }
+.auth-card h1 { font-size: 1.6rem; margin-bottom: 4px; }
+.auth-card .hint { font-size: 13px; color: var(--text-muted, #94a3b8); margin-bottom: 20px; }
+.auth-card .error { color: #f47272; font-size: 13px; min-height: 18px; margin-top: 10px; }

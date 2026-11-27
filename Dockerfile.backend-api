@@ -1,0 +1,27 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Dependencias (solo produccion) usando el lockfile del monorepo.
+COPY package.json package-lock.json ./
+COPY backend/package.json ./backend/
+COPY packages/shared/package.json ./packages/shared/
+COPY apps/web/package.json ./apps/web/
+RUN npm ci --omit=dev --workspace backend --include-workspace-root \
+  || npm install --omit=dev --no-audit --no-fund
+
+COPY --chown=node:node backend ./backend
+COPY --chown=node:node packages ./packages
+COPY --chown=node:node database ./database
+COPY --chown=node:node apps ./apps
+
+ENV NODE_ENV=production
+ENV PORT=4000
+
+EXPOSE 4000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD wget -qO- http://localhost:4000/api/v1/health || exit 1
+
+USER node
+CMD ["node", "backend/src/server.js"]

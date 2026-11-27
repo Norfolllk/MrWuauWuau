@@ -1,0 +1,10 @@
+{
+  "name": "@mrwuau/config",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Configuraciones compartidas de ESLint y Prettier.",
+  "files": [
+    "config-eslint",
+    "config-prettier"
+  ]
+}

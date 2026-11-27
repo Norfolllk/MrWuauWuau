@@ -1,0 +1,13 @@
+{
+  "name": "@mrwuau/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reglas de negocio, catalogo, validaciones e i18n compartidos.",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./catalogo": "./data/catalogos/menu.json",
+    "./schemas": "./data/schemas/index.js"
+  }
+}

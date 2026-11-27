@@ -1,0 +1,9 @@
+{
+  "name": "@mrwuau/web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend multipagina de Mr. WuauWuau: sitio, tienda, portales, panel y staff.",
+  "scripts": {
+    "check": "node --check static/js/app.js"
+  }
+}

@@ -1,0 +1,608 @@
+{
+  "generado": "2026-11-23T08:33:48",
+  "archivos": [
+    {
+      "carpeta": "historias",
+      "origen": "01.jpg",
+      "destino": "01.webp",
+      "antes": 448993,
+      "despues": 31634,
+      "ahorro_pct": 93.0,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "02.jpg",
+      "destino": "02.webp",
+      "antes": 436586,
+      "despues": 29834,
+      "ahorro_pct": 93.2,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "03.jpg",
+      "destino": "03.webp",
+      "antes": 497329,
+      "despues": 40894,
+      "ahorro_pct": 91.8,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "04.jpg",
+      "destino": "04.webp",
+      "antes": 505317,
+      "despues": 42674,
+      "ahorro_pct": 91.6,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "05.jpg",
+      "destino": "05.webp",
+      "antes": 517602,
+      "despues": 45714,
+      "ahorro_pct": 91.2,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "06.jpg",
+      "destino": "06.webp",
+      "antes": 732396,
+      "despues": 91526,
+      "ahorro_pct": 87.5,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "07.jpg",
+      "destino": "07.webp",
+      "antes": 479197,
+      "despues": 32710,
+      "ahorro_pct": 93.2,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "08.jpg",
+      "destino": "08.webp",
+      "antes": 466670,
+      "despues": 34758,
+      "ahorro_pct": 92.6,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "09.jpg",
+      "destino": "09.webp",
+      "antes": 558929,
+      "despues": 48940,
+      "ahorro_pct": 91.2,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "10.jpg",
+      "destino": "10.webp",
+      "antes": 656773,
+      "despues": 64734,
+      "ahorro_pct": 90.1,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "11.jpg",
+      "destino": "11.webp",
+      "antes": 499375,
+      "despues": 39662,
+      "ahorro_pct": 92.1,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "12.jpg",
+      "destino": "12.webp",
+      "antes": 648242,
+      "despues": 48932,
+      "ahorro_pct": 92.5,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "13.jpg",
+      "destino": "13.webp",
+      "antes": 587065,
+      "despues": 47654,
+      "ahorro_pct": 91.9,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "14.jpg",
+      "destino": "14.webp",
+      "antes": 482003,
+      "despues": 35246,
+      "ahorro_pct": 92.7,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "15.jpg",
+      "destino": "15.webp",
+      "antes": 471919,
+      "despues": 32472,
+      "ahorro_pct": 93.1,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "16.jpg",
+      "destino": "16.webp",
+      "antes": 546883,
+      "despues": 44756,
+      "ahorro_pct": 91.8,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "17.jpg",
+      "destino": "17.webp",
+      "antes": 552207,
+      "despues": 44380,
+      "ahorro_pct": 92.0,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "18.jpg",
+      "destino": "18.webp",
+      "antes": 670451,
+      "despues": 54764,
+      "ahorro_pct": 91.8,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "19.jpg",
+      "destino": "19.webp",
+      "antes": 776828,
+      "despues": 99818,
+      "ahorro_pct": 87.2,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "20.jpg",
+      "destino": "20.webp",
+      "antes": 530503,
+      "despues": 43990,
+      "ahorro_pct": 91.7,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "21.jpg",
+      "destino": "21.webp",
+      "antes": 581631,
+      "despues": 45762,
+      "ahorro_pct": 92.1,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "22.jpg",
+      "destino": "22.webp",
+      "antes": 538360,
+      "despues": 45186,
+      "ahorro_pct": 91.6,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "23.jpg",
+      "destino": "23.webp",
+      "antes": 499584,
+      "despues": 38028,
+      "ahorro_pct": 92.4,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "24.jpg",
+      "destino": "24.webp",
+      "antes": 461369,
+      "despues": 29028,
+      "ahorro_pct": 93.7,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "25.jpg",
+      "destino": "25.webp",
+      "antes": 571869,
+      "despues": 52860,
+      "ahorro_pct": 90.8,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "26.jpg",
+      "destino": "26.webp",
+      "antes": 406239,
+      "despues": 24524,
+      "ahorro_pct": 94.0,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "27.jpg",
+      "destino": "27.webp",
+      "antes": 745272,
+      "despues": 80316,
+      "ahorro_pct": 89.2,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "28.jpg",
+      "destino": "28.webp",
+      "antes": 497860,
+      "despues": 38332,
+      "ahorro_pct": 92.3,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "29.jpg",
+      "destino": "29.webp",
+      "antes": 443857,
+      "despues": 30250,
+      "ahorro_pct": 93.2,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "30.jpg",
+      "destino": "30.webp",
+      "antes": 529642,
+      "despues": 48868,
+      "ahorro_pct": 90.8,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "31.jpg",
+      "destino": "31.webp",
+      "antes": 451764,
+      "despues": 40812,
+      "ahorro_pct": 91.0,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "32.jpg",
+      "destino": "32.webp",
+      "antes": 581453,
+      "despues": 63630,
+      "ahorro_pct": 89.1,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "33.jpg",
+      "destino": "33.webp",
+      "antes": 557505,
+      "despues": 45200,
+      "ahorro_pct": 91.9,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "34.jpg",
+      "destino": "34.webp",
+      "antes": 541807,
+      "despues": 43310,
+      "ahorro_pct": 92.0,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "35.jpg",
+      "destino": "35.webp",
+      "antes": 528336,
+      "despues": 39172,
+      "ahorro_pct": 92.6,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "36.jpg",
+      "destino": "36.webp",
+      "antes": 555273,
+      "despues": 51666,
+      "ahorro_pct": 90.7,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "37.jpg",
+      "destino": "37.webp",
+      "antes": 538432,
+      "despues": 39674,
+      "ahorro_pct": 92.6,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "38.jpg",
+      "destino": "38.webp",
+      "antes": 485066,
+      "despues": 33348,
+      "ahorro_pct": 93.1,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "39.jpg",
+      "destino": "39.webp",
+      "antes": 455466,
+      "despues": 34934,
+      "ahorro_pct": 92.3,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "40.jpg",
+      "destino": "40.webp",
+      "antes": 422159,
+      "despues": 31342,
+      "ahorro_pct": 92.6,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "41.jpg",
+      "destino": "41.webp",
+      "antes": 489835,
+      "despues": 39044,
+      "ahorro_pct": 92.0,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "42.jpg",
+      "destino": "42.webp",
+      "antes": 594559,
+      "despues": 57924,
+      "ahorro_pct": 90.3,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "43.jpg",
+      "destino": "43.webp",
+      "antes": 594159,
+      "despues": 47566,
+      "ahorro_pct": 92.0,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "44.jpg",
+      "destino": "44.webp",
+      "antes": 814500,
+      "despues": 101260,
+      "ahorro_pct": 87.6,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "45.jpg",
+      "destino": "45.webp",
+      "antes": 415155,
+      "despues": 27678,
+      "ahorro_pct": 93.3,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "46.jpg",
+      "destino": "46.webp",
+      "antes": 471538,
+      "despues": 44200,
+      "ahorro_pct": 90.6,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "47.jpg",
+      "destino": "47.webp",
+      "antes": 435654,
+      "despues": 29238,
+      "ahorro_pct": 93.3,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "48.jpg",
+      "destino": "48.webp",
+      "antes": 632349,
+      "despues": 53084,
+      "ahorro_pct": 91.6,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "49.jpg",
+      "destino": "49.webp",
+      "antes": 591992,
+      "despues": 58964,
+      "ahorro_pct": 90.0,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "49.png",
+      "destino": "49.webp",
+      "antes": 1526915,
+      "despues": 76178,
+      "ahorro_pct": 95.0,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "50.jpg",
+      "destino": "50.webp",
+      "antes": 453565,
+      "despues": 30160,
+      "ahorro_pct": 93.4,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "historias",
+      "origen": "51.jpg",
+      "destino": "51.webp",
+      "antes": 533907,
+      "despues": 38416,
+      "ahorro_pct": 92.8,
+      "dimensiones": "2000x1600"
+    },
+    {
+      "carpeta": "catalogo",
+      "origen": "CHELADA s.png",
+      "destino": "CHELADA s.webp",
+      "antes": 1259360,
+      "despues": 124364,
+      "ahorro_pct": 90.1,
+      "dimensiones": "1024x1536"
+    },
+    {
+      "carpeta": "catalogo",
+      "origen": "CHELADA.png",
+      "destino": "CHELADA.webp",
+      "antes": 2996034,
+      "despues": 308448,
+      "ahorro_pct": 89.7,
+      "dimensiones": "1024x1536"
+    },
+    {
+      "carpeta": "catalogo",
+      "origen": "combo familair cuadrado v1.png",
+      "destino": "combo familair cuadrado v1.webp",
+      "antes": 708357,
+      "despues": 103238,
+      "ahorro_pct": 85.4,
+      "dimensiones": "800x1200"
+    },
+    {
+      "carpeta": "catalogo",
+      "origen": "combo familair cuadrado.png",
+      "destino": "combo familair cuadrado.webp",
+      "antes": 270693,
+      "despues": 33446,
+      "ahorro_pct": 87.6,
+      "dimensiones": "800x1200"
+    },
+    {
+      "carpeta": "catalogo",
+      "origen": "FLEYER GENERAL GOMITAS 3.jpg",
+      "destino": "FLEYER GENERAL GOMITAS 3.webp",
+      "antes": 4934996,
+      "despues": 505892,
+      "ahorro_pct": 89.7,
+      "dimensiones": "2480x1980"
+    },
+    {
+      "carpeta": "catalogo",
+      "origen": "FRUTI s.png",
+      "destino": "FRUTI s.webp",
+      "antes": 827267,
+      "despues": 73396,
+      "ahorro_pct": 91.1,
+      "dimensiones": "1024x1536"
+    },
+    {
+      "carpeta": "catalogo",
+      "origen": "FRUTI.png",
+      "destino": "FRUTI.webp",
+      "antes": 1643875,
+      "despues": 175446,
+      "ahorro_pct": 89.3,
+      "dimensiones": "1024x1536"
+    },
+    {
+      "carpeta": "catalogo",
+      "origen": "FRUTIPLATO s.png",
+      "destino": "FRUTIPLATO s.webp",
+      "antes": 842251,
+      "despues": 83030,
+      "ahorro_pct": 90.1,
+      "dimensiones": "1024x1536"
+    },
+    {
+      "carpeta": "catalogo",
+      "origen": "FRUTIPLATO.png",
+      "destino": "FRUTIPLATO.webp",
+      "antes": 2918365,
+      "despues": 261050,
+      "ahorro_pct": 91.1,
+      "dimensiones": "1024x1536"
+    },
+    {
+      "carpeta": "catalogo",
+      "origen": "GOMITAS FUNDA s.png",
+      "destino": "GOMITAS FUNDA s.webp",
+      "antes": 1201013,
+      "despues": 125000,
+      "ahorro_pct": 89.6,
+      "dimensiones": "1024x1536"
+    },
+    {
+      "carpeta": "catalogo",
+      "origen": "GOMITAS FUNDA.png",
+      "destino": "GOMITAS FUNDA.webp",
+      "antes": 2186253,
+      "despues": 206276,
+      "ahorro_pct": 90.6,
+      "dimensiones": "1024x1536"
+    },
+    {
+      "carpeta": "catalogo",
+      "origen": "Title01.png",
+      "destino": "Title01.webp",
+      "antes": 38387,
+      "despues": 20610,
+      "ahorro_pct": 46.3,
+      "dimensiones": "898x258"
+    },
+    {
+      "carpeta": "catalogo",
+      "origen": "Titlespecial.png",
+      "destino": "Titlespecial.webp",
+      "antes": 46148,
+      "despues": 24914,
+      "ahorro_pct": 46.0,
+      "dimensiones": "898x261"
+    },
+    {
+      "carpeta": "catalogo",
+      "origen": "TITULO_GOMICHELADA.png",
+      "destino": "TITULO_GOMICHELADA.webp",
+      "antes": 40942,
+      "despues": 22064,
+      "ahorro_pct": 46.1,
+      "dimensiones": "898x261"
+    },
+    {
+      "carpeta": "contacto",
+      "origen": "distribuidores.png",
+      "destino": "distribuidores.webp",
+      "antes": 1213361,
+      "despues": 141938,
+      "ahorro_pct": 88.3,
+      "dimensiones": "1024x919"
+    }
+  ]
+}

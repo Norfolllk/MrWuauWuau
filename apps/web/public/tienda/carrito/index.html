@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es" data-root="../">
+<head>
+<script src="/public/csp/csp-shim.js"></script>
+  <meta charset="UTF-8">
+  <title>Carrito y pago · Mr. WuauWuau</title>
+  <meta name="description" content="Confirma tu pedido y paga por WhatsApp, tarjeta o transferencia bancaria.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../assets/img/logo.webp">
+  <link rel="stylesheet" href="../css/tienda.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+<header class="ww-header">
+  <div class="ww-header__inner">
+    <a class="ww-brand" href="../">
+      <img src="../assets/img/rotulo.webp" alt="Mr. WuauWuau">
+      <span>Mr. WuauWuau<small>Fruta · chamoy · picor</small></span>
+    </a>
+    <nav class="ww-nav">
+      <a href="../">Inicio</a>
+      <a href="../catalogo/">Catálogo</a>
+      <a href="../seguimiento.html">Seguimiento</a>
+      <a href="../pedidos/">Mis pedidos</a>
+      <a href="../agendar/">Agendar</a>
+    </nav>
+    <div class="ww-actions">
+      <button class="cart-btn" data-open-cart type="button">Carrito <span class="cart-badge hidden" data-cart-count>0</span></button>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="ww-container">
+      <div class="breadcrumb"><a href="../">Inicio</a> / <a href="../catalogo/">Catálogo</a> / Carrito</div>
+      <h1>Confirma tu pedido</h1>
+      <p class="muted">Elige entrega y forma de pago. Te damos un código para seguirlo.</p>
+    </div>
+  </section>
+
+  <div class="ww-container checkout-grid">
+    <form class="checkout-card glass-card" id="checkout-form" novalidate>
+      <div class="checkout-section">
+        <h3>Tu pedido</h3>
+        <div class="cart-list" id="cart-list"></div>
+        <div id="cart-empty" class="hidden">
+          <p class="muted">Tu carrito está vacío.</p>
+          <a class="btn btn--glass btn--sm mt-2" href="../catalogo/">Ver catálogo</a>
+        </div>
+      </div>
+
+      <div class="checkout-section">
+        <h3>Datos de contacto</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cliente-nombre">Nombre</label>
+            <input class="input" id="cliente-nombre" type="text" required minlength="2" maxlength="80" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="cliente-telefono">Teléfono / WhatsApp</label>
+            <input class="input" id="cliente-telefono" type="tel" required minlength="7" maxlength="20" autocomplete="tel" placeholder="09XXXXXXXX">
+          </div>
+          <div class="field">
+            <label for="cliente-email">Correo (opcional)</label>
+            <input class="input" id="cliente-email" type="email" maxlength="120" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="cliente-cedula">Cédula / RUC (opcional)</label>
+            <input class="input" id="cliente-cedula" type="text" maxlength="20" inputmode="numeric">
+          </div>
+        </div>
+      </div>
+
+      <div class="checkout-section">
+        <h3>Entrega</h3>
+        <div class="form-grid">
+          <div class="field span2">
+            <span class="field-label">Tipo</span>
+            <div class="segmented">
+              <label class="check-pill" data-style="cursor:pointer">
+                <input type="radio" name="entrega-tipo" value="retiro" checked> Retiro en tienda
+              </label>
+              <label class="check-pill" data-style="cursor:pointer">
+                <input type="radio" name="entrega-tipo" value="delivery"> Delivery
+              </label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="entrega-zona">Zona</label>
+            <select class="select" id="entrega-zona" disabled></select>
+          </div>
+          <div class="field">
+            <label for="entrega-fecha">Fecha</label>
+            <input class="input" id="entrega-fecha" type="date">
+          </div>
+          <div class="field span2" id="geo-wrap">
+            <label for="entrega-direccion">Dirección</label>
+            <input class="input" id="entrega-direccion" type="text" maxlength="240" placeholder="Calle, número, sector">
+            <button class="btn btn--glass btn--sm mt-1" type="button" data-geo>Usar mi ubicación</button>
+            <p class="small muted" data-geo-status></p>
+            <input type="hidden" id="entrega-lat" data-lat>
+            <input type="hidden" id="entrega-lng" data-lng>
+          </div>
+          <div class="field" data-delivery-only>
+            <label for="entrega-referencia">Referencia</label>
+            <input class="input" id="entrega-referencia" type="text" maxlength="240" placeholder="Portón blanco, junto a la tienda…">
+          </div>
+          <div class="field">
+            <label for="entrega-horario">Horario</label>
+            <select class="select" id="entrega-horario">
+              <option value="">Por definir</option>
+              <option>10:00 - 12:00</option>
+              <option>12:00 - 14:00</option>
+              <option>14:00 - 16:00</option>
+              <option>16:00 - 18:00</option>
+              <option>18:00 - 20:00</option>
+            </select>
+          </div>
+          <div class="field span2">
+            <label for="entrega-notas">Notas de entrega</label>
+            <textarea class="textarea" id="entrega-notas" maxlength="240" placeholder="Ej. llamar al llegar"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="checkout-section">
+        <h3>Forma de pago</h3>
+        <div class="pay-methods">
+          <label class="pay-method">
+            <input type="radio" name="pago" value="whatsapp" checked>
+            <span>WhatsApp<small>Confirmas y coordinas por chat</small></span>
+          </label>
+          <label class="pay-method">
+            <input type="radio" name="pago" value="tarjeta">
+            <span>Tarjeta<small>Pasarela de pago</small></span>
+          </label>
+          <label class="pay-method">
+            <input type="radio" name="pago" value="transferencia">
+            <span>Transferencia<small>Con comprobante bancario</small></span>
+          </label>
+        </div>
+
+        <div class="pay-panel" data-pay-panel="whatsapp">
+          <h4>Pedido por WhatsApp</h4>
+          <p>Al confirmar creamos tu pedido y abrimos WhatsApp con el resumen y tu código <b>WW-XXXX</b>. Luego coordinamos entrega y pago.</p>
+        </div>
+
+        <div class="pay-panel hidden" data-pay-panel="tarjeta">
+          <h4>Pago con tarjeta</h4>
+          <p id="tarjeta-descripcion">Pasarela de pago.</p>
+          <p id="external-gateway-note" class="hidden small mt-1" data-style="color:var(--teal-light)">
+            Serás redirigido a la pasarela segura. Al volver confirmamos tu pedido automáticamente.
+          </p>
+          <p id="gateway-warning" class="hidden small mt-1" data-style="color:#ffb4b4"></p>
+          <div class="form-grid mt-2" id="local-card-fields">
+            <div class="field span2">
+              <label for="tarjeta-numero">Número de tarjeta</label>
+              <input class="input" id="tarjeta-numero" type="text" inputmode="numeric" maxlength="23" placeholder="4242 4242 4242 4242" autocomplete="cc-number">
+            </div>
+            <div class="field span2">
+              <label for="tarjeta-titular">Titular</label>
+              <input class="input" id="tarjeta-titular" type="text" maxlength="80" autocomplete="cc-name">
+            </div>
+            <div class="field">
+              <label for="tarjeta-exp">Expira (MM/AA)</label>
+              <input class="input" id="tarjeta-exp" type="text" maxlength="5" placeholder="12/29" autocomplete="cc-exp">
+            </div>
+            <div class="field">
+              <label for="tarjeta-cvv">CVV</label>
+              <input class="input" id="tarjeta-cvv" type="text" inputmode="numeric" maxlength="4" placeholder="123" autocomplete="cc-csc">
+            </div>
+          </div>
+        </div>
+
+        <div class="pay-panel hidden" data-pay-panel="transferencia">
+          <h4>Transferencia bancaria</h4>
+          <p>Transfiere el total y adjunta el comprobante. También puedes enviarlo por WhatsApp para verificación inmediata.</p>
+          <div class="bank-box">
+            <div><span>Banco</span><b id="banco-nombre">—</b></div>
+            <div><span>Tipo</span><b id="banco-tipo">—</b></div>
+            <div><span>Cuenta</span><b id="banco-cuenta">—</b></div>
+            <div><span>Titular</span><b id="banco-titular">—</b></div>
+            <div><span>Identificación</span><b id="banco-id">—</b></div>
+          </div>
+          <p class="form-note" id="banco-nota"></p>
+          <div class="file-drop">
+            <label for="comprobante">Comprobante (JPG, PNG, WEBP o PDF · máx 2.2 MB)</label>
+            <input class="input" id="comprobante" type="file" accept="image/png,image/jpeg,image/webp,application/pdf">
+            <label for="comprobante-referencia">Referencia / número de transacción</label>
+            <input class="input" id="comprobante-referencia" type="text" maxlength="80" placeholder="Ej. 123456789">
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--block mt-2" id="pay-submit" type="submit">Crear pedido y enviar por WhatsApp</button>
+        <div class="result" id="checkout-result"></div>
+      </div>
+    </form>
+
+    <aside class="summary glass-card">
+      <h2 data-style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:14px">Resumen</h2>
+      <div class="summary__rows">
+        <div class="summary__row"><span>Unidades</span><b id="sum-units">0</b></div>
+        <div class="summary__row"><span>Subtotal</span><b id="sum-subtotal">$0.00</b></div>
+        <div class="summary__row"><span>Zona</span><b id="sum-zona">Retiro en tienda</b></div>
+        <div class="summary__row"><span>Envío</span><b id="sum-envio">Gratis</b></div>
+        <div class="summary__row total"><span>Total</span><b id="sum-total">$0.00</b></div>
+      </div>
+      <p class="summary__note">Los precios se recalculan en el servidor al confirmar. El comprobante bancario queda en verificación hasta que lo validemos por WhatsApp.</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="ww-footer">
+  <div class="ww-container">
+    <div class="ww-footer__legal">
+      <span>© <span data-year>2026</span> Mr. WuauWuau</span>
+      <span><a href="../catalogo/">Seguir comprando</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/tienda-core.js"></script>
+<script src="../js/geolocalizacion/coordenadas-entrega.js"></script>
+<script src="../js/carrito/gestor-pedido.js"></script>
+</body>
+</html>

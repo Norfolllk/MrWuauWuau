@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" data-root="">
+<head>
+<script src="/public/csp/csp-shim.js"></script>
+  <meta charset="UTF-8">
+  <title>Seguimiento de pedido · Mr. WuauWuau</title>
+  <meta name="description" content="Consulta el estado de tu pedido con tu código WW-XXXX.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/img/logo.webp">
+  <link rel="stylesheet" href="css/tienda.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="ww-header">
+  <div class="ww-header__inner">
+    <a class="ww-brand" href="./">
+      <img src="assets/img/rotulo.webp" alt="Mr. WuauWuau">
+      <span>Mr. WuauWuau<small>Fruta · chamoy · picor</small></span>
+    </a>
+    <nav class="ww-nav">
+      <a href="./">Inicio</a>
+      <a href="catalogo/">Catálogo</a>
+      <a href="seguimiento.html">Seguimiento</a>
+      <a href="pedidos/">Mis pedidos</a>
+      <a href="agendar/">Agendar</a>
+    </nav>
+    <div class="ww-actions">
+      <button class="cart-btn" data-open-cart type="button">Carrito <span class="cart-badge hidden" data-cart-count>0</span></button>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="ww-container center">
+      <div class="breadcrumb"><a href="./">Inicio</a> / Seguimiento</div>
+      <h1>¿Dónde va tu pedido?</h1>
+      <p class="muted">Escribe el código <b>WW-XXXX</b> que te dimos al confirmar.</p>
+    </div>
+  </section>
+
+  <section class="section" data-style="padding-top:10px">
+    <div class="ww-container">
+      <div class="track-card glass-card">
+        <form id="track-form" class="form-grid">
+          <div class="field span2">
+            <label for="codigo">Código de pedido</label>
+            <input class="input" id="codigo" name="codigo" type="text" placeholder="Ej. WW-1024" autocomplete="off" required>
+          </div>
+          <div class="span2">
+            <button class="btn btn--primary btn--block" type="submit">Consultar estado</button>
+          </div>
+        </form>
+        <div id="track-result" class="mt-2"></div>
+        <p class="form-note">¿No tienes tu código? Escríbenos por <a data-wa href="#" data-style="color:var(--teal-light)">WhatsApp</a> y te decimos cómo va.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ww-footer">
+  <div class="ww-container">
+    <div class="ww-footer__legal">
+      <span>© <span data-year>2026</span> Mr. WuauWuau</span>
+      <span><a href="catalogo/">Volver al catálogo</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/tienda-core.js"></script>
+<script src="js/seguimiento.js"></script>
+</body>
+</html>

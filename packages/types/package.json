@@ -1,0 +1,11 @@
+{
+  "name": "@mrwuau/types",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tipos JSDoc de las entidades del dominio.",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  }
+}

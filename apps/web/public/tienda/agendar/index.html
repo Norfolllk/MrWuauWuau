@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es" data-root="../">
+<head>
+<script src="/public/csp/csp-shim.js"></script>
+  <meta charset="UTF-8">
+  <title>Agendar pedido · Mr. WuauWuau</title>
+  <meta name="description" content="Reserva tu fecha para eventos, cumpleaños y pedidos grandes.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../assets/img/logo.webp">
+  <link rel="stylesheet" href="../css/tienda.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+<header class="ww-header">
+  <div class="ww-header__inner">
+    <a class="ww-brand" href="../">
+      <img src="../assets/img/rotulo.webp" alt="Mr. WuauWuau">
+      <span>Mr. WuauWuau<small>Fruta · chamoy · picor</small></span>
+    </a>
+    <nav class="ww-nav">
+      <a href="../">Inicio</a>
+      <a href="../catalogo/">Catálogo</a>
+      <a href="../seguimiento.html">Seguimiento</a>
+      <a href="../pedidos/">Mis pedidos</a>
+      <a href="./">Agendar</a>
+    </nav>
+    <div class="ww-actions">
+      <button class="cart-btn" data-open-cart type="button">Carrito <span class="cart-badge hidden" data-cart-count>0</span></button>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="ww-container center">
+      <div class="breadcrumb"><a href="../">Inicio</a> / Agendar</div>
+      <h1>Agenda tu pedido</h1>
+      <p class="muted">Eventos, cumpleaños o pedidos grandes. Te confirmamos por WhatsApp.</p>
+    </div>
+  </section>
+
+  <section class="section" data-style="padding-top:10px">
+    <div class="ww-container">
+      <form class="form-card glass-card" id="agenda-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="nombre">Nombre</label>
+            <input class="input" id="nombre" type="text" required minlength="2" maxlength="80" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="telefono">Teléfono / WhatsApp</label>
+            <input class="input" id="telefono" type="tel" required minlength="7" maxlength="20" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="fecha">Fecha</label>
+            <input class="input" id="fecha" type="date" required>
+          </div>
+          <div class="field">
+            <label for="horario">Horario</label>
+            <select class="select" id="horario">
+              <option value="">Por definir</option>
+              <option>10:00 - 12:00</option>
+              <option>12:00 - 14:00</option>
+              <option>14:00 - 16:00</option>
+              <option>16:00 - 18:00</option>
+              <option>18:00 - 20:00</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tipo">Tipo de servicio</label>
+            <select class="select" id="tipo">
+              <option>Pedido para evento</option>
+              <option>Cumpleaños</option>
+              <option>Evento corporativo</option>
+              <option>Pedido grande</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="combo">Combo de interés</label>
+            <select class="select" id="combo">
+              <option value="">Por definir</option>
+              <option>Fruti Chelada</option>
+              <option>Gomi Chelada</option>
+              <option>Special Chelada</option>
+              <option>Arma el tuyo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="personas">Número de personas</label>
+            <input class="input" id="personas" type="number" min="1" max="500" value="10">
+          </div>
+          <div class="field">
+            <label for="direccion">Dirección</label>
+            <input class="input" id="direccion" type="text" maxlength="240" placeholder="Lugar de entrega">
+          </div>
+          <div class="field span2">
+            <label for="detalles">Detalles</label>
+            <textarea class="textarea" id="detalles" maxlength="500" placeholder="Colores, sabores, hora exacta, etc."></textarea>
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--block mt-2" id="agenda-submit" type="submit">Enviar reserva</button>
+        <div class="result" id="agenda-result"></div>
+        <p class="form-note">También puedes escribirnos directo por <a data-wa href="#" data-style="color:var(--teal-light)">WhatsApp</a>.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="ww-footer">
+  <div class="ww-container">
+    <div class="ww-footer__legal">
+      <span>© <span data-year>2026</span> Mr. WuauWuau</span>
+      <span><a href="../catalogo/">Ver catálogo</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/tienda-core.js"></script>
+<script src="../js/agendar.js"></script>
+</body>
+</html>

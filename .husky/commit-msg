@@ -1,0 +1,6 @@
+#!/bin/sh
+msg=$(cat "$1")
+echo "$msg" | grep -Eq '^(feat|fix|docs|chore|refactor|test|perf|build|ci)(\(.+\))?: ' || {
+  echo "El mensaje debe empezar por feat|fix|docs|chore|refactor|test|perf|build|ci: ..."
+  exit 1
+}

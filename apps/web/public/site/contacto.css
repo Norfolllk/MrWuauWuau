@@ -1,0 +1,19 @@
+.contacto-wrap { padding: 100px 0; }
+.contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+.contacto-info h3,
+.contacto-form h3 { font-family: 'Baloo 2', sans-serif; color: var(--teal-deep); margin-bottom: 16px; }
+.contacto-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+.contacto-row .ic { font-size: 1.2rem; flex-shrink: 0; }
+.contacto-row b { display: block; font-size: .85rem; color: var(--ink); }
+.contacto-row span { font-size: .85rem; color: var(--ink-soft); }
+.social-link { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--teal-deep); color: var(--teal-deep); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; text-decoration: none; transition: background .25s, color .25s; }
+.social-link:hover { background: var(--teal-deep); color: var(--white); }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: .85rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
+.field input, .field textarea { width: 100%; padding: 10px 14px; border: 2px solid var(--teal-pale); border-radius: 10px; font-size: .9rem; background: var(--white); color: var(--ink); box-sizing: border-box; font-family: 'Work Sans', sans-serif; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--teal); }
+.form-submit { background: var(--orange); color: var(--white); border: 2px solid var(--ink); width: 100%; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: background .25s; font-family: 'Work Sans', sans-serif; }
+.form-submit:hover { background: var(--sun); color: var(--ink); }
+.contacto-msg { margin-top: 12px; padding: 12px 16px; border-radius: 10px; background: var(--mint); color: var(--teal-deep); font-weight: 500; display: none; }
+.contacto-msg.show { display: block; }
+@media (max-width: 720px) { .contacto-grid { grid-template-columns: 1fr; } }

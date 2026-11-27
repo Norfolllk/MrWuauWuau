@@ -1,0 +1,10 @@
+.historia-page { padding: 100px 0; }
+.historia-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 16px; margin-top: 40px; }
+.historia-flip { perspective:800px; cursor:pointer; }
+.historia-flip-inner { position:relative; width:100%; height:200px; transition:transform .5s; transform-style:preserve-3d; }
+.historia-flip.flipped .historia-flip-inner { transform:rotateY(180deg); }
+.historia-flip-front, .historia-flip-back { position:absolute; inset:0; backface-visibility:hidden; border-radius:var(--radius); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.historia-flip-front img { width:100%; height:100%; object-fit:cover; border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink); border-radius:var(--radius); }
+.historia-flip-back { transform:rotateY(180deg); background:var(--teal-deep); color:#fff; padding:16px; text-align:center; flex-direction:column; border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink); }
+.historia-flip-back p { font-size:.9rem; line-height:1.4; }
+@media (max-width:600px) { .historia-grid { grid-template-columns:repeat(2,1fr); } .historia-flip-inner { height:150px; } }

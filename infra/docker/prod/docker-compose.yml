@@ -1,0 +1,77 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-golosinas}
+      POSTGRES_USER: ${DB_USER:-golosinas}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?define DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../../../database/schema.sql:/docker-entrypoint-initdb.d/00-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-golosinas} -d ${DB_NAME:-golosinas}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build:
+      context: ../../..
+      dockerfile: Dockerfile.backend-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      USE_MEMORY: "false"
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-golosinas}
+      DB_PASSWORD: ${DB_PASSWORD:?define DB_PASSWORD}
+      DB_NAME: ${DB_NAME:-golosinas}
+      JWT_SECRET: ${JWT_SECRET:?define JWT_SECRET}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?define ENCRYPTION_KEY}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?define ADMIN_TOKEN}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?define ADMIN_PASSWORD}
+      DB_SSL: ${DB_SSL:-false}
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-mock}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      AI_SERVICE_URL: http://ai:8000
+      SRI_WS_ENABLED: ${SRI_WS_ENABLED:-false}
+    command: ["sh", "-c", "node backend/src/db/migrate.js && node backend/src/db/seed.js && node backend/src/server.js"]
+    depends_on:
+      db:
+        condition: service_healthy
+    expose:
+      - "4000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:4000/api/v1/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  web:
+    build:
+      context: ../../../apps/web
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_started
+    ports:
+      - "${WEB_PORT:-8080}:80"
+
+  ai:
+    build:
+      context: ../../../services/ai
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: 8000
+      AI_CORS_ORIGINS: ${AI_CORS_ORIGINS:-http://localhost:8080}
+    expose:
+      - "8000"
+
+volumes:
+  pgdata:

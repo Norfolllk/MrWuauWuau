@@ -1,0 +1,9 @@
+groups:
+  - name: golosinas
+    rules:
+      - alert: ApiCaida
+        expr: up{job="golosinas-api"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: "API de Mr. WuauWuau caida"

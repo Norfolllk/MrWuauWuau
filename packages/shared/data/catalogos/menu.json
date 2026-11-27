@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "marca": "Mr. WuauWuau",
+    "descripcion": "Frutas enchiladas, gomitas y chamoy casero. Golosinas mexicanas hechas con cariño en Quito, Ecuador.",
+    "moneda": "USD",
+    "whatsapp": "593985363375",
+    "whatsappDisplay": "098 536 3375",
+    "instagram": "marycruz.hidalgo",
+    "horario": "Lun a Dom · 10h00 a 20h00",
+    "actualizado": "2026-11-07"
+  },
+  "picor": [
+    { "id": "sin", "label": "Sin picor", "precio": 0 },
+    { "id": "suave", "label": "Suave", "precio": 0 },
+    { "id": "medio", "label": "Medio", "precio": 0.25 },
+    { "id": "fuego", "label": "Fuego", "precio": 0.5 }
+  ],
+  "extras": [
+    { "id": "chamoy", "label": "Extra chamoy", "precio": 0.5 },
+    { "id": "gomitas", "label": "Extra gomitas", "precio": 0.75 },
+    { "id": "limon", "label": "Limón y sal", "precio": 0.25 },
+    { "id": "chile", "label": "Chile en polvo", "precio": 0.25 }
+  ],
+  "delivery": [
+    { "id": "retiro", "label": "Retiro en tienda", "precio": 0 },
+    { "id": "quito-norte", "label": "Quito Norte", "precio": 1.5 },
+    { "id": "quito-sur", "label": "Quito Sur", "precio": 1.75 },
+    { "id": "valle", "label": "Valle de los Chillos / Cumbayá", "precio": 2 }
+  ],
+  "categories": [
+    { "id": "combos", "name": "Combos" },
+    { "id": "vasos", "name": "Vasos" },
+    { "id": "charolas", "name": "Charolas" },
+    { "id": "bebidas", "name": "Bebidas" },
+    { "id": "armalo", "name": "Arma el tuyo" }
+  ],
+  "products": [
+    {
+      "id": "combo-fruti",
+      "nombre": "Fruti Chelada",
+      "categoria": "combos",
+      "precio": 3.5,
+      "img": "p-pina.webp",
+      "logo": "title-fruti.webp",
+      "descripcion": "Mango, sandía, piña y fresas frescas bañadas en chamoy casero, con gomitas Grissly.",
+      "tags": ["combo", "fruta", "favorito"],
+      "desde": true
+    },
+    {
+      "id": "combo-gomi",
+      "nombre": "Gomi Chelada",
+      "categoria": "combos",
+      "precio": 2.5,
+      "img": "gomitas-funda.webp",
+      "logo": "title-gomi.webp",
+      "descripcion": "Gomitas enchiladas en sobre o vaso, con chamoy casero y el picor que tú elijas.",
+      "tags": ["combo", "gomitas"],
+      "desde": true
+    },
+    {
+      "id": "combo-special",
+      "nombre": "Special Chelada",
+      "categoria": "combos",
+      "precio": 8,
+      "img": "combo-familiar.webp",
+      "logo": "title-special.webp",
+      "descripcion": "Nuestra charola más grande: fruta, gomitas y extras, ideal para compartir en familia.",
+      "tags": ["combo", "familiar"],
+      "desde": true
+    },
+    {
+      "id": "mango-uva",
+      "nombre": "Mango y Uva en Chamoy",
+      "categoria": "vasos",
+      "precio": 2,
+      "img": "p-gomitas.webp",
+      "descripcion": "Cubos de mango y uvas verdes bañados en nuestro chamoy casero.",
+      "tags": ["vaso", "fruta"]
+    },
+    {
+      "id": "pina-gusanitos",
+      "nombre": "Piña Enchilada + Gusanitos",
+      "categoria": "vasos",
+      "precio": 2.25,
+      "img": "p-mango.webp",
+      "descripcion": "Piña fresca enchilada con gomitas de gusanito ácido.",
+      "tags": ["vaso", "fruta", "gomitas"]
+    },
+    {
+      "id": "charola-tropical",
+      "nombre": "Charola Tropical",
+      "categoria": "charolas",
+      "precio": 6,
+      "img": "p-mango-uva.webp",
+      "descripcion": "Charola de mango, sandía y mandarina con chamoy y chile en polvo.",
+      "tags": ["charola", "fruta"]
+    },
+    {
+      "id": "gomitas-colastina",
+      "nombre": "Gomitas Colastina",
+      "categoria": "vasos",
+      "precio": 1.75,
+      "img": "p-pina.webp",
+      "descripcion": "Gomitas surtidas con chamoy casero y limón.",
+      "tags": ["gomitas"]
+    },
+    {
+      "id": "maracuya-limon",
+      "nombre": "Maracuyá & Limón",
+      "categoria": "charolas",
+      "precio": 5.5,
+      "img": "p-charola1.webp",
+      "descripcion": "Charola cítrica de maracuyá y limón con toque de chamoy.",
+      "tags": ["charola", "citrico"]
+    },
+    {
+      "id": "charola-familiar",
+      "nombre": "Charola Familiar",
+      "categoria": "charolas",
+      "precio": 9.5,
+      "img": "p-charola2.webp",
+      "descripcion": "La charola más grande para compartir: fruta, gomitas y extras.",
+      "tags": ["charola", "familiar"]
+    },
+    {
+      "id": "maracuya-chelada",
+      "nombre": "Maracuyá Chelada",
+      "categoria": "bebidas",
+      "precio": 2.25,
+      "img": "chelada.webp",
+      "descripcion": "Bebida refrescante de maracuyá con chamoy y escarchado de chile.",
+      "tags": ["bebida"]
+    },
+    {
+      "id": "arma-el-tuyo",
+      "nombre": "Arma el Tuyo",
+      "categoria": "armalo",
+      "precio": 2,
+      "img": "stand.webp",
+      "descripcion": "Elige tu base, tus gomitas y tu nivel de picor. Tú mandas.",
+      "tags": ["personalizable", "favorito"]
+    }
+  ]
+}

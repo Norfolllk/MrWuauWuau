@@ -1,0 +1,826 @@
+openapi: 3.0.3
+info:
+  title: Mr. WuauWuau API
+  version: 1.3.0
+  description: |
+    API de la tienda Mr. WuauWuau: catálogo, pedidos, seguimiento, pagos
+    (WhatsApp, tarjeta y transferencia), POS y panel de comprobantes.
+    Todas las respuestas usan el sobre `{ data }` o `{ error }`.
+    Las rutas publicas de pedidos, tracking, comprobantes y pagos requieren
+    `?token=<enlace firmado con caducidad>`; el panel usa JWT admin o x-admin-token.
+servers:
+  - url: http://localhost:3000
+    description: Desarrollo local
+
+tags:
+  - name: Sistema
+  - name: Tienda
+  - name: Pedidos
+  - name: Pagos
+  - name: POS
+  - name: Admin
+  - name: WhatsApp
+  - name: Facturacion
+  - name: IA
+
+paths:
+  /api/v1/health:
+    get:
+      tags: [Sistema]
+      summary: Estado del servicio
+      responses:
+        "200":
+          description: Servicio vivo (PostgreSQL es opcional)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthEnvelope"
+
+  /api/v1/tienda/menu:
+    get:
+      tags: [Tienda]
+      summary: Catálogo completo
+      responses:
+        "200":
+          description: Productos, picor, extras, zonas y metadatos
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/Menu"
+
+  /api/v1/tienda/config:
+    get:
+      tags: [Tienda]
+      summary: Configuración pública (WhatsApp, banco, pasarela, estados)
+      responses:
+        "200":
+          description: Configuración de la tienda
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/Config"
+
+  /api/v1/tienda/pedidos:
+    get:
+      tags: [Pedidos]
+      summary: Pedidos por teléfono
+      parameters:
+        - name: telefono
+          in: query
+          required: false
+          schema: { type: string }
+      responses:
+        "200":
+          description: Lista de pedidos
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      pedidos:
+                        type: array
+                        items: { $ref: "#/components/schemas/Pedido" }
+    post:
+      tags: [Pedidos]
+      summary: Crea un pedido web
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PedidoInput" }
+      responses:
+        "201":
+          description: Pedido creado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PedidoCreadoEnvelope" }
+        "422":
+          $ref: "#/components/responses/Error"
+
+  /api/v1/tienda/pedidos/{codigo}:
+    get:
+      tags: [Pedidos]
+      summary: Consulta un pedido y su historial
+      parameters:
+        - $ref: "#/components/parameters/Codigo"
+      responses:
+        "200":
+          description: Pedido encontrado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PedidoCreadoEnvelope" }
+        "404":
+          $ref: "#/components/responses/Error"
+
+  /api/v1/tienda/pedidos/{codigo}/comprobante:
+    post:
+      tags: [Pagos]
+      summary: Adjunta un comprobante bancario (imagen o PDF)
+      parameters:
+        - $ref: "#/components/parameters/Codigo"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [dataUrl]
+              properties:
+                dataUrl:
+                  type: string
+                  description: data URL base64 (JPG/PNG/WEBP/PDF, máx 3 MB)
+                filename: { type: string }
+                referencia: { type: string }
+      responses:
+        "201":
+          description: Comprobante recibido
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PedidoCreadoEnvelope" }
+        "413":
+          $ref: "#/components/responses/Error"
+
+  /api/v1/tienda/pedidos/{codigo}/pagos/intento:
+    post:
+      tags: [Pagos]
+      summary: Crea el intento/checkout en la pasarela configurada
+      parameters:
+        - $ref: "#/components/parameters/Codigo"
+      responses:
+        "201":
+          description: Intento creado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/IntentoPago"
+        "503":
+          $ref: "#/components/responses/Error"
+
+  /api/v1/tienda/pedidos/{codigo}/pagos/confirmar:
+    post:
+      tags: [Pagos]
+      summary: Confirma un pago local (solo proveedor mock)
+      parameters:
+        - $ref: "#/components/parameters/Codigo"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                intentId: { type: string }
+                tarjeta:
+                  type: object
+                  properties:
+                    numero: { type: string, example: "4242424242424242" }
+                    titular: { type: string }
+                    exp: { type: string, example: "12/29" }
+                    cvv: { type: string, example: "123" }
+      responses:
+        "200":
+          description: Pago confirmado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PedidoCreadoEnvelope" }
+        "409":
+          $ref: "#/components/responses/Error"
+
+  /api/v1/tienda/pedidos/{codigo}/pagos/estado:
+    get:
+      tags: [Pagos]
+      summary: Consulta y actualiza el estado del pago en la pasarela
+      parameters:
+        - $ref: "#/components/parameters/Codigo"
+      responses:
+        "200":
+          description: Estado del pago
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      pedido: { $ref: "#/components/schemas/Pedido" }
+                      whatsapp: { type: string }
+                      proveedor: { type: string, nullable: true }
+                      estadoPago: { type: string }
+
+  /api/v1/tienda/agenda:
+    post:
+      tags: [Pedidos]
+      summary: Reserva para evento
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AgendaInput" }
+      responses:
+        "201":
+          description: Reserva creada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      reserva: { $ref: "#/components/schemas/Reserva" }
+                      whatsapp: { type: string }
+
+  /api/v1/tienda/pos/ventas:
+    post:
+      tags: [POS]
+      summary: Venta en mostrador (requiere token de administrador)
+      security:
+        - AdminToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PedidoInput" }
+      responses:
+        "201":
+          description: Venta registrada (efectivo/tarjeta quedan pagadas)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PedidoCreadoEnvelope" }
+        "401":
+          $ref: "#/components/responses/Error"
+
+  /api/v1/tienda/admin/pedidos:
+    get:
+      tags: [Admin]
+      summary: Lista de pedidos y resumen
+      security:
+        - AdminToken: []
+      parameters:
+        - name: estado
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 100 }
+      responses:
+        "200":
+          description: Pedidos y KPIs
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      resumen:
+                        type: object
+                        properties:
+                          totalPedidos: { type: integer }
+                          ventasPagadas: { type: number }
+                          comprobantesPendientes: { type: integer }
+                          reservas: { type: integer }
+                      pedidos:
+                        type: array
+                        items: { $ref: "#/components/schemas/PedidoResumen" }
+        "401":
+          $ref: "#/components/responses/Error"
+
+  /api/v1/tienda/admin/pedidos/{codigo}:
+    get:
+      tags: [Admin]
+      summary: Detalle de pedido con comprobante
+      security:
+        - AdminToken: []
+      parameters:
+        - $ref: "#/components/parameters/Codigo"
+      responses:
+        "200":
+          description: Pedido completo
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Pedido" }
+
+  /api/v1/tienda/admin/pedidos/{codigo}/comprobante/verificar:
+    post:
+      tags: [Admin]
+      summary: Verifica o rechaza un comprobante bancario
+      security:
+        - AdminToken: []
+      parameters:
+        - $ref: "#/components/parameters/Codigo"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                verificado: { type: boolean, default: true }
+                actor: { type: string }
+      responses:
+        "200":
+          description: Comprobante verificado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PedidoCreadoEnvelope" }
+
+  /api/v1/tienda/admin/pedidos/{codigo}/estado:
+    patch:
+      tags: [Admin]
+      summary: Cambia el estado de un pedido
+      security:
+        - AdminToken: []
+      parameters:
+        - $ref: "#/components/parameters/Codigo"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [estado]
+              properties:
+                estado:
+                  type: string
+                  enum:
+                    [
+                      pendiente_confirmacion,
+                      pendiente_pago,
+                      pendiente_comprobante,
+                      comprobante_enviado,
+                      pagado,
+                      en_preparacion,
+                      en_camino,
+                      entregado,
+                      cancelado,
+                    ]
+      responses:
+        "200":
+          description: Estado actualizado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PedidoCreadoEnvelope" }
+
+  /api/v1/tienda/whatsapp/webhook:
+    get:
+      tags: [WhatsApp]
+      summary: Verificación del webhook de Meta
+      parameters:
+        - { name: hub.mode, in: query, schema: { type: string } }
+        - { name: hub.verify_token, in: query, schema: { type: string } }
+        - { name: hub.challenge, in: query, schema: { type: string } }
+      responses:
+        "200": { description: Challenge devuelto }
+        "403": { description: Token inválido }
+    post:
+      tags: [WhatsApp]
+      summary: Recepción de eventos de WhatsApp
+      responses:
+        "200": { description: Evento aceptado }
+
+  /api/v1/tienda/pagos/stripe/webhook:
+    post:
+      tags: [Pagos]
+      summary: Webhook firmado de Stripe
+      parameters:
+        - { name: stripe-signature, in: header, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Evento procesado o ignorado }
+        "401": { description: Firma invalida }
+
+  /api/v1/tienda/pagos/payphone/confirmar:
+    post:
+      tags: [Pagos]
+      summary: Confirmacion de Payphone
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                clientTransactionId: { type: string }
+                id: { type: string }
+      responses:
+        "200": { description: Pago consultado }
+        "404": { description: Pedido no encontrado }
+
+  /api/v1/facturacion/estado:
+    get:
+      tags: [Facturacion]
+      summary: Estado del SRI y del firmador
+      security:
+        - AdminToken: []
+      responses:
+        "200": { description: Configuracion de facturacion }
+
+  /api/v1/facturacion/facturas:
+    get:
+      tags: [Facturacion]
+      summary: Lista de facturas
+      security:
+        - AdminToken: []
+      responses:
+        "200": { description: Facturas emitidas }
+
+  /api/v1/facturacion/pedidos/{codigo}:
+    post:
+      tags: [Facturacion]
+      summary: Emite la factura de un pedido pagado
+      security:
+        - AdminToken: []
+      parameters:
+        - $ref: "#/components/parameters/Codigo"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                forzar: { type: boolean }
+                regenerar: { type: boolean }
+      responses:
+        "201": { description: Factura creada }
+        "409": { description: Pedido no pagado }
+
+  /api/v1/facturacion/facturas/{clave}:
+    get:
+      tags: [Facturacion]
+      summary: Detalle de una factura por clave de acceso
+      security:
+        - AdminToken: []
+      parameters:
+        - { name: clave, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Factura }
+        "404": { description: No encontrada }
+
+  /api/v1/facturacion/facturas/{clave}/ride:
+    get:
+      tags: [Facturacion]
+      summary: RIDE imprimible (HTML)
+      security:
+        - AdminToken: []
+      parameters:
+        - { name: clave, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: HTML
+          content:
+            text/html:
+              schema: { type: string }
+
+  /api/v1/ia/estado:
+    get:
+      tags: [IA]
+      summary: Estado del servicio de IA
+      responses:
+        "200": { description: Configuracion y fallback local }
+
+  /api/v1/ia/prediccion:
+    post:
+      tags: [IA]
+      summary: Prediccion de demanda
+      security:
+        - AdminToken: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                serie: { type: array, items: { type: number } }
+                dias: { type: integer }
+      responses:
+        "200": { description: Proyeccion }
+
+  /api/v1/ia/recomendacion:
+    post:
+      tags: [IA]
+      summary: Recomendacion de productos
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                productos: { type: array, items: { type: object } }
+                historial: { type: array, items: { type: object } }
+                limite: { type: integer }
+      responses:
+        "200": { description: Recomendaciones }
+
+  /api/v1/ia/procesamiento:
+    post:
+      tags: [IA]
+      summary: Procesamiento de texto
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                texto: { type: string }
+      responses:
+        "200": { description: Tokens y categorias }
+
+components:
+  securitySchemes:
+    AdminToken:
+      type: apiKey
+      in: header
+      name: x-admin-token
+
+  parameters:
+    Codigo:
+      name: codigo
+      in: path
+      required: true
+      schema: { type: string, example: WW-1024 }
+
+  responses:
+    Error:
+      description: Error de negocio o validación
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string }
+            message: { type: string }
+            request_id: { type: string }
+
+    HealthEnvelope:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            status: { type: string, example: ok }
+            db: { type: string, enum: [up, down] }
+            service: { type: string }
+            version: { type: string }
+            store: { type: string }
+
+    Producto:
+      type: object
+      properties:
+        id: { type: string }
+        nombre: { type: string }
+        categoria: { type: string }
+        precio: { type: number }
+        img: { type: string }
+        logo: { type: string, nullable: true }
+        descripcion: { type: string }
+        tags: { type: array, items: { type: string } }
+        desde: { type: boolean }
+
+    Menu:
+      type: object
+      properties:
+        meta:
+          type: object
+          properties:
+            marca: { type: string }
+            moneda: { type: string }
+            whatsapp: { type: string }
+        picor:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              label: { type: string }
+              precio: { type: number }
+        extras:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              label: { type: string }
+              precio: { type: number }
+        delivery:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              label: { type: string }
+              precio: { type: number }
+        categories:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              name: { type: string }
+        products:
+          type: array
+          items: { $ref: "#/components/schemas/Producto" }
+
+    Config:
+      type: object
+      properties:
+        moneda: { type: string }
+        whatsapp: { type: string }
+        pasarela:
+          type: object
+          properties:
+            provider: { type: string, enum: [mock, stripe, payphone, off] }
+            configurado: { type: boolean }
+            checkoutExterno: { type: boolean }
+            etiqueta: { type: string }
+        banco:
+          type: object
+          properties:
+            banco: { type: string }
+            tipo: { type: string }
+            cuenta: { type: string }
+            titular: { type: string }
+            identificacion: { type: string }
+            configurado: { type: boolean }
+            nota: { type: string }
+
+    ItemInput:
+      type: object
+      required: [id, qty]
+      properties:
+        id: { type: string, example: combo-fruti }
+        qty: { type: integer, minimum: 1, maximum: 50 }
+        picor: { type: string, example: medio }
+        extras: { type: array, items: { type: string } }
+        nota: { type: string }
+
+    ClienteInput:
+      type: object
+      required: [nombre, telefono]
+      properties:
+        nombre: { type: string }
+        telefono: { type: string }
+        email: { type: string }
+        cedula: { type: string }
+
+    EntregaInput:
+      type: object
+      properties:
+        tipo: { type: string, enum: [retiro, delivery] }
+        zonaId: { type: string, example: quito-norte }
+        direccion: { type: string }
+        referencia: { type: string }
+        lat: { type: number, nullable: true }
+        lng: { type: number, nullable: true }
+        fecha: { type: string, format: date }
+        horario: { type: string }
+        notas: { type: string }
+
+    PedidoInput:
+      type: object
+      required: [items, cliente]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/ItemInput" }
+        cliente: { $ref: "#/components/schemas/ClienteInput" }
+        entrega: { $ref: "#/components/schemas/EntregaInput" }
+        pago:
+          type: object
+          properties:
+            metodo:
+              type: string
+              enum: [whatsapp, tarjeta, transferencia, efectivo]
+
+    Pedido:
+      type: object
+      properties:
+        codigo: { type: string, example: WW-1024 }
+        estado: { type: string }
+        canal: { type: string, enum: [web, pos] }
+        metodoPago: { type: string }
+        cliente:
+          type: object
+          properties:
+            nombre: { type: string }
+            telefono: { type: string }
+        entrega: { type: object }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              nombre: { type: string }
+              qty: { type: integer }
+              precioUnitario: { type: number }
+              picorLabel: { type: string }
+              extrasLabel: { type: array, items: { type: string } }
+              subtotal: { type: number }
+        subtotal: { type: number }
+        envio: { type: number }
+        total: { type: number }
+        moneda: { type: string }
+        historial:
+          type: array
+          items:
+            type: object
+            properties:
+              estado: { type: string }
+              en: { type: string, format: date-time }
+        comprobante:
+          type: object
+          nullable: true
+          properties:
+            archivo: { type: string }
+            mime: { type: string }
+            referencia: { type: string }
+            recibidoEn: { type: string }
+            verificado: { type: boolean }
+
+    PedidoResumen:
+      type: object
+      properties:
+        codigo: { type: string }
+        estado: { type: string }
+        canal: { type: string }
+        total: { type: number }
+        metodoPago: { type: string }
+        unidades: { type: integer }
+        creadoEn: { type: string, format: date-time }
+        cliente: { $ref: "#/components/schemas/ClienteInput" }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              nombre: { type: string }
+              qty: { type: integer }
+              subtotal: { type: number }
+        comprobante: { type: object, nullable: true }
+
+    PedidoCreadoEnvelope:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            pedido: { $ref: "#/components/schemas/Pedido" }
+            whatsapp: { type: string }
+
+    IntentoPago:
+      type: object
+      properties:
+        intentId: { type: string }
+        codigo: { type: string }
+        monto: { type: number }
+        moneda: { type: string }
+        provider: { type: string }
+        checkoutUrl: { type: string, nullable: true }
+        estado: { type: string }
+
+    AgendaInput:
+      type: object
+      required: [nombre, telefono, fecha]
+      properties:
+        nombre: { type: string }
+        telefono: { type: string }
+        fecha: { type: string, format: date }
+        horario: { type: string }
+        tipo: { type: string }
+        combo: { type: string }
+        personas: { type: integer }
+        direccion: { type: string }
+        detalles: { type: string }
+
+    Reserva:
+      type: object
+      properties:
+        id: { type: string, example: AG-ABC123 }
+        fecha: { type: string, format: date }
+        estado: { type: string }

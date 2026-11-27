@@ -1,0 +1,12 @@
+{
+  "name": "@mrwuau/i18n",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Textos y traducciones es-EC.",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./es-EC": "./src/es-EC/index.js"
+  }
+}

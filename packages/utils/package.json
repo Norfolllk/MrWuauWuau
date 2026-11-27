@@ -1,0 +1,11 @@
+{
+  "name": "@mrwuau/utils",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Utilidades compartidas (formato, telefonos, fechas).",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  }
+}

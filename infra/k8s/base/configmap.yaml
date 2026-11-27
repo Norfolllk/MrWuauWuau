@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: golosinas-config
+data:
+  NODE_ENV: "production"
+  PORT: "4000"
+  USE_MEMORY: "false"
+  DB_HOST: "golosinas-db"
+  DB_PORT: "5432"
+  DB_NAME: "golosinas"
+  DB_USER: "golosinas"
+  DB_SSL: "false"
+  CORS_ORIGINS: "https://golosinas.example.com"
+  PUBLIC_URL: "https://golosinas.example.com"
+  PAYMENT_PROVIDER: "stripe"
+  AI_SERVICE_URL: "http://golosinas-ai:8000"
+  SRI_WS_ENABLED: "false"

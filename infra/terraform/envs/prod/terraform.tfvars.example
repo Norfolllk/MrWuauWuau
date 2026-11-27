@@ -1,0 +1,14 @@
+region  = "us-east-1"
+entorno = "prod"
+image   = "123456789012.dkr.ecr.us-east-1.amazonaws.com/golosinas-api:latest"
+
+# No commitees valores reales. Preferible usar AWS Secrets Manager + TF_VAR_*.
+db_password            = "cambia-esta-clave"
+db_password_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:golosinas/db-password"
+jwt_secret_arn         = "arn:aws:secretsmanager:us-east-1:123456789012:secret:golosinas/jwt"
+admin_token_arn        = "arn:aws:secretsmanager:us-east-1:123456789012:secret:golosinas/admin-token"
+encryption_key_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:golosinas/encryption-key"
+admin_password_secret_arn = "arn:aws:secretsmanager:us-east-1:123456789012:secret:golosinas/admin-password"
+
+public_url   = "https://golosinas.example.com"
+cors_origins = "https://golosinas.example.com"

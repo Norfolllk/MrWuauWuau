@@ -1,0 +1,89 @@
+/* CHROME — header, sidebar, footer (inyectados por partials.js) */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: var(--nav-h);
+  padding-inline: 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--background) 92%, transparent);
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.app-header a { color: var(--muted-foreground); font-weight: 600; font-size: 0.92rem; }
+.app-header a:hover { color: var(--foreground); text-decoration: none; }
+.app-brand { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; color: var(--foreground) !important; }
+.app-brand img { width: 28px; height: 28px; }
+.app-nav { display: flex; gap: 1rem; align-items: center; }
+.app-nav__right { margin-left: auto; display: flex; align-items: center; gap: 0.6rem; }
+.app-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.app-sidebar {
+  border-right: 1px solid var(--border);
+  padding: 1rem 0.75rem;
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100dvh - var(--nav-h));
+  overflow-y: auto;
+}
+.app-sidebar nav { display: grid; gap: 0.15rem; }
+.app-sidebar .side-title {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-foreground);
+  padding: 0.6rem 0.5rem 0.2rem;
+}
+.app-sidebar .side-link {
+  padding: 0.42rem 0.6rem;
+  border-radius: var(--radius);
+  color: var(--muted-foreground);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.app-sidebar .side-link[aria-current="page"],
+.app-sidebar .side-link.is-active {
+  background: var(--primary-muted);
+  color: var(--primary);
+}
+.app-sidebar .side-link:hover { background: var(--muted); color: var(--foreground); text-decoration: none; }
+
+.app-main { padding: 1.5rem; }
+
+.app-footer {
+  border-top: 1px solid var(--border);
+  padding: 1rem 1.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  border-radius: 999px;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.95rem;
+}

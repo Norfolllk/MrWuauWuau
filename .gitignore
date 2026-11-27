@@ -1,0 +1,51 @@
+# Dependencias
+node_modules/
+.npm/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+!.env.docker.example
+*.pem
+*.p12
+*.key
+*.crt
+certs/
+.env.local
+.env.local.*
+
+# Base de datos local
+*.db
+*.db-shm
+*.db-wal
+.pgdata/
+
+# Datos locales de la tienda
+backend/.data/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+infra/terraform/**/terraform.tfvars
+
+# Build y artefactos
+dist/
+build/
+out/
+.next/
+.turbo/
+coverage/
+test-results/
+playwright-report/
+sbom.cdx.json
+
+# Vercel
+.vercel/
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

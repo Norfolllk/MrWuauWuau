@@ -1,0 +1,14 @@
+node_modules
+.git
+.vercel
+.next
+dist
+build
+out
+coverage
+test-results
+.pgdata
+backend/.data
+.env
+.env.*
+!.env.example

@@ -1,0 +1,143 @@
+/* COMPONENTES — botones, tarjetas, KPIs, tablas, formularios, badge, tabs, grid */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter 0.15s, background 0.15s, border 0.15s;
+}
+.btn:hover {
+  text-decoration: none;
+  filter: brightness(1.05);
+}
+.btn--primary { background: var(--primary); color: var(--primary-foreground); }
+.btn--accent { background: var(--accent); color: #fff; }
+.btn--outline { background: transparent; border-color: var(--border); color: var(--foreground); }
+.btn--ghost { background: transparent; color: var(--foreground); }
+.btn--danger { background: var(--danger); color: #fff; }
+
+.card {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1rem;
+}
+.card__title { font-weight: 700; margin-bottom: 0.25rem; }
+.card__sub { color: var(--muted-foreground); font-size: 0.85rem; }
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+.grid--kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.grid--cards { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.grid--2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.kpi__value { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.kpi__label { color: var(--muted-foreground); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi__delta { font-size: 0.8rem; font-weight: 600; }
+.kpi__delta--up { color: var(--success); }
+.kpi__delta--down { color: var(--danger); }
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.badge--success { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
+.badge--warning { background: color-mix(in srgb, var(--warning) 18%, transparent); color: var(--warning); }
+.badge--danger { background: color-mix(in srgb, var(--danger) 15%, transparent); color: var(--danger); }
+.badge--muted { background: var(--muted); color: var(--muted-foreground); }
+.badge--primary { background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary); }
+
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+  background: var(--muted);
+}
+
+.form {
+  display: grid;
+  gap: 0.9rem;
+}
+.form__row { display: grid; gap: 0.3rem; }
+.form label { font-size: 0.85rem; font-weight: 600; }
+.form input,
+.form select,
+.form textarea {
+  font: inherit;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+}
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+
+.tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; }
+.tabs button {
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+  color: var(--muted-foreground);
+  border-bottom: 2px solid transparent;
+}
+.tabs button[aria-selected="true"] {
+  color: var(--foreground);
+  border-bottom-color: var(--primary);
+}
+.tabs [role="tabpanel"]:not(:target) { display: none; }
+
+.hero { padding: 3.5rem 0; }
+.hero__title { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 900; }
+.hero__lead { max-width: 44ch; color: var(--muted-foreground); margin-top: 0.75rem; font-size: 1.05rem; }
+.hero__actions { display: flex; gap: 0.6rem; margin-top: 1.4rem; }
+
+.prose { max-width: 68ch; display: grid; gap: 0.9rem; }
+.prose ul, .prose ol { padding-left: 1.3rem; }
+
+.alert { border-radius: var(--radius); padding: 0.7rem 0.9rem; border: 1px solid var(--border); font-size: 0.9rem; }
+.alert--info { background: color-mix(in srgb, var(--primary) 8%, transparent); border-color: var(--primary-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

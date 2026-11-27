@@ -1,0 +1,8 @@
+databases:
+  - name: golosinas-db
+    databaseName: golosinas
+    user: golosinas
+    plan: free
+
+# El API corre en Vercel como funcion serverless (api/proxy.js) y usa esta
+# base PostgreSQL mediante la variable DB_URL. No se necesita Web Service.

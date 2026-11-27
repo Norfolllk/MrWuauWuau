@@ -1,0 +1,11 @@
+.legal-hero{padding:90px 0 36px;}
+.legal-hero h1{color:var(--cream);font-size:clamp(2.2rem,4vw,3.4rem);}
+.legal-hero p{color:rgba(251,243,224,.82);margin-top:10px;}
+.legal-card{background:var(--white);border:2px solid var(--ink);border-radius:var(--radius);padding:32px;box-shadow:4px 4px 0 var(--ink);color:var(--ink-soft);}
+.legal-card h2{font-family:'Baloo 2',sans-serif;color:var(--teal-deep);font-size:1.15rem;margin:24px 0 8px;}
+.legal-card h2:first-child{margin-top:0;}
+.legal-card p,.legal-card li{line-height:1.7;font-size:.95rem;color:var(--ink-soft);}
+.legal-card p{margin-bottom:12px;}
+.legal-card ul{padding-left:20px;margin:10px 0 16px;}
+.legal-card a{color:var(--orange);font-weight:700;}
+@media(max-width:640px){.legal-card{padding:22px;}}

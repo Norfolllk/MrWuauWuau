@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="/public/csp/csp-shim.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acceso · Mr. WuauWuau</title>
+<link rel="icon" href="/public/site/assets/img/logo.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/static/css/tokens.css">
+<link rel="stylesheet" href="/static/css/theme.css">
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/components.css">
+<link rel="stylesheet" href="/static/css/utilities.css">
+<link rel="stylesheet" href="/static/css/pages-extra.css">
+</head>
+<body>
+<div class="page-shell">
+  <main>
+    <form class="auth-card card" id="loginForm" autocomplete="on">
+      <h1>Acceso</h1>
+      <p class="hint">Administracion y staff de Mr. WuauWuau.</p>
+
+      <div class="form-row" data-style="margin-bottom:14px">
+        <button type="button" class="btn btn-outline" data-rol="admin">Administrador</button>
+        <button type="button" class="btn btn-outline" data-rol="staff">Staff</button>
+      </div>
+
+      <label for="nombre">Usuario o nombre</label>
+      <input id="nombre" name="nombre" required autocomplete="username">
+
+      <label for="clave" id="claveLabel">Contrasena</label>
+      <input id="clave" name="clave" type="password" required autocomplete="current-password">
+
+      <div class="error" id="error" role="alert"></div>
+
+      <button class="btn btn-primary w-full" type="submit" data-style="margin-top:8px">Entrar</button>
+      <p class="hint" data-style="margin-top:16px">Demo: <code>admin / 1234</code> · <code>Staff Prueba / 7391</code></p>
+    </form>
+  </main>
+</div>
+
+<script src="/public/csp/login.html-script-1.js"></script>
+</body>
+</html>

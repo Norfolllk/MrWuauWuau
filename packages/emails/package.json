@@ -1,0 +1,11 @@
+{
+  "name": "@mrwuau/emails",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plantillas de correo transaccional.",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  }
+}

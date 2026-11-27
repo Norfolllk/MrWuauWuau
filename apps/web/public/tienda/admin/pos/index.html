@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" data-root="../../">
+<head>
+<script src="/public/csp/csp-shim.js"></script>
+  <meta charset="UTF-8">
+  <title>POS / Kiosco · Mr. WuauWuau</title>
+  <meta name="description" content="Punto de venta en mostrador: cobra efectivo, tarjeta o transferencia e imprime el ticket.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../../assets/img/logo.webp">
+  <link rel="stylesheet" href="../../css/tienda.css">
+  <link rel="stylesheet" href="../../css/responsive.css">
+</head>
+<body>
+
+<header class="ww-header">
+  <div class="ww-header__inner">
+    <a class="ww-brand" href="../../">
+      <img src="../../assets/img/rotulo.webp" alt="Mr. WuauWuau">
+      <span>Mr. WuauWuau<small>Fruta · chamoy · picor</small></span>
+    </a>
+    <nav class="ww-nav">
+      <a href="../../">Inicio</a>
+      <a href="../../catalogo/">Catálogo</a>
+      <a href="../">Panel pedidos</a>
+      <a href="./">POS</a>
+    </nav>
+    <div class="ww-actions">
+      <button class="nav-toggle" type="button" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="ww-container">
+      <div class="breadcrumb"><a href="../../">Inicio</a> / <a href="../">Panel</a> / POS</div>
+      <h1>POS / Kiosco</h1>
+      <p class="muted">Venta en mostrador. Cobra e imprime el ticket.</p>
+    </div>
+  </section>
+
+  <section class="section" data-style="padding-top:10px">
+    <div class="ww-container">
+      <div class="glass-card" data-style="margin-bottom:16px">
+        <div class="admin-toolbar">
+          <div class="field" data-style="flex:1;min-width:220px;margin:0">
+            <label for="pos-token">Token de administrador</label>
+            <input class="input" id="pos-token" type="password" placeholder="ADMIN_TOKEN" autocomplete="off">
+          </div>
+          <button class="btn btn--glass" type="button" id="pos-token-save">Guardar token</button>
+          <div class="field" data-style="min-width:170px;margin:0">
+            <label for="pos-cliente">Cliente</label>
+            <input class="input" id="pos-cliente" type="text" value="Mostrador" maxlength="80">
+          </div>
+          <div class="field" data-style="min-width:150px;margin:0">
+            <label for="pos-telefono">Teléfono</label>
+            <input class="input" id="pos-telefono" type="tel" value="0000000000" maxlength="20">
+          </div>
+        </div>
+        <p class="form-note">El token se define en <code>ADMIN_TOKEN</code>. Las ventas del POS quedan como <b>pagado</b> salvo transferencia.</p>
+      </div>
+
+      <div class="pos-layout">
+        <div>
+          <div class="chips" id="pos-filtros"></div>
+          <input class="input" id="pos-buscar" type="search" placeholder="Buscar producto…" data-style="margin:12px 0">
+          <div class="pos-products" id="pos-grid">
+            <p class="muted">Cargando menú…</p>
+          </div>
+        </div>
+
+        <aside class="pos-panel glass-card">
+          <h2 data-style="font-family:var(--font-display);font-size:1.25rem">Venta actual</h2>
+          <div class="pos-lines" id="pos-lines">
+            <p class="muted small">Agrega productos del catálogo.</p>
+          </div>
+          <div class="pos-total"><span>Total</span><b id="pos-total">$0.00</b></div>
+          <div class="field">
+            <label for="pos-pago">Forma de pago</label>
+            <select class="select" id="pos-pago">
+              <option value="efectivo">Efectivo</option>
+              <option value="tarjeta">Tarjeta (datáfono)</option>
+              <option value="transferencia">Transferencia</option>
+            </select>
+          </div>
+          <button class="btn btn--primary btn--block" type="button" id="pos-cobrar">Cobrar</button>
+          <button class="btn btn--ghost btn--block btn--sm" type="button" id="pos-limpiar">Limpiar venta</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="pos-ticket-modal" role="dialog" aria-modal="true" aria-label="Ticket de venta">
+  <div class="modal__panel">
+    <div class="modal__head pos-no-print">
+      <div><h3>Venta registrada</h3><p class="modal__sub">Puedes imprimir el ticket.</p></div>
+      <button class="modal__close" type="button" data-close-ticket aria-label="Cerrar">✕</button>
+    </div>
+    <div class="pos-ticket" id="pos-ticket"></div>
+    <div class="modal__foot pos-no-print">
+      <button class="btn btn--primary" type="button" id="pos-imprimir">Imprimir ticket</button>
+      <button class="btn btn--ghost" type="button" id="pos-cerrar">Nuevo pedido</button>
+    </div>
+  </div>
+</div>
+
+<script src="../../js/tienda-core.js"></script>
+<script src="../../js/pos.js"></script>
+</body>
+</html>

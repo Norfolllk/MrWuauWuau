@@ -1,0 +1,11 @@
+{
+  "name": "@mrwuau/cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Utilidades de linea de comandos contra el API.",
+  "main": "src/index.js",
+  "bin": {
+    "mrwuau": "src/index.js"
+  }
+}

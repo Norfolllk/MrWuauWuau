@@ -1,0 +1,60 @@
+/* Responsive de la tienda */
+
+@media (max-width: 960px) {
+  .hero__grid { grid-template-columns: 1fr; }
+  .hero__visual { order: -1; }
+  .hero__visual img { width: min(72%, 320px); }
+  .checkout-grid { grid-template-columns: 1fr; }
+  .summary { position: static; }
+  .ww-footer__grid { grid-template-columns: 1fr 1fr; }
+  .pay-methods { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 780px) {
+  .ww-header__inner { gap: 10px; }
+  .nav-toggle { display: block; }
+  .ww-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px 16px 18px;
+    background: rgba(7, 22, 19, 0.97);
+    border-bottom: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+  .ww-nav.is-open { display: flex; }
+  .ww-nav a { padding: 12px 14px; }
+  .ww-brand span { display: none; }
+  .ww-brand img { height: 38px; }
+  .ww-actions { margin-left: auto; }
+
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .span2 { grid-column: auto; }
+  .extras-grid { grid-template-columns: 1fr; }
+  .grid-products { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  .modal__foot { flex-direction: column; align-items: stretch; }
+  .modal__foot .btn { width: 100%; }
+  .cart-row { grid-template-columns: 52px 1fr; }
+  .cart-row img { width: 52px; height: 52px; }
+  .cart-row__right { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+}
+
+@media (max-width: 520px) {
+  .ww-container { width: calc(100% - 28px); }
+  .hero { padding-top: 36px; }
+  .hero h1 { font-size: clamp(1.8rem, 8.8vw, 2.4rem); overflow-wrap: break-word; }
+  .hero p.lead { font-size: .92rem; }
+  .hero__cta .btn { width: 100%; }
+  .ww-footer__grid { grid-template-columns: 1fr; }
+  .grid-products { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .product-card__body { padding: 12px; }
+  .product-card__body p { display: none; }
+  .product-card__actions { flex-direction: column; }
+  .drawer { width: 100vw; border-radius: 0; }
+}

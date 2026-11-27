@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es" data-root="../">
+<head>
+<script src="/public/csp/csp-shim.js"></script>
+  <meta charset="UTF-8">
+  <title>Catálogo · Mr. WuauWuau</title>
+  <meta name="description" content="Combos, vasos, charolas y bebidas. Personaliza tu picor y extras.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../assets/img/logo.webp">
+  <link rel="stylesheet" href="../css/tienda.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+<header class="ww-header">
+  <div class="ww-header__inner">
+    <a class="ww-brand" href="../">
+      <img src="../assets/img/rotulo.webp" alt="Mr. WuauWuau">
+      <span>Mr. WuauWuau<small>Fruta · chamoy · picor</small></span>
+    </a>
+    <nav class="ww-nav">
+      <a href="../">Inicio</a>
+      <a href="./">Catálogo</a>
+      <a href="../seguimiento.html">Seguimiento</a>
+      <a href="../pedidos/">Mis pedidos</a>
+      <a href="../agendar/">Agendar</a>
+    </nav>
+    <div class="ww-actions">
+      <button class="cart-btn" data-open-cart type="button">Carrito <span class="cart-badge hidden" data-cart-count>0</span></button>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="ww-container">
+      <div class="breadcrumb"><a href="../">Inicio</a> / Catálogo</div>
+      <h1>Elige tu antojo</h1>
+      <p class="muted">Personaliza el picor y los extras antes de agregar.</p>
+    </div>
+  </section>
+
+  <section class="section" data-style="padding-top:10px">
+    <div class="ww-container">
+      <div class="chips" data-style="margin-bottom:18px">
+        <button class="chip is-active" data-filter="todos" type="button">Todo</button>
+        <button class="chip" data-filter="combos" type="button">Combos</button>
+        <button class="chip" data-filter="vasos" type="button">Vasos</button>
+        <button class="chip" data-filter="charolas" type="button">Charolas</button>
+        <button class="chip" data-filter="bebidas" type="button">Bebidas</button>
+        <button class="chip" data-filter="armalo" type="button">Arma el tuyo</button>
+      </div>
+
+      <div class="section__head" data-style="margin-bottom:12px">
+        <div><h2 data-style="font-size:1.35rem">Más pedidos</h2></div>
+      </div>
+      <div class="slider" id="menu-slider" data-style="margin-bottom:26px"></div>
+
+      <div class="grid-products" id="catalog-grid">
+        <p class="muted">Cargando catálogo…</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="customizer" role="dialog" aria-modal="true" aria-labelledby="cz-title">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <div>
+        <h3 id="cz-title">Producto</h3>
+        <p class="modal__sub" id="cz-desc"></p>
+      </div>
+      <button class="modal__close" type="button" data-close-customizer aria-label="Cerrar">✕</button>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Nivel de picor</span>
+      <div class="segmented" id="cz-picor"></div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Extras</span>
+      <div class="extras-grid" id="cz-extras"></div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="cz-qty">Cantidad</label>
+        <input class="input" id="cz-qty" type="number" min="1" max="50" value="1">
+      </div>
+      <div class="field">
+        <label for="cz-note">Nota (opcional)</label>
+        <input class="input" id="cz-note" type="text" maxlength="120" placeholder="Ej. sin sandía">
+      </div>
+    </div>
+
+    <div class="modal__foot">
+      <div>
+        <div class="field-label">Total</div>
+        <div class="modal__total" id="cz-total">$0.00</div>
+      </div>
+      <button class="btn btn--primary" id="cz-add" type="button">Agregar al carrito</button>
+    </div>
+  </div>
+</div>
+
+<footer class="ww-footer">
+  <div class="ww-container">
+    <div class="ww-footer__legal">
+      <span>© <span data-year>2026</span> Mr. WuauWuau</span>
+      <span><a href="../">Volver al inicio</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/tienda-core.js"></script>
+<script src="../js/catalogo/slider-menu.js"></script>
+<script src="../js/catalogo/personalizador-picor.js"></script>
+</body>
+</html>

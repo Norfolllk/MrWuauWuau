@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - configmap.yaml
+  - db-statefulset.yaml
+  - db-init-job.yaml
+  - deployment.yaml
+  - service.yaml
+  - web-nginx-configmap.yaml
+  - web-deployment.yaml
+  - ai-deployment.yaml
+  - ingress.yaml
+  - hpa.yaml
+# Crea el secreto antes de aplicar:
+#   kubectl create secret generic golosinas-secrets --from-env-file=.env.prod
+# (o copia secret.example.yaml a secret.yaml con valores reales)

@@ -1,0 +1,11 @@
+{
+  "name": "@mrwuau/assets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Logos, favicon, manifest y robots del proyecto.",
+  "files": [
+    "brand_logos",
+    "manifest.json",
+    "robots.txt"
+  ]
+}

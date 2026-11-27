@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es" data-root="">
+<head>
+<script src="/public/csp/csp-shim.js"></script>
+  <meta charset="UTF-8">
+  <title>Mr. WuauWuau · Tienda · Fruta, chamoy y picor</title>
+  <meta name="description" content="Pide frutas enchiladas, gomitas y chamoy casero en Quito. Delivery, retiro y pago con tarjeta o transferencia.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="assets/img/logo.webp">
+  <link rel="stylesheet" href="css/tienda.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="ww-header">
+  <div class="ww-header__inner">
+    <a class="ww-brand" href="./">
+      <img src="assets/img/rotulo.webp" alt="Mr. WuauWuau">
+      <span>Mr. WuauWuau<small>Fruta · chamoy · picor</small></span>
+    </a>
+    <nav class="ww-nav">
+      <a href="./">Inicio</a>
+      <a href="catalogo/">Catálogo</a>
+      <a href="seguimiento.html">Seguimiento</a>
+      <a href="pedidos/">Mis pedidos</a>
+      <a href="agendar/">Agendar</a>
+    </nav>
+    <div class="ww-actions">
+      <button class="cart-btn" data-open-cart type="button">Carrito <span class="cart-badge hidden" data-cart-count>0</span></button>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="ww-container hero__grid">
+      <div>
+        <span class="eyebrow">Hecho en Quito · Chamoy casero</span>
+        <h1>Fruta, chamoy y <em>picor</em> a tu medida.</h1>
+        <p class="lead">Elige tu nivel de picor, arma tu combinación y recibe tu antojo en casa. Pedido por WhatsApp, tarjeta o transferencia.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="catalogo/">Pedir ahora</a>
+          <a class="btn btn--glass" href="seguimiento.html">Seguir mi pedido</a>
+        </div>
+        <div class="hero__stats">
+          <div class="stat-chip"><strong>4</strong> niveles de picor</div>
+          <div class="stat-chip"><strong>Delivery</strong> Quito Norte/Sur</div>
+          <div class="stat-chip"><strong>Pago</strong> tarjeta o transferencia</div>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__blob"></div>
+        <img src="assets/img/mascota.webp" alt="Mascota Mr. WuauWuau">
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="ww-container">
+      <div class="section__head">
+        <div>
+          <h2>Los favoritos de la casa</h2>
+          <p>Combos y antojos que más nos piden.</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="catalogo/">Ver todo el menú</a>
+      </div>
+      <div class="grid-products" id="featured-grid">
+        <p class="muted">Cargando menú…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="ww-container">
+      <div class="section__head">
+        <div>
+          <h2>Todo el menú</h2>
+          <p>Desliza y agrega directo al carrito.</p>
+        </div>
+      </div>
+      <div class="slider" id="home-slider"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="ww-container">
+      <div class="section__head"><div><h2>Así de fácil</h2><p>Tres pasos y listo.</p></div></div>
+      <div class="grid-products">
+        <div class="glass-card">
+          <h3 data-style="font-family:var(--font-display);margin-bottom:8px">1. Arma tu pedido</h3>
+          <p class="small muted">Elige productos, nivel de picor y extras. El carrito calcula el total al instante.</p>
+        </div>
+        <div class="glass-card">
+          <h3 data-style="font-family:var(--font-display);margin-bottom:8px">2. Elige cómo pagar</h3>
+          <p class="small muted">WhatsApp, tarjeta (pasarela) o transferencia con comprobante bancario.</p>
+        </div>
+        <div class="glass-card">
+          <h3 data-style="font-family:var(--font-display);margin-bottom:8px">3. Sigue tu pedido</h3>
+          <p class="small muted">Con tu código <b>WW-XXXX</b> ves el estado en tiempo real.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="ww-container">
+      <div class="glass-card" data-style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
+        <div>
+          <h2 data-style="font-family:var(--font-display);font-size:1.6rem">¿Evento o pedido grande?</h2>
+          <p class="small muted">Reserva tu fecha y te confirmamos por WhatsApp.</p>
+        </div>
+        <a class="btn btn--teal" href="agendar/">Agendar pedido</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ww-footer">
+  <div class="ww-container">
+    <div class="ww-footer__grid">
+      <div>
+        <img src="assets/img/rotulo.webp" alt="Mr. WuauWuau">
+        <p>Frutas enchiladas, gomitas y chamoy casero. Golosinas mexicanas hechas con cariño en Quito, Ecuador.</p>
+      </div>
+      <div>
+        <h4>Tienda</h4>
+        <a href="catalogo/">Catálogo</a>
+        <a href="carrito/">Carrito</a>
+        <a href="seguimiento.html">Seguimiento</a>
+        <a href="pedidos/">Mis pedidos</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a data-wa href="#">WhatsApp</a>
+        <a data-instagram href="#">Instagram</a>
+        <a href="agendar/">Agendar</a>
+      </div>
+    </div>
+    <div class="ww-footer__legal">
+      <span>© <span data-year>2026</span> Mr. WuauWuau</span>
+      <span>Pagos: WhatsApp · tarjeta · transferencia</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/tienda-core.js"></script>
+<script src="js/main-tienda.js"></script>
+</body>
+</html>

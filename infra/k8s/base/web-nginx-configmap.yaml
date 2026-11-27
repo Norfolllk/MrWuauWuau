@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: golosinas-web-nginx
+data:
+  default.conf: |
+    server {
+      listen 80;
+      server_name _;
+      root /usr/share/nginx/html;
+      index index.html;
+      client_max_body_size 8m;
+
+      add_header X-Content-Type-Options nosniff always;
+      add_header X-Frame-Options SAMEORIGIN always;
+      add_header Referrer-Policy strict-origin-when-cross-origin always;
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com https://cdn.jsdelivr.net; style-src-attr 'none'; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' ws: wss:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://wa.me;" always;
+  add_header Permissions-Policy "camera=(), microphone=(), geolocation=(self)" always;
+  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+      location /api/ {
+        proxy_pass http://golosinas-api:4000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+      }
+
+      location /site/ { try_files $uri $uri/ /site/index.html; }
+      location /tienda/ { try_files $uri $uri/ /tienda/index.html; }
+      location /portales/ { try_files $uri $uri/ /portales/index.html; }
+      location /mobile/ { try_files $uri $uri/ /mobile/index.html; }
+      location /panel/ { try_files $uri $uri/ /panel/index.html; }
+      location / { try_files $uri $uri/ /index.html; }
+    }

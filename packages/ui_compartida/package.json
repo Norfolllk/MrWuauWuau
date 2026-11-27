@@ -1,0 +1,13 @@
+{
+  "name": "@mrwuau/ui_compartida",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Primitivos y layout HTML reutilizables.",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./estilos/portal.css": "./estilos/portal.css",
+    "./partials/*": "./partials/*"
+  }
+}

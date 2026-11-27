@@ -1,0 +1,101 @@
+/* BASE — reset + tipografía + layout raíz */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.55;
+  min-height: 100dvh;
+  transition: background 0.2s, color 0.2s;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+pre {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  overflow: auto;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.container {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+/* Layout por app (inicio y contenido) */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+}
+
+.layout--sidebar {
+  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-rows: auto 1fr;
+}
+.layout--sidebar .app-header {
+  grid-column: 1 / -1;
+}
+.layout--sidebar .app-main {
+  grid-column: 2;
+}
+.layout--sidebar .app-sidebar {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+@media (max-width: 860px) {
+  .layout--sidebar {
+    grid-template-columns: 1fr;
+  }
+  .layout--sidebar .app-sidebar {
+    display: none;
+  }
+  .layout--sidebar .app-main {
+    grid-column: 1;
+  }
+}

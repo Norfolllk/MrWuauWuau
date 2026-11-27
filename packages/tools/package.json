@@ -1,0 +1,11 @@
+{
+  "name": "@mrwuau/tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Utilidades de datos: paginado, agrupado, orden y CSV.",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  }
+}

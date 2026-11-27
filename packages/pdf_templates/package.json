@@ -1,0 +1,11 @@
+{
+  "name": "@mrwuau/pdf_templates",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plantillas HTML imprimibles (ticket, RIDE).",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  }
+}

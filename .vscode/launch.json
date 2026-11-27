@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "API (memory)",
+      "program": "${workspaceFolder}/backend/src/server.js",
+      "env": { "USE_MEMORY": "true", "PORT": "4000", "DEMO_AUTH": "true" }
+    }
+  ]
+}

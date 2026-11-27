@@ -1,0 +1,14 @@
+{
+  "nombre": "Andrea Cevallos",
+  "telefono": "0991234567",
+  "tipo_entrega": "domicilio",
+  "direccion": "Av. Amazonas N34-120",
+  "zona": "quito-norte",
+  "metodo_pago": "whatsapp",
+  "cupon": "WUAU10",
+  "items": [
+    { "producto_id": "combo-fruti", "cantidad": 1, "picor": "medio", "extras": ["chamoy"] },
+    { "producto_id": "combo-gomi", "cantidad": 2, "picor": "sin" }
+  ],
+  "nota": "Llamar al llegar"
+}

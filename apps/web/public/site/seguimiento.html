@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script src="/public/csp/csp-shim.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr. WuauWuau — Pedido y Seguimiento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@500;600;700;800&family=Caveat:wght@600;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="desing-system.css">
+<link rel="stylesheet" href="/public/csp/public-site-seguimiento.html-style-1.css">
+<link rel="stylesheet" href="/public/csp/public-site-seguimiento.html-style-2.css"></head>
+<body>
+<script src="/public/csp/public-site-seguimiento.html-script-1.js"></script>
+<script src="navbar.js"></script>
+<div class="marquee">
+  <div class="marquee-track">
+    <span>FRUTI CHELADA</span><span>·</span><span>GOMI CHELADA</span><span>·</span><span>SPECIAL CHELADA</span><span>·</span>
+    <span>CHAMOY CASERO</span><span>·</span><span>TAJÍN LIMÓN &amp; MARACUYÁ</span><span>·</span><span>YAJI ENCHILADO</span><span>·</span>
+    <span>FRUTI CHELADA</span><span>·</span><span>GOMI CHELADA</span><span>·</span><span>SPECIAL CHELADA</span><span>·</span>
+    <span>CHAMOY CASERO</span><span>·</span><span>TAJÍN LIMÓN &amp; MARACUYÁ</span><span>·</span><span>YAJI ENCHILADO</span><span>·</span>
+  </div>
+</div>
+
+<section id="pedido">
+  <div class="order-section reveal">
+    <div>
+      <h2>Solicítalo a domicilio</h2>
+      <p>Escríbenos y arma tu combo ideal. Envío gratis a partir de 6 unidades.</p>
+      <div class="order-info">
+        <div><span class="ic">📞</span> 098 336 3375</div>
+        <div><span class="ic">🕒</span> Todos los días, 10:00 – 20:00</div>
+        <div><span class="ic">🚚</span> Envío gratis desde 6 unidades</div>
+      </div>
+    </div>
+    <div class="order-form" id="orderForm">
+      <div class="pedido-empty">
+        Tu carrito está vacío. <a href="catalogo.html#productos">Agrega productos desde el catálogo</a>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="seguimiento">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Casos de seguimiento</span>
+      <h2>Rastrea tu <em>pedido</em></h2>
+      <p>Ingresa tu número de pedido para ver en qué etapa se encuentra.</p>
+    </div>
+    <div class="seg-card reveal">
+      <div class="seg-form">
+        <input type="text" id="segInput" placeholder="Ej. WW-2026-0453">
+        <button type="button" id="segBtn">Consultar estado</button>
+      </div>
+      <div class="seg-timeline" id="segTimeline">
+        <div class="seg-fill" id="segFill" data-style="width:0%;"></div>
+        <div class="seg-stop" data-step="0"><div class="seg-dot">📝</div><span>Recibido</span></div>
+        <div class="seg-stop" data-step="1"><div class="seg-dot">🧑‍🍳</div><span>Preparando</span></div>
+        <div class="seg-stop" data-step="2"><div class="seg-dot">🛵</div><span>En camino</span></div>
+        <div class="seg-stop" data-step="3"><div class="seg-dot">🏠</div><span>Entregado</span></div>
+      </div>
+      <div class="seg-note" id="segNote"></div>
+    </div>
+  </div>
+</section>
+
+<a href="#pedido" class="float-order" id="floatOrder">🛵 Pedir ahora</a>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">
+        <div class="brand-badge"><img src="../assets/pictures/logo-final.png" alt="Mr. WuauWuau"></div>
+        <img src="../assets/pictures/rotulo.png" alt="Mr. WuauWuau!" class="brand-rotulo">
+      </div>
+      <p class="desc">Golosinas mexicanas enchiladas: fruta fresca, chamoy casero y el picor que tú elijas.</p>
+      <div class="foot-social">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+        <a href="https://wa.me/593983363375" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Menú</h4>
+      <ul>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="galeria.html">Nuestras historias</a></li>
+        <li><a href="testimonios.html">Testimonios</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Pedidos</h4>
+      <ul>
+        <li><a href="agendar_servicio.html">Solicitud de pedido</a></li>
+        <li><a href="seguimiento.html#seguimiento">Seguimiento</a></li>
+        <li><a href="seguimiento.html#pedido">Solicítalo a domicilio</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="nosotros.html">Sobre nosotros</a></li>
+        <li><a href="trabaja-con-nosotros.html">Trabaja con nosotros</a></li>
+        <li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+        <li><a href="contacto.html">Contáctenos</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Mr. WuauWuau · Golosinas Mexicanas. Todos los derechos reservados.</span>
+    <span>@marycruz.hidalgo · 098 536 3375</span>
+    <span data-style="width:100%;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;"><a href="politica-privacidad.html" data-style="color:rgba(255,255,255,.78);">Privacidad</a><a href="politica-cookies.html" data-style="color:rgba(255,255,255,.78);">Cookies</a><a href="terminos-condiciones.html" data-style="color:rgba(255,255,255,.78);">Términos</a></span>
+  </div>
+</footer>
+
+<script src="seguimiento.js"></script>
+<script src="app.js"></script>
+<script src="pedido.js"></script>
+</body>
+</html>

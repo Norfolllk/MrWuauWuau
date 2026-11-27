@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" data-root="../">
+<head>
+<script src="/public/csp/csp-shim.js"></script>
+  <meta charset="UTF-8">
+  <title>Panel de pedidos · Mr. WuauWuau</title>
+  <meta name="description" content="Verificación de comprobantes bancarios y gestión de estados de pedidos.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../assets/img/logo.webp">
+  <link rel="stylesheet" href="../css/tienda.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+<header class="ww-header">
+  <div class="ww-header__inner">
+    <a class="ww-brand" href="../">
+      <img src="../assets/img/rotulo.webp" alt="Mr. WuauWuau">
+      <span>Mr. WuauWuau<small>Fruta · chamoy · picor</small></span>
+    </a>
+    <nav class="ww-nav">
+      <a href="../">Inicio</a>
+      <a href="../catalogo/">Catálogo</a>
+      <a href="../seguimiento.html">Seguimiento</a>
+      <a href="../pedidos/">Mis pedidos</a>
+      <a href="./">Panel pedidos</a>
+      <a href="pos/">POS</a>
+    </nav>
+    <div class="ww-actions">
+      <button class="nav-toggle" type="button" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="ww-container">
+      <div class="breadcrumb"><a href="../">Inicio</a> / Panel de pedidos</div>
+      <h1>Panel de pedidos</h1>
+      <p class="muted">Verifica comprobantes bancarios y actualiza el estado de cada pedido.</p>
+    </div>
+  </section>
+
+  <section class="section" data-style="padding-top:10px">
+    <div class="ww-container" data-style="display:grid;gap:18px">
+      <div class="glass-card">
+        <form id="token-form" class="admin-toolbar">
+          <div class="field" data-style="flex:1;min-width:220px;margin:0">
+            <label for="admin-token">Token de administrador</label>
+            <input class="input" id="admin-token" type="password" placeholder="ADMIN_TOKEN" autocomplete="off">
+          </div>
+          <button class="btn btn--primary" type="submit">Guardar y cargar</button>
+          <button class="btn btn--glass" type="button" id="admin-refresh">Refrescar</button>
+        </form>
+        <p class="form-note">Se define en <code>ADMIN_TOKEN</code> dentro de <code>backend/.env</code> y se guarda solo en este navegador.</p>
+      </div>
+
+      <div class="admin-kpis" id="admin-resumen"></div>
+
+      <div class="glass-card">
+        <div class="admin-toolbar">
+          <div class="field" data-style="margin:0;min-width:200px">
+            <label for="admin-estado">Filtrar por estado</label>
+            <select class="select" id="admin-estado"><option value="">Todos</option></select>
+          </div>
+          <button class="btn btn--glass" type="button" id="admin-filtrar">Aplicar filtro</button>
+        </div>
+      </div>
+
+      <div id="admin-pedidos" class="admin-grid">
+        <p class="muted">Ingresa el token para cargar los pedidos.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="admin-modal" role="dialog" aria-modal="true" aria-label="Comprobante">
+  <div class="modal__panel">
+    <div class="modal__head">
+      <div><h3>Comprobante</h3></div>
+      <button class="modal__close" type="button" data-close-admin-modal aria-label="Cerrar">✕</button>
+    </div>
+    <div class="admin-modal-body" id="admin-modal-body"></div>
+  </div>
+</div>
+
+<footer class="ww-footer">
+  <div class="ww-container">
+    <div class="ww-footer__legal">
+      <span>© <span data-year>2026</span> Mr. WuauWuau</span>
+      <span><a href="../catalogo/">Ir a la tienda</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/tienda-core.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>
