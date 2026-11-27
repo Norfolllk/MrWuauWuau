@@ -23,6 +23,15 @@ function nombreBase(archivo) {
     .replace(/-+/g, "-");
 }
 
+function reescribirUrls(css, archivoHtml) {
+  const dir = path.dirname(archivoHtml);
+  return css.replace(/url\((['"]?)([^'")]+)\1\)/g, (m, q, u) => {
+    if (/^(https?:|data:|blob:|\/|#)/i.test(u)) return m;
+    const resuelto = path.resolve(dir, u);
+    const rel = path.relative(raiz, resuelto).replace(/\\/g, "/");
+    return `url('/${rel}')`;
+  });
+}
 function extraerHtml(archivo, html) {
   let n = 0;
   let css = 0;
@@ -32,7 +41,7 @@ function extraerHtml(archivo, html) {
     if (!contenido.trim()) return todo;
     css += 1;
     const nombre = `${base}-style-${css}.css`;
-    fs.writeFileSync(path.join(salida, nombre), contenido.trim() + "\n", "utf8");
+    fs.writeFileSync(path.join(salida, nombre), reescribirUrls(contenido, archivo).trim() + "\n", "utf8");
     const media = /\bmedia=(["'])(.*?)\1/i.exec(attrs);
     return `<link rel="stylesheet" href="/public/csp/${nombre}"${media ? ` media="${media[2]}"` : ""}>`;
   });
@@ -42,7 +51,7 @@ function extraerHtml(archivo, html) {
     if (!contenido.trim()) return todo;
     n += 1;
     const nombre = `${base}-script-${n}.js`;
-    fs.writeFileSync(path.join(salida, nombre), contenido.trim() + "\n", "utf8");
+    fs.writeFileSync(path.join(salida, nombre), reescribirUrls(contenido, archivo).trim() + "\n", "utf8");
     return `<script src="/public/csp/${nombre}"></script>`;
   });
 
@@ -86,3 +95,4 @@ for (const archivo of recorrer(raiz)) {
 }
 
 console.log(JSON.stringify({ html: resumen, jsCambiados }, null, 2));
+

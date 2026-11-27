@@ -4,7 +4,7 @@ html, body {
     width: 100%;
     margin: 0;
     padding: 0;
-    background: #0B1F1C url('/site/assets/img/fondo.webp') center/cover no-repeat fixed;
+    background: #0B1F1C url('/public/site/assets/img/fondo.webp') center/cover no-repeat fixed;
     -ms-overflow-style: none;
     scrollbar-width: none;
 }
@@ -314,4 +314,5 @@ body {
     .visit-card { display: none; }
     .slide3-accent { display: none; }
 }
+
 
