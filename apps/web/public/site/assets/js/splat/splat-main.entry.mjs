@@ -145,7 +145,6 @@ function updateReady() {
 function init() {
   if (!canvas) return;
   if (typeof window.WebGL2RenderingContext === 'undefined') return;
-  if (window.matchMedia && window.matchMedia('(max-width: 860px)').matches) return;
 
   try {
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
@@ -265,6 +264,7 @@ window.__splatSync = function (d) {
 };
 
 try { init(); } catch (e) { console.error('[splat] init error', e); }
+
 
 
 

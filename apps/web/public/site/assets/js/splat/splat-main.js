@@ -1,11 +1,3 @@
-function __cspSheet(css){
-  try{
-    if(typeof CSSStyleSheet!=="undefined" && "replaceSync" in CSSStyleSheet.prototype && "adoptedStyleSheets" in document){
-      var sheet=new CSSStyleSheet(); sheet.replaceSync(css); document.adoptedStyleSheets=[].concat(document.adoptedStyleSheets||[], sheet); return sheet;
-    }
-  }catch(e){}
-  return null;
-}
 (() => {
   // node_modules/three/build/three.module.js
   var REVISION = "160";
@@ -24417,7 +24409,8 @@ function __cspSheet(css){
       this.spinnerContainerMin.appendChild(this.spinnerMin);
       this.spinnerContainerMin.appendChild(this.messageContainerMin);
       this.spinnerContainerOuter.appendChild(this.spinnerContainerMin);
-      __cspSheet(`
+      const style = document.createElement("style");
+      style.innerHTML = `
 
             .spinnerOuterContainer${this.elementID} {
                 width: 100%;
@@ -24518,7 +24511,8 @@ function __cspSheet(css){
                 to{transform: rotate(1turn)}
             }
 
-        `);
+        `;
+      this.spinnerContainerOuter.appendChild(style);
       this.container.appendChild(this.spinnerContainerOuter);
       this.setMinimized(false, true);
       this.fadeTransitions = [];
@@ -24618,7 +24612,8 @@ function __cspSheet(css){
       this.progressBarBackground.appendChild(this.progressBar);
       this.progressBarBox.appendChild(this.progressBarBackground);
       this.progressBarContainerOuter.appendChild(this.progressBarBox);
-      __cspSheet(`
+      const style = document.createElement("style");
+      style.innerHTML = `
 
             .progressBarOuterContainer {
                 width: 100%;
@@ -24663,7 +24658,8 @@ function __cspSheet(css){
                 box-shadow: inset 0 0 10px #003300;
             }
 
-        `);
+        `;
+      this.progressBarContainerOuter.appendChild(style);
       this.container.appendChild(this.progressBarContainerOuter);
     }
     show() {
@@ -24705,7 +24701,8 @@ function __cspSheet(css){
         ["Point cloud mode", "pointCloudMode"]
       ];
       this.infoPanelContainer = document.createElement("div");
-      __cspSheet(`
+      const style = document.createElement("style");
+      style.innerHTML = `
 
             .infoPanel {
                 width: 430px;
@@ -24736,7 +24733,8 @@ function __cspSheet(css){
                 width: 140px;
             }
 
-        `);
+        `;
+      this.infoPanelContainer.append(style);
       this.infoPanel = document.createElement("div");
       this.infoPanel.className = "infoPanel";
       const infoTable = document.createElement("div");
@@ -31544,7 +31542,6 @@ function __cspSheet(css){
   function init() {
     if (!canvas) return;
     if (typeof window.WebGL2RenderingContext === "undefined") return;
-    if (window.matchMedia && window.matchMedia("(max-width: 860px)").matches) return;
     try {
       renderer = new WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "high-performance" });
       renderer.setClearColor(0, 0);
