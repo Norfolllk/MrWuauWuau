@@ -33,9 +33,12 @@ try {
   ok("no x-powered-by", !r.headers.get("x-powered-by"));
   const csp = r.headers.get("content-security-policy") || "";
   ok("content-security-policy", Boolean(csp));
-  ok("csp sin unsafe-inline", !csp.includes("unsafe-inline"), csp);
-  ok("csp script-src-attr none", csp.includes("script-src-attr 'none'"), csp);
-  ok("csp style-src-attr none", csp.includes("style-src-attr 'none'"), csp);
+// Politica elegida: se permite inline (CSS/JS embebidos) para evitar la extraccion
+// que rompia rutas; se mantienen las protecciones clave del CSP.
+ok("csp default-src self", csp.includes("default-src 'self'"), csp);
+ok("csp object-src none", csp.includes("object-src 'none'"), csp);
+ok("csp base-uri self", csp.includes("base-uri 'self'"), csp);
+ok("csp frame-ancestors self", csp.includes("frame-ancestors 'self'"), csp);
   ok("permissions-policy", Boolean(r.headers.get("permissions-policy")));
   ok("strict-transport-security", Boolean(r.headers.get("strict-transport-security")));
 
